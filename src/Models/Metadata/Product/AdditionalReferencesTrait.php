@@ -13,11 +13,12 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api\Product;
+namespace Splash\Connectors\ShippingBo\Models\Metadata\Product;
 
-use JMS\Serializer\Annotation as JMS;
-use Splash\Connectors\ShippingBo\Models\Api\AdditionalReference;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Connectors\ShippingBo\Models\Metadata\AdditionalReference;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -29,19 +30,10 @@ trait AdditionalReferencesTrait
      * Product Additional References List.
      *
      * @var AdditionalReference[]
-     *
-     * @JMS\SerializedName("additional_references")
-     *
-     * @JMS\Type("array<Splash\Connectors\ShippingBo\Models\Api\AdditionalReference>")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @Assert\All({
-     *
-     *   @Assert\Type("Splash\Connectors\ShippingBo\Models\Api\AdditionalReference")
-     * })
-     *
-     * @SPL\Group("Pack")
      */
+    #[Assert\All(array(new Assert\Type(AdditionalReference::class)))]
+    #[Serializer\SerializedName("additional_references")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\ListResource(AdditionalReference::class)]
     public array $additionalReferences = array();
 }

@@ -16,9 +16,9 @@
 namespace Splash\Connectors\ShippingBo\Objects\Product;
 
 use Exception;
-use Splash\Connectors\ShippingBo\Helpers\AdditionalReferenceManager;
-use Splash\Connectors\ShippingBo\Models\Api\AdditionalReference;
-use Splash\Models\Helpers\InlineHelper;
+use Splash\Connectors\ShippingBo\Models\Metadata\AdditionalReference;
+use Splash\Core\Dictionary\SplFields;
+use Splash\Core\Helpers\InlineHelper;
 
 /**
  * Manage Product Additional References Fields
@@ -34,9 +34,10 @@ trait AdditionalReferencesTrait
     {
         //====================================================================//
         // Product Multi-Ean Barcodes
-        $this->fieldsFactory()->create(SPL_T_INLINE)
+        $this->fieldsFactory()->create(SplFields::INLINE)
             ->identifier("additional_refs")
-            ->name("Add. Refs");
+            ->name("Add. Refs")
+        ;
     }
 
     /**
@@ -74,6 +75,7 @@ trait AdditionalReferencesTrait
         // WRITE Field
         switch ($fieldName) {
             case 'additional_refs':
+                $manager = $this->connector->getLocator()->getAdditionalReferencesManager();
                 $toAddRefs = InlineHelper::toArray($fieldData);
                 $toRemoveIds = array();
                 //====================================================================//
@@ -91,13 +93,12 @@ trait AdditionalReferencesTrait
                 //====================================================================//
                 // Walk on IDs to Remove
                 foreach ($toRemoveIds as $toRemoveId) {
-                    AdditionalReferenceManager::remove($this->visitor->getConnexion(), $toRemoveId);
+                    $manager->remove($toRemoveId);
                 }
                 //====================================================================//
                 // Walk on References to Add
                 foreach ($toAddRefs as $toAddRef) {
-                    $addRefObject = AdditionalReferenceManager::create($this->object->id, $toAddRef);
-                    AdditionalReferenceManager::add($this->visitor->getConnexion(), $addRefObject);
+                    $manager->add($manager->create($this->object->id, $toAddRef));
                 }
 
                 break;
