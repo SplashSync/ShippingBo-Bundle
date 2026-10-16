@@ -13,11 +13,12 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api\Order;
+namespace Splash\Connectors\ShippingBo\Models\Metadata\Order;
 
-use JMS\Serializer\Annotation as JMS;
-use Splash\Connectors\ShippingBo\Models\Api\OrderItem;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Connectors\ShippingBo\Models\Metadata\OrderItem;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 trait OrderItemsTrait
@@ -26,20 +27,10 @@ trait OrderItemsTrait
      * Order Items List.
      *
      * @var OrderItem[]
-     *
-     * @JMS\SerializedName("order_items")
-     *
-     * @JMS\Type("array<Splash\Connectors\ShippingBo\Models\Api\OrderItem>")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @Assert\All({
-     *
-     *   @Assert\Type("Splash\Connectors\ShippingBo\Models\Api\OrderItem")
-     * })
-     *
-     * @SPL\Group("Items")
      */
+    #[Assert\All(array(new Assert\Type(OrderItem::class)))]
+    #[SPL\ListResource(OrderItem::class)]
+    #[SPL\IsRequired]
     public array $items = array();
 
     /**
@@ -47,12 +38,28 @@ trait OrderItemsTrait
      *
      * @var OrderItem[]
      */
+    #[SPL\Exclude]
     private array $oldItems = array();
 
     /**
-     * @JMS\PostDeserialize
+     * Set Order Items from the Api & Archive them for Update Comparisons
      *
-     * @return void
+     * Items are read from the Api only: changes are pushed item by item.
+     *
+     * @param OrderItem[] $items
+     */
+    #[Serializer\SerializedName("order_items")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    public function setApiItems(array $items): static
+    {
+        $this->items = $items;
+        $this->archiveOriginalItems();
+
+        return $this;
+    }
+
+    /**
+     * Archive Original Items for Update Comparisons
      */
     public function archiveOriginalItems(): void
     {

@@ -110,6 +110,90 @@ trait PriceTrait
     private ?array $price = null;
 
     //====================================================================//
+    // SBO PRICE ACCESSORS, USED BY THE SERIALIZER
+    //====================================================================//
+
+    /**
+     * Get Order Line Discount Percent
+     */
+    public function getDiscount(): ?float
+    {
+        return $this->discount;
+    }
+
+    /**
+     * Get Line Price Tax Included, in Cents
+     */
+    public function getPriceTaxIncludedCents(): ?int
+    {
+        return $this->price_tax_included_cents;
+    }
+
+    /**
+     * Set Line Price Tax Included, in Cents
+     */
+    public function setPriceTaxIncludedCents(?int $value): static
+    {
+        $this->price_tax_included_cents = $value;
+
+        return $this;
+    }
+
+    /**
+     * Get Line Price Currency
+     */
+    public function getPriceTaxIncludedCurrency(): ?string
+    {
+        return $this->price_tax_included_currency;
+    }
+
+    /**
+     * Set Line Price Currency
+     */
+    public function setPriceTaxIncludedCurrency(?string $value): static
+    {
+        $this->price_tax_included_currency = $value;
+
+        return $this;
+    }
+
+    /**
+     * Get Line Price Tax Excluded, in Cents
+     */
+    public function getPriceCents(): ?int
+    {
+        return $this->price_cents;
+    }
+
+    /**
+     * Set Line Price Tax Excluded, in Cents
+     */
+    public function setPriceCents(?int $value): static
+    {
+        $this->price_cents = $value;
+
+        return $this;
+    }
+
+    /**
+     * Get Line Tax Amount, in Cents
+     */
+    public function getTaxCents(): ?int
+    {
+        return $this->tax_cents;
+    }
+
+    /**
+     * Set Line Tax Amount, in Cents
+     */
+    public function setTaxCents(?int $value): static
+    {
+        $this->tax_cents = $value;
+
+        return $this;
+    }
+
+    //====================================================================//
     // PRICE TRANSFORMERS
     //====================================================================//
 

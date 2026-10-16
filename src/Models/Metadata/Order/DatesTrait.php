@@ -13,11 +13,12 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api\Order;
+namespace Splash\Connectors\ShippingBo\Models\Metadata\Order;
 
 use DateTime;
-use JMS\Serializer\Annotation as JMS;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -31,47 +32,32 @@ trait DatesTrait
 
     /**
      * @var null|DateTime
-     *
-     * @Assert\Type("DateTime")
-     *
-     * @JMS\SerializedName("shipped_at")
-     *
-     * @JMS\Type("DateTime")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @SPL\Group("Meta")
      */
+    #[Assert\Type("DateTime")]
+    #[Serializer\SerializedName("shipped_at")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(group: "Meta")]
+    #[SPL\IsReadOnly]
     public ?DateTime $shippedAt;
 
     /**
      * @var null|DateTime
-     *
-     * @Assert\Type("DateTime")
-     *
-     * @JMS\SerializedName("closed_at")
-     *
-     * @JMS\Type("DateTime")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @SPL\Group("Meta")
      */
+    #[Assert\Type("DateTime")]
+    #[Serializer\SerializedName("closed_at")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(group: "Meta")]
+    #[SPL\IsReadOnly]
     public ?DateTime $closedAt;
 
     /**
      * @var null|DateTime
-     *
-     * @Assert\Type("DateTime")
-     *
-     * @JMS\SerializedName("state_changed_at")
-     *
-     * @JMS\Type("DateTime")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @SPL\Group("Meta")
      */
+    #[Assert\Type("DateTime")]
+    #[Serializer\SerializedName("state_changed_at")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(group: "Meta")]
+    #[SPL\IsReadOnly]
     public ?DateTime $stateChangedAt;
 
     //====================================================================//
@@ -80,32 +66,22 @@ trait DatesTrait
 
     /**
      * @var null|DateTime
-     *
-     * @Assert\Type("DateTime")
-     *
-     * @JMS\SerializedName("latest_shipped_at")
-     *
-     * @JMS\Type("DateTime")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @SPL\Group("Meta")
      */
+    #[Assert\Type("DateTime")]
+    #[Serializer\SerializedName("latest_shipped_at")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(group: "Meta")]
+    #[SPL\IsReadOnly]
     public ?DateTime $latestShippedAt;
 
     /**
      * @var null|DateTime
-     *
-     * @Assert\Type("DateTime")
-     *
-     * @JMS\SerializedName("earliest_shipped_at")
-     *
-     * @JMS\Type("DateTime")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @SPL\Group("Meta")
      */
+    #[Assert\Type("DateTime")]
+    #[Serializer\SerializedName("earliest_shipped_at")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(group: "Meta")]
+    #[SPL\IsReadOnly]
     public ?DateTime $earliestShippedAt;
 
     //====================================================================//
@@ -114,31 +90,21 @@ trait DatesTrait
 
     /**
      * @var null|DateTime
-     *
-     * @Assert\Type("DateTime")
-     *
-     * @JMS\SerializedName("latest_delivery_at")
-     *
-     * @JMS\Type("DateTime")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @SPL\Group("Meta")
      */
+    #[Assert\Type("DateTime")]
+    #[Serializer\SerializedName("latest_delivery_at")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(group: "Meta")]
+    #[SPL\IsReadOnly]
     public ?DateTime $latestDeliveryAt;
 
     /**
      * @var null|DateTime
-     *
-     * @Assert\Type("DateTime")
-     *
-     * @JMS\SerializedName("earliest_delivery_at")
-     *
-     * @JMS\Type("DateTime")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @SPL\Group("Meta")
      */
+    #[Assert\Type("DateTime")]
+    #[Serializer\SerializedName("earliest_delivery_at")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(group: "Meta")]
+    #[SPL\IsReadOnly]
     public ?DateTime $earliestDeliveryAt;
 }

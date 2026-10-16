@@ -13,10 +13,11 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api\Order;
+namespace Splash\Connectors\ShippingBo\Models\Metadata\Order;
 
-use JMS\Serializer\Annotation as JMS;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -28,16 +29,11 @@ trait DeliveryServiceTrait
      * Order Delivery Service.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("chosen_delivery_service")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups ({"Read", "Write", "Required"})
-     *
-     * @SPL\Microdata({"http://schema.org/ParcelDelivery", "identifier"})
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("chosen_delivery_service")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::REQUIRED))]
+    #[SPL\Microdata("http://schema.org/ParcelDelivery", "identifier")]
+    #[SPL\IsRequired]
     public ?string $chosen_delivery_service = null;
 }

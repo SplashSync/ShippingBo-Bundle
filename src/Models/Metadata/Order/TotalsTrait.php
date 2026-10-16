@@ -13,11 +13,14 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api\Order;
+namespace Splash\Connectors\ShippingBo\Models\Metadata\Order;
 
-use JMS\Serializer\Annotation as JMS;
 use Splash\Connectors\ShippingBo\DataTransformer\PriceTransformer as PT;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Core\Dictionary\SplFields;
+use Splash\Core\Helpers\PricesHelper;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -31,54 +34,38 @@ trait TotalsTrait
 
     /**
      * @var null|int
-     *
-     * @Assert\Type("int")
-     *
-     * @JMS\SerializedName("total_price_cents")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("total_price_cents")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?int $total_price_cents = 0;
 
     /**
      * @var null|int
-     *
-     * @Assert\Type("int")
-     *
-     * @JMS\SerializedName("total_without_tax_cents")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("total_without_tax_cents")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?int $total_without_tax_cents = 0;
 
     /**
      * @var null|int
-     *
-     * @Assert\Type("int")
-     *
-     * @JMS\SerializedName("total_tax_cents")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("total_tax_cents")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?int $total_tax_cents = 0;
 
     /**
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("total_price_currency")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("string")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("total_price_currency")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?string $total_price_currency = "EUR";
 
     //====================================================================//
@@ -87,54 +74,38 @@ trait TotalsTrait
 
     /**
      * @var null|int
-     *
-     * @Assert\Type("int")
-     *
-     * @JMS\SerializedName("total_shipping_cents")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("total_shipping_cents")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?int $total_shipping_cents = 0;
 
     /**
      * @var null|int
-     *
-     * @Assert\Type("int")
-     *
-     * @JMS\SerializedName("total_shipping_tax_included_cents")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("total_shipping_tax_included_cents")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?int $total_shipping_tax_included_cents = 0;
 
     /**
      * @var null|int
-     *
-     * @Assert\Type("int")
-     *
-     * @JMS\SerializedName("total_shipping_tax_cents")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("total_shipping_tax_cents")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?int $total_shipping_tax_cents = 0;
 
     /**
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("total_shipping_tax_included_currency")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("string")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("total_shipping_tax_included_currency")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?string $total_shipping_tax_included_currency = "EUR";
 
     //====================================================================//
@@ -143,41 +114,29 @@ trait TotalsTrait
 
     /**
      * @var null|int
-     *
-     * @Assert\Type("int")
-     *
-     * @JMS\SerializedName("total_discount_tax_included_cents")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("total_discount_tax_included_cents")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?int $total_discount_tax_included_cents = 0;
 
     /**
      * @var null|int
-     *
-     * @Assert\Type("int")
-     *
-     * @JMS\SerializedName("total_discount_cents")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("total_discount_cents")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?int $total_discount_cents = 0;
 
     /**
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("total_discount_tax_included_currency")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("string")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("total_discount_tax_included_currency")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?string $total_discount_tax_included_currency = "EUR";
 
     //====================================================================//
@@ -186,74 +145,51 @@ trait TotalsTrait
 
     /**
      * @var null|int
-     *
-     * @Assert\Type("int")
-     *
-     * @JMS\SerializedName("total_weight")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @JMS\Type("integer")
-     *
-     * @SPL\Type("double")
      */
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("total_weight")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(type: SplFields::DOUBLE)]
+    #[SPL\IsReadOnly]
     public ?int $totalWeight = 0;
 
     /**
      * Order Total Price.
      *
      * @var null|array
-     *
-     * @Assert\Type("array")
-     *
-     * @JMS\SerializedName("total_price")
-     *
-     * @JMS\Groups ({"Read", "Write", "Required"})
-     *
-     * @JMS\Type("array")
-     *
-     * @SPL\Type("price")
-     *
-     * @SPL\Microdata({"http://schema.org/Invoice", "total"})
      */
+    #[Assert\Type("array")]
+    #[Serializer\SerializedName("total_price")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::REQUIRED))]
+    #[SPL\Field(type: SplFields::PRICE)]
+    #[SPL\Microdata("http://schema.org/Invoice", "total")]
+    #[SPL\IsRequired]
     private ?array $totalPrice = null;
 
     /**
      * Order Total Shipping Price.
      *
      * @var null|array
-     *
-     * @Assert\Type("array")
-     *
-     * @JMS\SerializedName("total_shipping_price")
-     *
-     * @JMS\Groups ({"Read", "Write", "Required"})
-     *
-     * @JMS\Type("array")
-     *
-     * @SPL\Type("price")
-     *
-     * @SPL\Microdata({"http://schema.org/Invoice", "totalShipping"})
      */
+    #[Assert\Type("array")]
+    #[Serializer\SerializedName("total_shipping_price")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::REQUIRED))]
+    #[SPL\Field(type: SplFields::PRICE)]
+    #[SPL\Microdata("http://schema.org/Invoice", "totalShipping")]
+    #[SPL\IsRequired]
     private ?array $totalShippingPrice = null;
 
     /**
      * Order Total Shipping Price.
      *
      * @var null|array
-     *
-     * @Assert\Type("array")
-     *
-     * @JMS\SerializedName("total_dicount_price")
-     *
-     * @JMS\Groups ({"Read", "Write", "Required"})
-     *
-     * @JMS\Type("array")
-     *
-     * @SPL\Type("price")
-     *
-     * @SPL\Microdata({"http://schema.org/Invoice", "totalDiscount"})
      */
+    #[Assert\Type("array")]
+    #[Serializer\SerializedName("total_dicount_price")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::REQUIRED))]
+    #[SPL\Field(type: SplFields::PRICE)]
+    #[SPL\Microdata("http://schema.org/Invoice", "totalDiscount")]
+    #[SPL\IsRequired]
     private ?array $totalDiscountPrice = null;
 
     //====================================================================//
@@ -271,7 +207,7 @@ trait TotalsTrait
             ? 100 * ($this->total_tax_cents / $this->total_without_tax_cents)
             : 0
         ;
-        $price = self::prices()->encode(
+        $price = PricesHelper::encode(
             (float) ($this->total_without_tax_cents ?? 0) / 100,
             (float) $vatRate,
             null,
@@ -294,9 +230,9 @@ trait TotalsTrait
             return;
         }
 
-        $this->total_price_cents = PT::toCents((float) self::prices()->taxIncluded($totalPrice));
-        $this->total_without_tax_cents = PT::toCents((float) self::prices()->taxExcluded($totalPrice));
-        $this->total_tax_cents = PT::toCents((float) self::prices()->taxAmount($totalPrice));
+        $this->total_price_cents = PT::toCents((float) PricesHelper::taxIncluded($totalPrice));
+        $this->total_without_tax_cents = PT::toCents((float) PricesHelper::taxExcluded($totalPrice));
+        $this->total_tax_cents = PT::toCents((float) PricesHelper::taxAmount($totalPrice));
         $this->total_price_currency = $totalPrice['code'] ?? "EUR";
     }
 
@@ -311,7 +247,7 @@ trait TotalsTrait
             ? 100 * ($this->total_shipping_tax_cents / $this->total_shipping_cents)
             : 0
         ;
-        $price = self::prices()->encode(
+        $price = PricesHelper::encode(
             (float) (($this->total_shipping_cents ?? 0) / 100),
             (float) $vatRate,
             null,
@@ -334,9 +270,9 @@ trait TotalsTrait
             return;
         }
 
-        $this->total_shipping_tax_included_cents = PT::toCents((float) self::prices()->taxIncluded($shippingPrice));
-        $this->total_shipping_cents = PT::toCents((float) self::prices()->taxExcluded($shippingPrice));
-        $this->total_shipping_tax_cents = PT::toCents((float) self::prices()->taxAmount($shippingPrice));
+        $this->total_shipping_tax_included_cents = PT::toCents((float) PricesHelper::taxIncluded($shippingPrice));
+        $this->total_shipping_cents = PT::toCents((float) PricesHelper::taxExcluded($shippingPrice));
+        $this->total_shipping_tax_cents = PT::toCents((float) PricesHelper::taxAmount($shippingPrice));
         $this->total_shipping_tax_included_currency = $shippingPrice['code'] ?? "EUR";
     }
 
@@ -353,7 +289,7 @@ trait TotalsTrait
             : 0.0
         ;
 
-        $price = self::prices()->encode(
+        $price = PricesHelper::encode(
             null,
             (float) $vatRate,
             (float) ($this->total_discount_tax_included_cents ?? 0) / 100,
@@ -376,8 +312,8 @@ trait TotalsTrait
             return;
         }
 
-        $this->total_discount_tax_included_cents = PT::toCents((float) self::prices()->taxIncluded($discountPrice));
-        $this->total_discount_cents = PT::toCents((float) self::prices()->taxExcluded($discountPrice));
+        $this->total_discount_tax_included_cents = PT::toCents((float) PricesHelper::taxIncluded($discountPrice));
+        $this->total_discount_cents = PT::toCents((float) PricesHelper::taxExcluded($discountPrice));
         $this->total_discount_tax_included_currency = $discountPrice['code'] ?? "EUR";
     }
 

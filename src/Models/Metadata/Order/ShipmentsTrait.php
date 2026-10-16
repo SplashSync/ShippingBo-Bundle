@@ -13,11 +13,12 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api\Order;
+namespace Splash\Connectors\ShippingBo\Models\Metadata\Order;
 
-use JMS\Serializer\Annotation as JMS;
-use Splash\Connectors\ShippingBo\Models\Api\Shipment;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Connectors\ShippingBo\Models\Metadata\Shipment;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 trait ShipmentsTrait
@@ -26,19 +27,10 @@ trait ShipmentsTrait
      * Order Shipments List.
      *
      * @var Shipment[]
-     *
-     * @JMS\SerializedName("shipments")
-     *
-     * @JMS\Type("array<Splash\Connectors\ShippingBo\Models\Api\Shipment>")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @Assert\All({
-     *
-     *   @Assert\Type("Splash\Connectors\ShippingBo\Models\Api\Shipment")
-     * })
-     *
-     * @SPL\Group("Shipments")
      */
+    #[Assert\All(array(new Assert\Type(Shipment::class)))]
+    #[Serializer\SerializedName("shipments")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\ListResource(Shipment::class)]
     public array $shipments = array();
 }

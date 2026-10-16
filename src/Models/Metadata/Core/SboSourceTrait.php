@@ -35,7 +35,7 @@ trait SboSourceTrait
     #[SPL\Field(name: "Source", desc: "The Entity Source Name.")]
     #[SPL\IsRequired]
     #[SPL\Flags(listed: true)]
-    public string $source = "Splashsync";
+    public ?string $source = "Splashsync";
 
     /**
      * The Entity Source Reference.
@@ -48,12 +48,12 @@ trait SboSourceTrait
     #[SPL\Microdata("http://splashync.com/schemas", "ObjectId")]
     #[SPL\IsRequired]
     #[SPL\Flags(listed: true, searchable: true)]
-    public string $source_ref;
+    public ?string $source_ref = null;
 
     /**
      * Set Source ref
      */
-    public function setSourceRef(string $sourceRef): static
+    public function setSourceRef(?string $sourceRef): static
     {
         $this->source_ref = $sourceRef;
 
@@ -65,6 +65,6 @@ trait SboSourceTrait
      */
     public function getSourceRef(): ?string
     {
-        return $this->source_ref ?? null;
+        return $this->source_ref;
     }
 }
