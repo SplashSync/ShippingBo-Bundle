@@ -29,19 +29,33 @@
  * Do not edit the class manually.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api;
+namespace Splash\Connectors\ShippingBo\Models\Metadata;
 
-use JMS\Serializer\Annotation as JMS;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Attributes\Rest\RestResource;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Splash\OpenApi\Interfaces\HydratorAwareObjectInterface;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Class representing the Product model.
  *
- * @SuppressWarnings(PHPMD.CamelCasePropertyName)
+ * @SuppressWarnings(CamelCasePropertyName)
  */
-class Product
+#[SPL\SplashObject(
+    name: "Product",
+    description: "ShippingBo Product Object",
+    ico: "fa fa-product-hunt",
+)]
+#[RestResource(
+    collectionUri: "/products",
+    itemUri: "/products/{id}",
+)]
+class Product implements HydratorAwareObjectInterface
 {
+    use Core\SboHydratorAwareTrait;
+
     use Core\SboCoreTrait;
     use Core\SboSourceTrait;
     use Product\ProductOtherRefsTrait;
@@ -59,142 +73,93 @@ class Product
      * Unique Identifier.
      *
      * @var string
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("id")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups ({"Read", "List"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("id")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::LIST))]
+    #[SPL\Exclude]
     public string $id;
 
     /**
      * Product SKU.
      *
      * @var string
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("user_ref")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups ({"Read", "Write", "List", "Required"})
-     *
-     * @SPL\Microdata({"http://schema.org/Product", "model"})
-     *
-     * @SPL\Primary
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("user_ref")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::LIST, SplGroups::REQUIRED))]
+    #[SPL\Microdata("http://schema.org/Product", "model")]
+    #[SPL\IsRequired]
+    #[SPL\Flags(listed: true)]
+    #[SPL\IsPrimary]
     public ?string $user_ref = null;
 
     /**
      * Available Stock.
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("int")
-     *
-     * @JMS\SerializedName("stock")
-     *
-     * @JMS\Type("int")
-     *
-     * @JMS\Groups ({"Read", "Write", "List", "Required"})
-     *
-     * @SPL\Microdata({"http://schema.org/Offer", "inventoryLevel"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("stock")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::LIST, SplGroups::REQUIRED))]
+    #[SPL\Exclude]
     public ?int $stock = 0;
 
     /**
      * Product EAN13.
      *
      * @var null|int
-     *
-     * @Assert\Type("int")
-     *
-     * @JMS\SerializedName("ean13")
-     *
-     * @JMS\Type("int")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @SPL\Microdata({"http://schema.org/Product", "gtin13"})
      */
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("ean13")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Microdata("http://schema.org/Product", "gtin13")]
     public ?int $ean13 = null;
 
     /**
      * Title / Label.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("title")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @SPL\Microdata({"http://schema.org/Product", "name"})
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("title")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Microdata("http://schema.org/Product", "name")]
     public ?string $title = null;
 
     /**
      * Location.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("location")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @SPL\Microdata({"http://schema.org/Offer", "inventoryLocation"})
-     *
-     * @SPL\Prefer("export")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("location")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Microdata("http://schema.org/Offer", "inventoryLocation")]
+    #[SPL\PreferRead]
     public ?string $location = null;
 
     /**
      * Customs HS Code.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("hs_code")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @SPL\Microdata({"http://schema.org/Product", "customsHsCode"})
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("hs_code")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Microdata("http://schema.org/Product", "customsHsCode")]
     public ?string $hsCode = null;
 
     /**
      * Supplier Name.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("supplier")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @SPL\Microdata({"http://schema.org/Product", "manufacturer"})
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("supplier")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Microdata("http://schema.org/Product", "manufacturer")]
     public ?string $supplier = null;
 
     /**
