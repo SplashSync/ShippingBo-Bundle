@@ -13,11 +13,12 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api\Product;
+namespace Splash\Connectors\ShippingBo\Models\Metadata\Product;
 
-use JMS\Serializer\Annotation as JMS;
-use Splash\Connectors\ShippingBo\Models\Api\PackComponent;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Connectors\ShippingBo\Models\Metadata\PackComponent;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 trait PackComponentsTrait
@@ -26,19 +27,10 @@ trait PackComponentsTrait
      * Product Pack Components List.
      *
      * @var PackComponent[]
-     *
-     * @JMS\SerializedName("pack_components")
-     *
-     * @JMS\Type("array<Splash\Connectors\ShippingBo\Models\Api\PackComponent>")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @Assert\All({
-     *
-     *   @Assert\Type("Splash\Connectors\ShippingBo\Models\Api\PackComponent")
-     * })
-     *
-     * @SPL\Group("Pack")
      */
+    #[Assert\All(array(new Assert\Type(PackComponent::class)))]
+    #[Serializer\SerializedName("pack_components")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\ListResource(PackComponent::class)]
     public array $pack = array();
 }

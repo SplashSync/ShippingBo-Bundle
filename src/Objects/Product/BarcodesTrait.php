@@ -16,9 +16,10 @@
 namespace Splash\Connectors\ShippingBo\Objects\Product;
 
 use Exception;
-use Splash\Client\Splash;
-use Splash\Connectors\ShippingBo\Helpers\BarcodeManager;
-use Splash\Models\Helpers\InlineHelper;
+use Splash\Connectors\ShippingBo\Services\Product\BarcodesManager;
+use Splash\Core\Client\Splash;
+use Splash\Core\Dictionary\SplFields;
+use Splash\Core\Helpers\InlineHelper;
 
 /**
  * Manage Product Barcodes Fields
@@ -34,13 +35,13 @@ trait BarcodesTrait
     {
         //====================================================================//
         // Product Multi-Ean Barcodes
-        $this->fieldsFactory()->create(SPL_T_INLINE)
+        $this->fieldsFactory()->create(SplFields::INLINE)
             ->identifier("ean13_multi")
             ->name("Multi-Ean")
         ;
         //====================================================================//
         // Product Multi-Ean Master Barcodes
-        $this->fieldsFactory()->create(SPL_T_INT)
+        $this->fieldsFactory()->create(SplFields::INT)
             ->identifier("ean13_multi_master")
             ->name("Multi-Ean Master")
             ->isWriteOnly()
@@ -56,10 +57,9 @@ trait BarcodesTrait
         // READ Fields
         switch ($fieldName) {
             case 'ean13_multi':
-                $this->out[$fieldName] = InlineHelper::fromArray(BarcodeManager::list(
-                    $this->getVisitor()->getConnexion(),
-                    $this->object->id
-                ));
+                $this->out[$fieldName] = InlineHelper::fromArray(
+                    $this->getBarcodesManager()->list($this->object->id)
+                );
 
                 break;
             default:
@@ -91,10 +91,7 @@ trait BarcodesTrait
             case 'ean13_multi_master':
                 //====================================================================//
                 // Load Current Ean's
-                $barcodes = BarcodeManager::list(
-                    $this->getVisitor()->getConnexion(),
-                    $this->object->id
-                );
+                $barcodes = $this->getBarcodesManager()->list($this->object->id);
                 //====================================================================//
                 // Ensure Master Ean is Present
                 $barcode = trim($fieldData);
@@ -103,11 +100,7 @@ trait BarcodesTrait
                 }
                 //====================================================================//
                 // Add Ean to Product
-                BarcodeManager::add(
-                    $this->getVisitor()->getConnexion(),
-                    $this->object->id,
-                    $barcode,
-                );
+                $this->getBarcodesManager()->add($this->object->id, $barcode);
 
                 break;
         }
@@ -126,23 +119,31 @@ trait BarcodesTrait
     protected function updateBarcodes(array $new): bool
     {
         $expected = $success = 0;
-        $connexion = $this->getVisitor()->getConnexion();
+        $manager = $this->getBarcodesManager();
         //====================================================================//
         // Get Current Barcodes
-        $current = BarcodeManager::list($connexion, $this->object->id);
+        $current = $manager->list($this->object->id);
         //====================================================================//
         // Remove All Deleted Barcodes
         foreach (array_diff($current, $new) as $resourceId => $barcode) {
             $expected++;
-            $success += (int) BarcodeManager::remove($connexion, $resourceId);
+            $success += (int) $manager->remove((string) $resourceId);
         }
         //====================================================================//
         // Create All Added Barcodes
         foreach (array_diff($new, $current) as $barcode) {
             $expected++;
-            $success += (int) BarcodeManager::add($connexion, $this->object->id, $barcode);
+            $success += (int) $manager->add($this->object->id, $barcode);
         }
 
         return ($expected == $success);
+    }
+
+    /**
+     * Get Product Barcodes Manager
+     */
+    private function getBarcodesManager(): BarcodesManager
+    {
+        return $this->connector->getLocator()->getBarcodesManager();
     }
 }
