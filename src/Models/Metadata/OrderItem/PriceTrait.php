@@ -13,12 +13,15 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api\OrderItem;
+namespace Splash\Connectors\ShippingBo\Models\Metadata\OrderItem;
 
 use ArrayObject;
-use JMS\Serializer\Annotation as JMS;
 use Splash\Connectors\ShippingBo\DataTransformer\PriceTransformer as PT;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Core\Dictionary\SplFields;
+use Splash\Core\Helpers\PricesHelper;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -30,21 +33,14 @@ trait PriceTrait
      * Order Line Discount Percent.
      *
      * @var null|float
-     *
-     * @Assert\Type("float")
-     *
-     * @JMS\SerializedName("discount")
-     *
-     * @JMS\Groups ({"Write"})
-     *
-     * @JMS\Type("float")
-     *
-     * @SPL\Prefer ("export")
-     *
-     * @SPL\Microdata({"http://schema.org/Order", "discount"})
-     *
-     * @SPL\Type("double")
      */
+    #[Assert\Type("float")]
+    #[Serializer\SerializedName("discount")]
+    #[Serializer\Groups(array(SplGroups::WRITE))]
+    #[SPL\Field(type: SplFields::DOUBLE)]
+    #[SPL\Microdata("http://schema.org/Order", "discount")]
+    #[SPL\IsWriteOnly]
+    #[SPL\PreferRead]
     protected ?float $discount = 0.0;
 
     //====================================================================//
@@ -55,60 +51,44 @@ trait PriceTrait
      * Order Line Items Price Tax Included.
      *
      * @var null|int
-     *
-     * @Assert\Type("integer")
-     *
-     * @JMS\SerializedName("price_tax_included_cents")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\Type("integer")]
+    #[Serializer\SerializedName("price_tax_included_cents")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     protected ?int $price_tax_included_cents = 0;
 
     /**
      * Order Line Items Price Currency.
      *
      * @var string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("price_tax_included_currency")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("string")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("price_tax_included_currency")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     protected ?string $price_tax_included_currency = "EUR";
 
     /**
      * Order Line Items Price Tax Excluded.
      *
      * @var null|int
-     *
-     * @Assert\Type("integer")
-     *
-     * @JMS\SerializedName("price_cents")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\Type("integer")]
+    #[Serializer\SerializedName("price_cents")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     protected ?int $price_cents = null;
 
     /**
      * Order Line Items Price Tax Amount.
      *
      * @var null|int
-     *
-     * @Assert\Type("integer")
-     *
-     * @JMS\SerializedName("tax_cents")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\Type("integer")]
+    #[Serializer\SerializedName("tax_cents")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     protected ?int $tax_cents = null;
 
     //====================================================================//
@@ -119,21 +99,14 @@ trait PriceTrait
      * Order Item Unit Price.
      *
      * @var null|array
-     *
-     * @Assert\Type("array")
-     *
-     * @JMS\SerializedName("price")
-     *
-     * @JMS\Groups ({"Read", "Write", "Required"})
-     *
-     * @JMS\Type("array")
-     *
-     * @SPL\Microdata({"http://schema.org/PriceSpecification", "price"})
-     *
-     * @SPL\Type("price")
-     *
-     * @SPL\Prefer ("import")
      */
+    #[Assert\Type("array")]
+    #[Serializer\SerializedName("price")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::REQUIRED))]
+    #[SPL\Field(type: SplFields::PRICE)]
+    #[SPL\Microdata("http://schema.org/PriceSpecification", "price")]
+    #[SPL\IsRequired]
+    #[SPL\PreferWrite]
     private ?array $price = null;
 
     //====================================================================//
@@ -149,7 +122,7 @@ trait PriceTrait
     {
         //====================================================================//
         // Detect Line Unit Price
-        $price = self::prices()->encode(
+        $price = PricesHelper::encode(
             $this->getUnitPriceWithoutTax(),
             $this->getTaxPercent(),
             null,
@@ -204,9 +177,9 @@ trait PriceTrait
             return;
         }
 
-        $this->price_tax_included_cents = $this->toPricesInCents((float) self::prices()->taxIncluded($this->price));
-        $this->price_cents = $this->toPricesInCents((float) self::prices()->taxExcluded($this->price));
-        $this->tax_cents = $this->toPricesInCents((float) self::prices()->taxAmount($this->price));
+        $this->price_tax_included_cents = $this->toPricesInCents((float) PricesHelper::taxIncluded($this->price));
+        $this->price_cents = $this->toPricesInCents((float) PricesHelper::taxExcluded($this->price));
+        $this->tax_cents = $this->toPricesInCents((float) PricesHelper::taxAmount($this->price));
         $this->price_tax_included_currency = $this->price['code'] ?? "EUR";
     }
 
