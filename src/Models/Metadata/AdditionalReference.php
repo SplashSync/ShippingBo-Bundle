@@ -13,15 +13,17 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api;
+namespace Splash\Connectors\ShippingBo\Models\Metadata;
 
-use JMS\Serializer\Annotation as JMS;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Class representing a Product Additional Reference.
  *
- * @SuppressWarnings(PHPMD.CamelCasePropertyName)
+ * @SuppressWarnings(CamelCasePropertyName)
  */
 class AdditionalReference
 {
@@ -31,94 +33,64 @@ class AdditionalReference
 
     /**
      * Unique Identifier.
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("id")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups({"Read"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("id")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public ?string $id = null;
 
     /**
      * Matched Quantities.
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("integer")
-     *
-     * @JMS\SerializedName("matched_quantity")
-     *
-     * @JMS\Groups({"Read"})
-     *
-     * @JMS\Type("integer")
      */
+    #[Assert\NotNull]
+    #[Assert\Type("integer")]
+    #[Serializer\SerializedName("matched_quantity")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public int $matchedQuantity = 1;
 
     /**
      * Field for Orders Item.
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("order_item_field")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups({"Read"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("order_item_field")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public string $orderItemField = "product_ref";
 
     /**
      * Field for Orders Value.
      *
      * @var string
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("order_item_value")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups({"Read"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("order_item_value")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public string $orderItemValue;
 
     /**
      * Product Target Field.
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("product_field")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups({"Read"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("product_field")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public string $productField = "id";
 
     /**
      * Product Target Value.
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("product_value")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups({"Read"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("product_value")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public ?string $productValue = null;
 
     public function __toString(): string

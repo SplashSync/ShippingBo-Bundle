@@ -13,9 +13,12 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api;
+namespace Splash\Connectors\ShippingBo\Models\Metadata;
 
-use JMS\Serializer\Annotation as JMS;
+use Splash\Core\Dictionary\SplFields;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -29,67 +32,47 @@ class AdditionalField
 
     /**
      * Unique Identifier.
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("id")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups({"Read"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("id")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public ?string $id = null;
 
     /**
      * Field Parent Product ID.
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("product_id")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups({"Read"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("product_id")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public ?string $productId = null;
 
     /**
      * Additional Field Key.
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("key")
-     *
-     * @JMS\Groups({"Read"})
-     *
-     * @JMS\Type("string")
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("key")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public string $key;
 
     /**
      * Additional Field Value.
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("value")
-     *
-     * @JMS\Groups({"Read"})
-     *
-     * @JMS\Type("string")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("value")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public ?string $value = null;
 
     /**
      * Mark this Field as Updated.
-     *
-     * @JMS\Exclude
      */
+    #[SPL\Exclude]
     private bool $updated = false;
 
     public function __construct(string $productId, string $key)
@@ -111,7 +94,7 @@ class AdditionalField
      */
     public function update(null|string|bool $value, ?string $fieldType = null): bool
     {
-        if ((SPL_T_BOOL == ($fieldType ?? SPL_T_VARCHAR)) || is_bool($value)) {
+        if ((SplFields::BOOL == ($fieldType ?? SplFields::VARCHAR)) || is_bool($value)) {
             $value = $value ? "1" : "0";
         }
 
@@ -164,6 +147,6 @@ class AdditionalField
      */
     private function isEmpty(): bool
     {
-        return empty($this->value) && ("0" !== $this->value && "false" !== $this->value);
+        return empty($this->value) && ("0" !== $this->value);
     }
 }

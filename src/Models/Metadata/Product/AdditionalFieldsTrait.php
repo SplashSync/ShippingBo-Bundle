@@ -13,11 +13,12 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api\Product;
+namespace Splash\Connectors\ShippingBo\Models\Metadata\Product;
 
-use JMS\Serializer\Annotation as JMS;
-use Splash\Connectors\ShippingBo\Models\Api\AdditionalField;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Connectors\ShippingBo\Models\Metadata\AdditionalField;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -29,19 +30,10 @@ trait AdditionalFieldsTrait
      * Product Additional Fields List.
      *
      * @var AdditionalField[]
-     *
-     * @JMS\SerializedName("product_additional_fields")
-     *
-     * @JMS\Type("array<Splash\Connectors\ShippingBo\Models\Api\AdditionalField>")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @Assert\All({
-     *
-     *   @Assert\Type("Splash\Connectors\ShippingBo\Models\Api\AdditionalField")
-     * })
-     *
-     * @SPL\Group("Fields")
      */
+    #[Assert\All(array(new Assert\Type(AdditionalField::class)))]
+    #[Serializer\SerializedName("product_additional_fields")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\ListResource(AdditionalField::class)]
     public array $additionalFields = array();
 }

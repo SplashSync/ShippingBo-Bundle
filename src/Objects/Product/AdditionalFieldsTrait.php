@@ -16,10 +16,11 @@
 namespace Splash\Connectors\ShippingBo\Objects\Product;
 
 use Exception;
-use Splash\Components\StringConverter;
 use Splash\Connectors\ShippingBo\Dictionary\ProductAdditionalFields;
-use Splash\Connectors\ShippingBo\Models\Api\AdditionalField;
+use Splash\Connectors\ShippingBo\Models\Metadata\AdditionalField;
 use Splash\Connectors\ShippingBo\Services\Product\AdditionalFieldsManager;
+use Splash\Core\Dictionary\SplFields;
+use Splash\Core\Helpers\StringConverter;
 
 /**
  * Manage Product Additional Fields Access
@@ -39,7 +40,7 @@ trait AdditionalFieldsTrait
         foreach ($manager->getConfiguredFields() as $fieldKey => $fieldType) {
             //====================================================================//
             // Safety Check
-            if (!$fieldKey || !is_string($fieldKey)) {
+            if (!$fieldKey) {
                 continue;
             }
             //====================================================================//
@@ -79,7 +80,7 @@ trait AdditionalFieldsTrait
             }
             //====================================================================//
             // This is Searched Field
-            if (SPL_T_BOOL == $fieldType) {
+            if (SplFields::BOOL == $fieldType) {
                 $this->out[$fieldName] = !empty($additionalField->value);
             } else {
                 $this->out[$fieldName] = (string) $additionalField->value;

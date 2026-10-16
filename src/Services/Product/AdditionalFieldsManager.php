@@ -15,18 +15,20 @@
 
 namespace Splash\Connectors\ShippingBo\Services\Product;
 
-use Splash\Components\StringConverter;
+use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
 use Splash\Connectors\ShippingBo\Dictionary\ProductAdditionalFields;
-use Splash\Connectors\ShippingBo\Models\Api\AdditionalField;
-use Splash\Connectors\ShippingBo\Models\Api\Product;
+use Splash\Connectors\ShippingBo\Interfaces\ShippingBoConnectorAwareInterface;
 use Splash\Connectors\ShippingBo\Models\Connector\ShippingBoConnectorAwareTrait;
-use Splash\Connectors\ShippingBo\Services\ShippingBoConnector;
-use Splash\Core\SplashCore as Splash;
+use Splash\Connectors\ShippingBo\Models\Metadata\AdditionalField;
+use Splash\Connectors\ShippingBo\Models\Metadata\Product;
+use Splash\Core\Client\Splash;
+use Splash\Core\Dictionary\SplFields;
+use Splash\Core\Helpers\StringConverter;
 
 /**
  * Manage Product Additional Fields
  */
-class AdditionalFieldsManager
+class AdditionalFieldsManager implements ShippingBoConnectorAwareInterface
 {
     use ShippingBoConnectorAwareTrait;
 
@@ -73,7 +75,11 @@ class AdditionalFieldsManager
             return array();
         }
 
-        return $fields;
+        return array_filter(
+            $fields,
+            static fn (mixed $type, mixed $key): bool => is_string($key) && !empty($key) && is_string($type),
+            ARRAY_FILTER_USE_BOTH
+        );
     }
 
     /**
@@ -89,7 +95,7 @@ class AdditionalFieldsManager
             array_values($this->getConfiguredFields())
         );
 
-        return $this->canonicalTypes[$fieldKey] ?? SPL_T_VARCHAR;
+        return $this->canonicalTypes[$fieldKey] ?? SplFields::VARCHAR;
     }
 
     /**
