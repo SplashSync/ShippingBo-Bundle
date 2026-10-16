@@ -16,38 +16,22 @@
 namespace Splash\Connectors\ShippingBo\Objects;
 
 use Exception;
-use Splash\Bundle\Models\AbstractStandaloneObject;
-use Splash\Client\Splash;
+use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
+use Splash\Connectors\ShippingBo\Dictionary\ConfigKeys;
 use Splash\Connectors\ShippingBo\Models\Actions\ProductListAction;
-use Splash\Connectors\ShippingBo\Models\Api;
-use Splash\Connectors\ShippingBo\Services\ShippingBoConnector;
-use Splash\Models\Objects\IntelParserTrait;
-use Splash\Models\Objects\ListsTrait;
-use Splash\Models\Objects\ObjectsTrait;
-use Splash\Models\Objects\PrimaryKeysAwareInterface;
-use Splash\Models\Objects\SimpleFieldsTrait;
-use Splash\OpenApi\Models\Objects as ApiModels;
-use Splash\OpenApi\Visitor\AbstractVisitor as Visitor;
-use Splash\OpenApi\Visitor\JsonVisitor;
+use Splash\Connectors\ShippingBo\Models\Metadata;
+use Splash\Core\Client\Splash;
+use Splash\Core\Interfaces\Object\PrimaryKeysAwareInterface;
+use Splash\OpenApi\Models\Objects\AbstractRestAndMetadataObject;
 
 /**
  * ShippingBo Implementation of Products
  */
-class Product extends AbstractStandaloneObject implements PrimaryKeysAwareInterface
+class Product extends AbstractRestAndMetadataObject implements PrimaryKeysAwareInterface
 {
     //====================================================================//
-    // Splash Php Core Traits
-    use IntelParserTrait;
-    use SimpleFieldsTrait;
-    use ObjectsTrait;
-    use ListsTrait;
-
-    //====================================================================//
-    // OpenApi Traits
-    use ApiModels\SimpleFieldsTrait;
-    use ApiModels\ListFieldsGetTrait;
-    use ApiModels\ListFieldsSetTrait;
-    use ApiModels\ObjectsListTrait;
+    // ShippingBo Core Traits
+    use Core\VisitorAwareTrait;
 
     //====================================================================//
     // Products Traits
@@ -60,25 +44,6 @@ class Product extends AbstractStandaloneObject implements PrimaryKeysAwareInterf
     use Product\AdditionalFieldsTrait;
     use Product\WarehouseSlotsStockTrait;
     use Product\SupplierFilterTrait;
-
-    //====================================================================//
-    // Object Definition Parameters
-    //====================================================================//
-
-    /**
-     * {@inheritdoc}
-     */
-    protected static string $name = "Product";
-
-    /**
-     * {@inheritdoc}
-     */
-    protected static string $description = "ShippingBo Product Object";
-
-    /**
-     * {@inheritdoc}
-     */
-    protected static string $ico = "fa fa-product-hunt";
 
     //====================================================================//
     // Object Synchronization Recommended Configuration
@@ -99,16 +64,9 @@ class Product extends AbstractStandaloneObject implements PrimaryKeysAwareInterf
     //====================================================================//
 
     /**
-     * @phpstan-var  Api\Product
+     * @var Metadata\Product
      */
     protected object $object;
-
-    /**
-     * Open Api Shipment Visitor
-     *
-     * @var Visitor
-     */
-    protected Visitor $visitor;
 
     /**
      * Class Constructor
@@ -118,65 +76,26 @@ class Product extends AbstractStandaloneObject implements PrimaryKeysAwareInterf
     public function __construct(
         protected ShippingBoConnector $connector
     ) {
+        parent::__construct(
+            $connector->getVisitor(Metadata\Product::class),
+            $connector->getMetadataAdapter(),
+            Metadata\Product::class
+        );
         //====================================================================//
         //  Load Translation File
         Splash::translator()->load('local');
         //====================================================================//
-        // Prepare Api Visitor
-        $this->getVisitor();
-    }
-
-    /**
-     * Get Shipment API Visitor
-     *
-     * @throws Exception
-     */
-    public function getVisitor(): Visitor
-    {
-        if (!isset($this->visitor)) {
-            $isSandbox = $this->connector->isSandbox();
-
-            $this->visitor = new JsonVisitor(
-                $this->connector->getConnexion(),
-                $this->connector->getHydrator(),
-                Api\Product::class
-            );
-            $this->visitor->setModel(
-                Api\Product::class,
-                "/products",
-                "/products/{id}",
-                array("id", "stock")
-            );
-            $this->visitor->setListAction(
-                ProductListAction::class,
-                array(
-                    "pageKey" => $isSandbox ? "offset" : null,
-                    "offsetKey" => $isSandbox ? null : "offset",
-                )
-            );
-        }
-
-        return $this->visitor;
-    }
-
-    /**
-     * {@inheritdoc}
-     */
-    public function configure(string $type, string $webserviceId, array $configuration): self
-    {
-        parent::configure($type, $webserviceId, $configuration);
-
-        try {
-            $this->getVisitor()->setListAction(
-                ProductListAction::class,
-                array(
-                    "forceCounter" => $this->getParameter("ForceProductCount", 0),
-                )
-            );
-        } catch (Exception) {
-            Splash::log()->errTrace("Unable to configure products listing action");
-        }
-
-        return $this;
+        // Setup Api Visitor
+        $isSandbox = $connector->isSandbox();
+        $forceCounter = $connector->getParameter(ConfigKeys::FORCE_PRODUCT_COUNT, 0);
+        $this->getVisitor()->setListAction(
+            ProductListAction::class,
+            array(
+                "pageKey" => $isSandbox ? "offset" : null,
+                "offsetKey" => $isSandbox ? null : "offset",
+                ProductListAction::IS_SANDBOX => $isSandbox,
+                ProductListAction::FORCE_COUNTER => is_numeric($forceCounter) ? (int) $forceCounter : 0,
+            )
+        );
     }
 }
