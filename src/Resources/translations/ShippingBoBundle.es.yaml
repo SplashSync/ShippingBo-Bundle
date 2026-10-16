@@ -1,0 +1,99 @@
+
+## Node Variables
+var:
+    apiurl:
+        label:  Url del webservice
+        desc:   "Url de la API de ShippingBo a utilizar."
+
+    apiuser:
+        label:  Usuario API | ID de cuenta
+        desc:   "El ID de su cuenta ShippingBo o el email del usuario."
+
+    apikey:
+        label:  Clave API | Token
+        desc:   "Las claves API dan acceso completo a su cuenta, manténgalas seguras."
+
+    timezone:
+        label:  Zona horaria de las fechas
+        desc:   "Zona horaria utilizada para las fechas en ShippingBo."
+
+    minObjectDate:
+        label:  "Fecha de creación mínima"
+        desc:   "Fecha de creación de origen mínima, los objetos anteriores no se exportan."
+
+    carriers:
+        label:      "Métodos de envío conocidos"
+        desc:       "Complete esta lista para cambiar el comportamiento de los métodos de envío en Splash."
+        default:    "Por defecto - Enviar tal cual."
+        rejected:   "RECHAZADO - El pedido no debe enviarse."
+
+    shipping:
+        default:
+            label:      "Método de envío por defecto"
+            desc:       "Método de envío utilizado por defecto por Splash."
+
+    origin:
+        label:      "Orígenes de pedido conocidos"
+        desc:       "Complete esta lista para filtrar los pedidos por origen."
+        default:    "Por defecto - Enviar a ShippingBo."
+        rejected:   "RECHAZADO - No debe enviarse."
+
+    products:
+        additionalFields:
+            label:      "Campos adicionales de productos"
+            bool:       "Booleano"
+            varchar:    "Texto"
+
+        supplierFilter:
+            label:      "Filtrar productos por proveedor"
+            desc:       "Desactiva la sincronización de los productos cuyo código de proveedor no está en esta lista."
+            sync:       "Sincronizar los productos de este proveedor."
+            block:      "Bloquear los productos de este proveedor."
+
+        forcedCounter:
+            label:      "Forzar el número de productos"
+            desc:       "Fuerza el número de productos cuando Splash lee las listas de productos."
+
+    defaultSlot:
+        label:      "Ubicaciones de almacén por defecto"
+        desc:       "Ubicaciones utilizadas cuando Splash cierra manualmente un pedido.
+                    Solo se usa con la gestión de stock avanzada."
+
+    readSlots:
+        label:      "Ubicaciones de almacén leídas"
+        desc:       "Ubicaciones de almacén seguidas por Splash."
+
+    writeSlots:
+        label:      "Ubicaciones de almacén modificables"
+        desc:       "Ubicaciones de almacén que Splash puede modificar."
+
+## Node Profile
+profile:
+    connection:
+        title:  Conexión API
+    card:
+        title:  ShippingBo API V1
+        label:  Conecte su cuenta Splash con la API de ShippingBo
+
+### Node Api Actions
+admin:
+    selftest:   Configuración del conector ShippingBo
+    connect:    Conexión a la API de ShippingBo
+    sandbox:
+        enabled:    El modo sandbox está activado
+
+    warehouse:
+        title:      "Ubicaciones de almacén"
+        count:      "%WhSlotsCount% ubicaciones de almacén detectadas"
+        empty:      "No se ha detectado ninguna ubicación de almacén"
+        update:     "Actualizar la lista de ubicaciones"
+        msg:        "Ubicaciones de almacén actualizadas"
+        err:        "No se puede actualizar la lista de ubicaciones"
+
+    webhooks:
+        title:      Configuración de los webhooks
+        update:     "Actualizar la configuración de los webhooks"
+        valid:      "¡La configuración de los webhooks es correcta!"
+        invalid:    "La configuración de los webhooks está incompleta"
+        msg:        "Configuración de los webhooks actualizada"
+        err:        "No se puede actualizar la configuración de los webhooks"

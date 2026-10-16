@@ -1,0 +1,99 @@
+
+## Node Variables
+var:
+    apiurl:
+        label:  Webservice-Url
+        desc:   "Die zu verwendende Url der ShippingBo-API."
+
+    apiuser:
+        label:  API-Benutzer | Konto-ID
+        desc:   "Ihre ShippingBo-Konto-ID oder die E-Mail des Benutzers."
+
+    apikey:
+        label:  API-Schlüssel | Token
+        desc:   "API-Schlüssel gewähren vollen Zugriff auf Ihr Konto, bewahren Sie sie sicher auf."
+
+    timezone:
+        label:  Zeitzone der Daten
+        desc:   "Zeitzone für Datumsangaben in ShippingBo."
+
+    minObjectDate:
+        label:  "Minimales Erstellungsdatum"
+        desc:   "Minimales Erstellungsdatum am Ursprung, ältere Objekte werden nicht exportiert."
+
+    carriers:
+        label:      "Bekannte Versandarten"
+        desc:       "Füllen Sie diese Liste aus, um das Verhalten der Versandarten in Splash zu ändern."
+        default:    "Standard - Unverändert senden."
+        rejected:   "ABGELEHNT - Die Bestellung darf nicht gesendet werden."
+
+    shipping:
+        default:
+            label:      "Standard-Versandart"
+            desc:       "Von Splash standardmäßig verwendete Versandart."
+
+    origin:
+        label:      "Bekannte Bestellherkünfte"
+        desc:       "Füllen Sie diese Liste aus, um Bestellungen nach Herkunft zu filtern."
+        default:    "Standard - An ShippingBo senden."
+        rejected:   "ABGELEHNT - Darf nicht gesendet werden."
+
+    products:
+        additionalFields:
+            label:      "Zusätzliche Produktfelder"
+            bool:       "Boolesch"
+            varchar:    "Text"
+
+        supplierFilter:
+            label:      "Produkte nach Lieferant filtern"
+            desc:       "Deaktiviert die Synchronisierung von Produkten, deren Lieferantencode nicht in dieser Liste steht."
+            sync:       "Produkte dieses Lieferanten synchronisieren."
+            block:      "Produkte dieses Lieferanten sperren."
+
+        forcedCounter:
+            label:      "Produktanzahl erzwingen"
+            desc:       "Erzwingt die Produktanzahl, wenn Splash Produktlisten liest."
+
+    defaultSlot:
+        label:      "Standard-Lagerplätze"
+        desc:       "Lagerplätze, die verwendet werden, wenn Splash eine Bestellung manuell abschließt.
+                    Nur mit erweiterter Lagerverwaltung verwendet."
+
+    readSlots:
+        label:      "Gelesene Lagerplätze"
+        desc:       "Von Splash verfolgte Lagerplätze."
+
+    writeSlots:
+        label:      "Beschreibbare Lagerplätze"
+        desc:       "Lagerplätze, die Splash ändern darf."
+
+## Node Profile
+profile:
+    connection:
+        title:  API-Verbindung
+    card:
+        title:  ShippingBo API V1
+        label:  Verbinden Sie Ihr Splash-Konto mit der ShippingBo-API
+
+### Node Api Actions
+admin:
+    selftest:   Konfiguration des ShippingBo-Connectors
+    connect:    Verbindung zur ShippingBo-API
+    sandbox:
+        enabled:    Der Sandbox-Modus ist aktiviert
+
+    warehouse:
+        title:      "Lagerplätze"
+        count:      "%WhSlotsCount% Lagerplätze erkannt"
+        empty:      "Keine Lagerplätze erkannt"
+        update:     "Liste der Lagerplätze aktualisieren"
+        msg:        "Lagerplätze aktualisiert"
+        err:        "Die Liste der Lagerplätze konnte nicht aktualisiert werden"
+
+    webhooks:
+        title:      Webhook-Konfiguration
+        update:     "Webhook-Konfiguration aktualisieren"
+        valid:      "Die Webhook-Konfiguration ist korrekt!"
+        invalid:    "Die Webhook-Konfiguration ist unvollständig"
+        msg:        "Webhook-Konfiguration aktualisiert"
+        err:        "Die Webhook-Konfiguration konnte nicht aktualisiert werden"

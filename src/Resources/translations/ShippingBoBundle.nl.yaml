@@ -1,0 +1,99 @@
+
+## Node Variables
+var:
+    apiurl:
+        label:  Webservice-url
+        desc:   "De te gebruiken url van de ShippingBo-API."
+
+    apiuser:
+        label:  API-gebruiker | Account-ID
+        desc:   "Uw ShippingBo-account-ID of het e-mailadres van de gebruiker."
+
+    apikey:
+        label:  API-sleutel | Token
+        desc:   "API-sleutels geven volledige toegang tot uw account, bewaar ze veilig."
+
+    timezone:
+        label:  Tijdzone van de datums
+        desc:   "Tijdzone die voor datums in ShippingBo wordt gebruikt."
+
+    minObjectDate:
+        label:  "Minimale aanmaakdatum"
+        desc:   "Minimale aanmaakdatum bij de bron, oudere objecten worden niet geëxporteerd."
+
+    carriers:
+        label:      "Bekende verzendmethoden"
+        desc:       "Vul deze lijst in om het gedrag van verzendmethoden in Splash te wijzigen."
+        default:    "Standaard - Ongewijzigd verzenden."
+        rejected:   "GEWEIGERD - De bestelling mag niet worden verzonden."
+
+    shipping:
+        default:
+            label:      "Standaard verzendmethode"
+            desc:       "Verzendmethode die Splash standaard gebruikt."
+
+    origin:
+        label:      "Bekende bestelherkomsten"
+        desc:       "Vul deze lijst in om bestellingen op herkomst te filteren."
+        default:    "Standaard - Naar ShippingBo verzenden."
+        rejected:   "GEWEIGERD - Mag niet worden verzonden."
+
+    products:
+        additionalFields:
+            label:      "Extra productvelden"
+            bool:       "Booleaans"
+            varchar:    "Tekst"
+
+        supplierFilter:
+            label:      "Producten filteren op leverancier"
+            desc:       "Schakelt de synchronisatie uit van producten waarvan de leverancierscode niet in deze lijst staat."
+            sync:       "Producten van deze leverancier synchroniseren."
+            block:      "Producten van deze leverancier blokkeren."
+
+        forcedCounter:
+            label:      "Aantal producten forceren"
+            desc:       "Forceert het aantal producten wanneer Splash productlijsten leest."
+
+    defaultSlot:
+        label:      "Standaard magazijnlocaties"
+        desc:       "Locaties die worden gebruikt wanneer Splash een bestelling handmatig afsluit.
+                    Alleen gebruikt met geavanceerd voorraadbeheer."
+
+    readSlots:
+        label:      "Gelezen magazijnlocaties"
+        desc:       "Magazijnlocaties die door Splash worden gevolgd."
+
+    writeSlots:
+        label:      "Wijzigbare magazijnlocaties"
+        desc:       "Magazijnlocaties die Splash mag wijzigen."
+
+## Node Profile
+profile:
+    connection:
+        title:  API-verbinding
+    card:
+        title:  ShippingBo API V1
+        label:  Verbind uw Splash-account met de ShippingBo-API
+
+### Node Api Actions
+admin:
+    selftest:   Configuratie van de ShippingBo-connector
+    connect:    Verbinding met de ShippingBo-API
+    sandbox:
+        enabled:    De sandboxmodus is ingeschakeld
+
+    warehouse:
+        title:      "Magazijnlocaties"
+        count:      "%WhSlotsCount% magazijnlocaties gedetecteerd"
+        empty:      "Geen magazijnlocaties gedetecteerd"
+        update:     "Lijst met locaties vernieuwen"
+        msg:        "Magazijnlocaties bijgewerkt"
+        err:        "Kan de lijst met locaties niet bijwerken"
+
+    webhooks:
+        title:      Webhookconfiguratie
+        update:     "Webhookconfiguratie vernieuwen"
+        valid:      "De webhookconfiguratie is correct!"
+        invalid:    "De webhookconfiguratie is onvolledig"
+        msg:        "Webhookconfiguratie bijgewerkt"
+        err:        "Kan de webhookconfiguratie niet bijwerken"
