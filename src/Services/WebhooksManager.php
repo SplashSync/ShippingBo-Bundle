@@ -16,14 +16,15 @@
 namespace Splash\Connectors\ShippingBo\Services;
 
 use Exception;
-use Splash\Client\Splash;
+use Splash\Connectors\ShippingBo\Interfaces\ShippingBoConnectorAwareInterface;
 use Splash\Connectors\ShippingBo\Models\Connector\ShippingBoConnectorAwareTrait;
 use Splash\Connectors\ShippingBo\Objects\Webhook;
+use Splash\Core\Client\Splash;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
 use Webmozart\Assert\Assert;
 
-class WebhooksManager
+class WebhooksManager implements ShippingBoConnectorAwareInterface
 {
     use ShippingBoConnectorAwareTrait;
 
@@ -146,7 +147,7 @@ class WebhooksManager
 
         //====================================================================//
         // Add Splash WebHooks
-        return (false !== $this->getWebHooksMapper()->set(null, $config));
+        return (null !== $this->getWebHooksMapper()->set(null, $config));
     }
 
     /**
