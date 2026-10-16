@@ -13,11 +13,13 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api\Product;
+namespace Splash\Connectors\ShippingBo\Models\Metadata\Product;
 
-use JMS\Serializer\Annotation as JMS;
-use Splash\Models\Objects\ImagesTrait;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Core\Dictionary\SplFields;
+use Splash\Core\Helpers\ImagesHelper;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -25,50 +27,28 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 trait ProductImageTrait
 {
-    use ImagesTrait;
-
     /**
      * Product Picture Url.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("picture_url")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @SPL\Type("url")
-     *
-     * @SPL\Prefer("write")
-     *
-     * @SPL\Group("Meta")
-     *
-     * @SPL\Microdata({"http://schema.org/Product", "coverImageUrl"})
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("picture_url")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Field(type: SplFields::URL, group: "Meta")]
+    #[SPL\Microdata("http://schema.org/Product", "coverImageUrl")]
     public ?string $pictureUrl = null;
 
     /**
      * Product Picture Definition.
      *
      * @var null|array
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\Type("array")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @SPL\Type("image")
-     *
-     * @SPL\Prefer("write")
-     *
-     * @SPL\Group("Meta")
-     *
-     * @SPL\Microdata({"http://schema.org/Product", "coverImage"})
      */
+    #[Assert\Type("string")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(type: SplFields::IMG, group: "Meta")]
+    #[SPL\Microdata("http://schema.org/Product", "coverImage")]
+    #[SPL\IsReadOnly]
     public ?array $picture = null;
 
     //====================================================================//
@@ -87,13 +67,13 @@ trait ProductImageTrait
         }
         //====================================================================//
         // Touch Image with Curl (In Case first reading)
-        if (!self::images()->touchRemoteFile($this->pictureUrl)) {
+        if (!ImagesHelper::touchRemoteFile($this->pictureUrl)) {
             return null;
         }
 
         //====================================================================//
         // Encode Image Infos from Url
-        return self::images()->encodeFromUrl(
+        return ImagesHelper::encodeFromUrl(
             "Product Picture",
             $this->pictureUrl,
             $this->pictureUrl
