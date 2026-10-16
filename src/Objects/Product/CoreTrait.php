@@ -16,6 +16,7 @@
 namespace Splash\Connectors\ShippingBo\Objects\Product;
 
 use Splash\Connectors\ShippingBo\Configurators\ProductConfigurator;
+use Splash\Core\Dictionary\SplFields;
 
 trait CoreTrait
 {
@@ -32,7 +33,7 @@ trait CoreTrait
         );
         //====================================================================//
         // Active => Product Is available_for_order
-        $this->fieldsFactory()->create(SPL_T_BOOL)
+        $this->fieldsFactory()->create(SplFields::BOOL)
             ->identifier("enabled")
             ->name("[Technical] Active")
             ->microData("http://schema.org/Product", "offered")
@@ -71,7 +72,7 @@ trait CoreTrait
      *
      * @return void
      *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @SuppressWarnings(UnusedFormalParameter)
      */
     private function setCoreFields(string $fieldName, $fieldData)
     {

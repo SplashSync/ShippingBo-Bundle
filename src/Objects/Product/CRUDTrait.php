@@ -17,21 +17,14 @@ namespace Splash\Connectors\ShippingBo\Objects\Product;
 
 use Exception;
 use Splash\Connectors\ShippingBo\Dictionary\ProductAdditionalFields;
-use Splash\Connectors\ShippingBo\Models\Api\Product;
-use Splash\Core\SplashCore as Splash;
-use Splash\OpenApi\Models\Objects\CRUDTrait as OpenApiCRUDTrait;
+use Splash\Connectors\ShippingBo\Models\Metadata\Product;
+use Splash\Core\Client\Splash;
 
 /**
  * ShippingBo Product CRUD Functions
  */
 trait CRUDTrait
 {
-    use OpenApiCRUDTrait{
-        OpenApiCRUDTrait::create as coreCreate;
-        OpenApiCRUDTrait::update as coreUpdate;
-        OpenApiCRUDTrait::delete as coreDelete;
-    }
-
     /**
      * @throws Exception
      *
@@ -93,7 +86,7 @@ trait CRUDTrait
     /**
      * @inheritDoc
      */
-    public function delete(string $objectId = null): bool
+    public function delete(?string $objectId = null): bool
     {
         //====================================================================//
         // Stack Trace
@@ -117,7 +110,7 @@ trait CRUDTrait
         }
         //====================================================================//
         // Delete Remote Object
-        $deleteResponse = $this->visitor->delete($object);
+        $deleteResponse = $this->getVisitor()->delete($object);
 
         return $deleteResponse->isSuccess();
     }

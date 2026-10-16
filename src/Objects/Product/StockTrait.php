@@ -16,7 +16,8 @@
 namespace Splash\Connectors\ShippingBo\Objects\Product;
 
 use Exception;
-use Splash\Client\Splash;
+use Splash\Core\Client\Splash;
+use Splash\Core\Dictionary\SplFields;
 
 /**
  * Product Stocks Trait
@@ -32,7 +33,7 @@ trait StockTrait
     {
         //====================================================================//
         // Stock Reel
-        $this->fieldsFactory()->create(SPL_T_INT)
+        $this->fieldsFactory()->create(SplFields::INT)
             ->identifier("stock_available")
             ->name("Available Stock")
             ->microData("http://schema.org/Offer", "inventoryLevel")
@@ -78,7 +79,7 @@ trait StockTrait
             case 'stock_available':
                 //====================================================================//
                 // Compare Stocks
-                $variation = (int) ($fieldData - $this->object->stock);
+                $variation = (is_numeric($fieldData) ? (int) $fieldData : 0) - (int) $this->object->stock;
                 if (0 == $variation) {
                     break;
                 }

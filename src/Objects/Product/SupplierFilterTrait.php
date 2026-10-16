@@ -16,7 +16,7 @@
 namespace Splash\Connectors\ShippingBo\Objects\Product;
 
 use Splash\Connectors\ShippingBo\Dictionary\SupplierFilterModes;
-use Splash\Core\SplashCore as Splash;
+use Splash\Core\Client\Splash;
 
 /**
  * Filter Sbo Product Creation by Supplier Name
@@ -75,9 +75,13 @@ trait SupplierFilterTrait
             return array();
         }
 
-        return array_combine(
-            array_map(fn ($key) => strtolower(trim($key)), array_keys($knownSuppliers)),
-            $knownSuppliers
-        );
+        $modes = array();
+        foreach ($knownSuppliers as $supplier => $mode) {
+            if (is_string($mode)) {
+                $modes[strtolower(trim((string) $supplier))] = $mode;
+            }
+        }
+
+        return $modes;
     }
 }

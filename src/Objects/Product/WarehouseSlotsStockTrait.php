@@ -15,6 +15,8 @@
 
 namespace Splash\Connectors\ShippingBo\Objects\Product;
 
+use Splash\Core\Dictionary\SplFields;
+
 /**
  * Product Stocks on Warehouse Slots Trait
  */
@@ -39,7 +41,7 @@ trait WarehouseSlotsStockTrait
             $slotName = !empty($activeSlot['name']) ? $activeSlot['name'] : sprintf("Slot%d", $slotId);
             //====================================================================//
             // Register Slot Inventory Level
-            $this->fieldsFactory()->create(SPL_T_INT)
+            $this->fieldsFactory()->create(SplFields::INT)
                 ->identifier(sprintf("stock_available_%d", $slotId))
                 ->name(sprintf("Stock on %s", $slotName))
                 ->group("Warehouse Slots")
