@@ -21,9 +21,9 @@ use Splash\Connectors\ShippingBo\Form\DebugFormType;
 use Splash\Connectors\ShippingBo\Form\EditFormType;
 
 /**
- * Connector Configuration
+ * ShippingBo Connector Profile, Templates, Forms & Actions
  */
-trait ConfigurationTrait
+trait ProfileTrait
 {
     //====================================================================//
     // Profile Interfaces
@@ -39,7 +39,7 @@ trait ConfigurationTrait
         return array(
             'enabled' => true,                                      // is Connector Enabled
             'beta' => false,                                        // is this a Beta release
-            'type' => self::TYPE_HIDDEN,                            // Connector Type or Mode
+            'type' => self::TYPE_ACCOUNT,                           // Connector Type or Mode
             'name' => 'shippingbo',                                 // Connector code (lowercase, no space allowed)
             'connector' => 'splash.connectors.shippingbo',          // Connector Symfony Service
             'title' => 'profile.card.title',                        // Public short name

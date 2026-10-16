@@ -15,7 +15,7 @@
 
 namespace Splash\Connectors\ShippingBo\Models\Connector;
 
-use Splash\Connectors\ShippingBo\Services\ShippingBoConnector;
+use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
 
 /**
  * Makes a Service Aware of ShippingBo Connector
