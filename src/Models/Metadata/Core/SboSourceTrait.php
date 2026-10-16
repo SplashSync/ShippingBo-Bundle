@@ -15,52 +15,39 @@
 
 namespace Splash\Connectors\ShippingBo\Models\Metadata\Core;
 
-use JMS\Serializer\Annotation as JMS;
 use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * Object Source Trait
+ * ShippingBo Objects Source: the Application that pushed the Object
  */
 trait SboSourceTrait
 {
     /**
      * The Entity Source Name.
      */
-    #[
-        Assert\NotNull,
-        Assert\Type("string"),
-        JMS\SerializedName("source"),
-        JMS\Groups(array("Read", "Write", "List", "Required")),
-        SPL\Field(
-            name: "Source",
-            desc: "The Entity Source Name.",
-        ),
-    ]
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("source")]
+    #[Serializer\Groups(SplGroups::ALL)]
+    #[SPL\Field(name: "Source", desc: "The Entity Source Name.")]
+    #[SPL\IsRequired]
+    #[SPL\Flags(listed: true)]
     public string $source = "Splashsync";
 
     /**
      * The Entity Source Reference.
      */
-    #[
-        Assert\NotNull,
-        Assert\Type("string"),
-        JMS\SerializedName("source_ref"),
-        JMS\Groups(array("Read", "Write", "List", "Required")),
-        JMS\Accessor(
-            getter: "getSourceRef",
-        ),
-        SPL\Field(
-            name: "Source ref.",
-            desc: "The Entity Source Reference.",
-        ),
-        SPL\Flags(listed: true, searchable: true),
-        SPL\Microdata("http://splashync.com/schemas", "ObjectId"),
-        SPL\Accessor(
-            setter: "setSourceRef"
-        ),
-        SPL\IsRequired,
-    ]
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("source_ref")]
+    #[Serializer\Groups(SplGroups::ALL)]
+    #[SPL\Field(name: "Source ref.", desc: "The Entity Source Reference.")]
+    #[SPL\Microdata("http://splashync.com/schemas", "ObjectId")]
+    #[SPL\IsRequired]
+    #[SPL\Flags(listed: true, searchable: true)]
     public string $source_ref;
 
     /**
@@ -76,8 +63,8 @@ trait SboSourceTrait
     /**
      * Get Source ref
      */
-    public function getSourceRef(): string
+    public function getSourceRef(): ?string
     {
-        return $this->source_ref;
+        return $this->source_ref ?? null;
     }
 }

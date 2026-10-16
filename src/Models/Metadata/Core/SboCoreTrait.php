@@ -16,46 +16,35 @@
 namespace Splash\Connectors\ShippingBo\Models\Metadata\Core;
 
 use DateTime;
-use JMS\Serializer\Annotation as JMS;
 use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * Object Source Trait
+ * ShippingBo Objects Creation & Update Dates
  */
 trait SboCoreTrait
 {
     /**
      * The creation timestamp of the entity.
      */
-    #[
-        Assert\Type("DateTime"),
-        JMS\SerializedName("created_at"),
-        JMS\Groups(array("Read")),
-        SPL\Microdata("http://schema.org/DataFeedItem", "dateCreated"),
-        SPL\Field(
-            name: "Created At",
-            desc: "The creation timestamp of the entity.",
-            group: "Meta"
-        ),
-        SPL\IsReadOnly
-    ]
-    public ?DateTime $createdAt;
+    #[Assert\Type("DateTime")]
+    #[Serializer\SerializedName("created_at")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(name: "Created At", desc: "The creation timestamp of the entity.", group: "Meta")]
+    #[SPL\Microdata("http://schema.org/DataFeedItem", "dateCreated")]
+    #[SPL\IsReadOnly]
+    public ?DateTime $createdAt = null;
 
     /**
      * The update timestamp of the entity.
      */
-    #[
-        Assert\Type("DateTime"),
-        JMS\SerializedName("updated_at"),
-        JMS\Groups(array("Read")),
-        SPL\Microdata("http://schema.org/DataFeedItem", "dateUpdated"),
-        SPL\Field(
-            name: "Updated At",
-            desc: "The update timestamp of the entity.",
-            group: "Meta"
-        ),
-        SPL\IsReadOnly
-    ]
-    public ?DateTime $updatedAt;
+    #[Assert\Type("DateTime")]
+    #[Serializer\SerializedName("updated_at")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(name: "Updated At", desc: "The update timestamp of the entity.", group: "Meta")]
+    #[SPL\Microdata("http://schema.org/DataFeedItem", "dateUpdated")]
+    #[SPL\IsReadOnly]
+    public ?DateTime $updatedAt = null;
 }
