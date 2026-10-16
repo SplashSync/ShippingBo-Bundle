@@ -55,15 +55,15 @@ class Version202411ShippingMethodsFixtures extends AbstractMigration implements 
     }
 
     /**
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
-     * @SuppressWarnings(PHPMD.ShortMethodName)
+     * @SuppressWarnings(UnusedFormalParameter)
+     * @SuppressWarnings(ShortMethodName)
      */
     public function up(Schema $schema): void
     {
     }
 
     /**
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @SuppressWarnings(UnusedFormalParameter)
      */
     public function postUp(Schema $schema): void
     {
@@ -80,14 +80,14 @@ class Version202411ShippingMethodsFixtures extends AbstractMigration implements 
     }
 
     /**
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @SuppressWarnings(UnusedFormalParameter)
      */
     public function down(Schema $schema): void
     {
     }
 
     /**
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @SuppressWarnings(UnusedFormalParameter)
      */
     public function postDown(Schema $schema): void
     {

@@ -1,0 +1,48 @@
+################################################################################
+#
+#  This file is part of SplashSync Project.
+#
+#  Copyright (C) Splash Sync <www.splashsync.com>
+#
+#  This program is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+#
+#  For the full copyright and license information, please view the LICENSE
+#  file that was distributed with this source code.
+#
+#  @author Bernard Paquier <contact@splashsync.com>
+#
+################################################################################
+
+################################################################################
+# Splash Toolkit 3.0 Container
+#
+# Hosts the ShippingBo Connector, and exposes the Toolkit Mcp Server on /_mcp
+################################################################################
+
+services:
+
+    toolkit:
+        image:              'splashsync/toolkit:3.0'
+        container_name:     toolkit.shipping-bo.local
+        hostname:           toolkit.shipping-bo.local
+        volumes:
+            # Specify Local Configuration Files
+            - '${PWD}/.env:/app/.env:ro'
+            - '${PWD}/config/bundles.php:/app/config/bundles.php:ro'
+            - '${PWD}/config/packages/splash.yaml:/app/config/packages/splash.yaml:ro'
+            # Use Local Sources instead of Release
+            - '${PWD}/src/:/app/connectors/ShippingBo/:ro'
+            # Push Bridge Connector
+            # - '${PWD}/dist/:/app/bridges/:ro'
+            # Keep Connectors Settings & Oauth2 Tokens across image updates
+            - 'toolkit-var:/app/var'
+        env_file:           ${PWD}/.env
+        tty:                true
+        networks:
+            shippingbo:     { ipv4_address: 172.108.0.100, aliases: [ toolkit.shipping-bo.local ] }
+            splashsync:     { aliases: [ toolkit.shipping-bo.local ] }
+
+volumes:
+    toolkit-var:
