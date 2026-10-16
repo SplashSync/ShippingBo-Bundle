@@ -16,8 +16,8 @@
 namespace Splash\Connectors\ShippingBo\Widgets;
 
 use Splash\Bundle\Models\AbstractStandaloneWidget;
-use Splash\Connectors\ShippingBo\Services\ShippingBoConnector;
-use Splash\Core\SplashCore as Splash;
+use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
+use Splash\Core\Client\Splash;
 
 /**
  * ShippingBo Config SelfTest
@@ -66,7 +66,7 @@ class SelfTest extends AbstractStandaloneWidget
     /**
      * {@inheritdoc}
      *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @SuppressWarnings(UnusedFormalParameter)
      */
     public function get(array $parameters = array()): array
     {
