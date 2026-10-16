@@ -16,25 +16,27 @@
 namespace Splash\Connectors\ShippingBo\Objects;
 
 use Exception;
-use Splash\Client\Splash;
-use Splash\Connectors\ShippingBo\Models\Metadata as ApiModels;
-use Splash\Connectors\ShippingBo\Services\ShippingBoConnector;
-use Splash\Models\Objects\IntelParserTrait;
+use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
+use Splash\Connectors\ShippingBo\Models\Metadata;
+use Splash\Core\Client\Splash;
 use Splash\OpenApi\Action\Json;
-use Splash\OpenApi\Models\Metadata\AbstractApiMetadataObject;
+use Splash\OpenApi\Models\Objects\AbstractRestAndMetadataObject;
 
-class Webhook extends AbstractApiMetadataObject
+/**
+ * ShippingBo Update Hooks, only Visible in Debug Mode
+ */
+class Webhook extends AbstractRestAndMetadataObject
 {
     //====================================================================//
-    // Splash Php Core Traits
-    use IntelParserTrait;
+    // ShippingBo Core Traits
+    use Core\VisitorAwareTrait;
 
     //====================================================================//
     // General Class Variables
     //====================================================================//
 
     /**
-     * @var ApiModels\Webhook
+     * @var Metadata\Webhook
      */
     protected object $object;
 
@@ -47,24 +49,15 @@ class Webhook extends AbstractApiMetadataObject
         protected ShippingBoConnector $connector
     ) {
         parent::__construct(
+            $connector->getVisitor(Metadata\Webhook::class),
             $connector->getMetadataAdapter(),
-            $connector->getConnexion(),
-            $connector->getHydrator(),
-            ApiModels\Webhook::class
+            Metadata\Webhook::class
         );
-        $this->visitor->setTimezone("UTC");
         //====================================================================//
-        // Only Visible on Sandbox
-        $isSandbox = $this->connector->isSandbox();
-        //====================================================================//
-        // Prepare Api Visitor
-        $this->visitor->setModel(
-            ApiModels\Webhook::class,
-            "/update_hooks",
-            "/update_hooks/{id}",
-            array("id")
-        );
-        $this->visitor->setListAction(
+        // Setup Api Visitor
+        $isSandbox = $connector->isSandbox();
+        $this->getVisitor()->setTimezone("UTC");
+        $this->getVisitor()->setListAction(
             Json\ListAction::class,
             array(
                 "filterKey" => null,
