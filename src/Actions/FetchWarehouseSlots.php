@@ -17,8 +17,8 @@ namespace Splash\Connectors\ShippingBo\Actions;
 
 use Exception;
 use Splash\Bundle\Models\Local\ActionsTrait;
-use Splash\Client\Splash;
-use Splash\Connectors\ShippingBo\Services\ShippingBoConnector;
+use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
+use Splash\Core\Client\Splash;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;

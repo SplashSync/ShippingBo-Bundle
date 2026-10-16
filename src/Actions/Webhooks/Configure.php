@@ -16,7 +16,7 @@
 namespace Splash\Connectors\ShippingBo\Actions\Webhooks;
 
 use Splash\Bundle\Models\Local\ActionsTrait;
-use Splash\Connectors\ShippingBo\Services\ShippingBoConnector;
+use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;

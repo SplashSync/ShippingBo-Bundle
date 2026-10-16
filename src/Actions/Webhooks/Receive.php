@@ -16,6 +16,7 @@
 namespace Splash\Connectors\ShippingBo\Actions\Webhooks;
 
 use Splash\Bundle\Models\AbstractConnector;
+use Splash\Core\Dictionary\SplOperations;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -44,7 +45,7 @@ class Receive extends AbstractController
     /**
      * Splash Action
      */
-    private string $objectAction = SPL_A_UPDATE;
+    private string $objectAction = SplOperations::UPDATE;
 
     /**
      * Execute WebHook Public Action
@@ -129,15 +130,18 @@ class Receive extends AbstractController
         $this->objectType = self::KNOWN_CLASSES[$objectClass] ?? $objectClass;
         //====================================================================//
         // Contents Include Objects Infos
-        if (!isset($rawData["object"]) || !is_array($rawData["object"]) || empty($rawData["object"]['id'])) {
+        if (!is_array($rawData["object"] ?? null) || !is_scalar($rawData["object"]['id'] ?? null)) {
             return $this->getResponse(Response::HTTP_BAD_REQUEST, 'Malformed or missing data...');
         }
         $this->objectId = (string) $rawData["object"]['id'];
+        if (empty($this->objectId)) {
+            return $this->getResponse(Response::HTTP_BAD_REQUEST, 'Malformed or missing data...');
+        }
         //====================================================================//
         // Detect Objects Event Type
-        $this->objectAction = SPL_A_UPDATE;
+        $this->objectAction = SplOperations::UPDATE;
         if (!empty($rawData["additional_data"]['deleted'])) {
-            $this->objectAction = SPL_A_DELETE;
+            $this->objectAction = SplOperations::DELETE;
         }
 
         return null;
@@ -175,7 +179,7 @@ class Receive extends AbstractController
             $this->objectAction,
             'ShippingBo API',
             sprintf(
-                (SPL_A_DELETE == $this->objectAction)
+                (SplOperations::DELETE == $this->objectAction)
                     ? "%s deleted on ShippingBo"
                     : "%s modified on ShippingBo",
                 $this->objectType
