@@ -15,94 +15,44 @@
 
 namespace Splash\Connectors\ShippingBo\Hydrator;
 
-use Splash\OpenApi\Hydrator\Hydrator as BaseHydrator;
+use Splash\OpenApi\Hydrators\SymfonyHydrator;
 
 /**
- * ShippingBo API Objects Hydrator
+ * ShippingBo Api Objects Hydrator
+ *
+ * On top of the Symfony Hydrator:
+ * - extra data can be merged into the next extracted object (initial order totals);
+ * - null values & empty arrays are never sent to the Api.
  */
-class Hydrator extends BaseHydrator
+class Hydrator extends SymfonyHydrator
 {
     /**
-     * Additional Data for Extractor
+     * Additional Data merged into the Next Extract
      *
-     * @var array
+     * @var array<string, mixed>
      */
     private array $extractExtras = array();
 
     /**
-     * Extracts data from an object.
-     *
-     * @param object $object
-     *
-     * @return array
+     * @inheritDoc
      */
     public function extract(object $object): array
     {
-        $data = self::filter(array_merge(
-            parent::extract($object),
-            $this->extractExtras
-        ));
-        $this->extractExtras = array();
-
-        return $data;
+        return $this->withExtras(parent::extract($object));
     }
 
     /**
-     * Extracts required data from an object.
-     *
-     * @param object $object
-     *
-     * @return array
+     * @inheritDoc
      */
     public function extractRequired(object $object): array
     {
-        $data = self::filter(array_merge(
-            parent::extractRequired($object),
-            $this->extractExtras
-        ));
-        $this->extractExtras = array();
-
-        return $data;
+        return $this->withExtras(parent::extractRequired($object));
     }
 
     /**
-     * Hydrate object from array.
+     * Add Data to the Next Extracted Object
      *
-     * @param array  $data
-     * @param string $type
-     *
-     * @return object
-     */
-    public function hydrate(array $data, string $type): object
-    {
-        return parent::hydrate(
-            $data[constant($type."::ITEMS_PROP")] ?? $data,
-            $type
-        );
-    }
-
-    /**
-     * Hydrate many object from array.
-     *
-     * @param array  $data
-     * @param string $type
-     *
-     * @return object[]
-     */
-    public function hydrateMany(array $data, string $type): array
-    {
-        return parent::hydrateMany(
-            $data[constant($type."::COLLECTION_PROP")] ?? array(),
-            $type
-        );
-    }
-
-    /**
-     * Add Data to Next Extract from an object.
-     *
-     * @param array $extraData
-     *
-     * @return void
+     * @param array<string, mixed> $extraData
      */
     public function setExtractExtra(array $extraData): void
     {
@@ -110,19 +60,15 @@ class Hydrator extends BaseHydrator
     }
 
     /**
-     * Filter Output Data to Remove Nul Values
+     * Merge & Consume Extra Data, then Remove Empty Values
      */
-    private static function filter(array $data): array
+    private function withExtras(array $data): array
     {
-        return array_filter($data, function ($value) {
-            if (is_null($value)) {
-                return false;
-            }
-            if (is_array($value) && empty($value)) {
-                return false;
-            }
+        $data = array_merge($data, $this->extractExtras);
+        $this->extractExtras = array();
 
-            return true;
+        return array_filter($data, static function (mixed $value): bool {
+            return !is_null($value) && !(is_array($value) && empty($value));
         });
     }
 }
