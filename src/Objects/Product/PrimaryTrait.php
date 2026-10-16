@@ -35,14 +35,14 @@ trait PrimaryTrait
         }
         //====================================================================//
         // Configure List Action for Primary Request
-        $this->visitor->setListAction(
+        $this->getVisitor()->setListAction(
             ProductListAction::class,
             array(
                 "filterKey" => $this->connector->isSandbox()
                     ? "userRef"
                     : "search[user_ref__eq][]"
                 ,
-                "isSandBox" => $this->connector->isSandbox(),
+                ProductListAction::IS_SANDBOX => $this->connector->isSandbox(),
             )
         );
         //====================================================================//
