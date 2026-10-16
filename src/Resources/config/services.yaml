@@ -6,20 +6,21 @@ services:
     ################################################################################
     # SPLASH ShippingBo Connector Service
     splash.connectors.shippingbo:
-        class:      Splash\Connectors\ShippingBo\Services\ShippingBoConnector
-        bind:
-            $metaDir: "%kernel.cache_dir%"
-        tags:
-            - { name: "splash.connector" }
+        class:      Splash\Connectors\ShippingBo\Connector\ShippingBoConnector
+        shared:     false
 
     ################################################################################
     # Auto-wiring for Actions
     Splash\Connectors\ShippingBo\Actions\:
         resource:   '../../Actions'
         tags:
-            - { name: 'controller.service_arguments' }
+          - { name: 'controller.service_arguments' }
 
     ################################################################################
-    # Autowire for Services
+    # Auto-wiring for Services
     Splash\Connectors\ShippingBo\Services\:
         resource:   '../../Services'
+
+    ################################################################################
+    # ShippingBo Api Objects Hydrator
+    Splash\Connectors\ShippingBo\Hydrator\Hydrator: ~
