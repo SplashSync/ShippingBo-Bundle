@@ -15,7 +15,8 @@
 
 namespace Splash\Connectors\ShippingBo\Form;
 
-use Burgov\Bundle\KeyValueFormBundle\Form\Type\KeyValueType;
+use Splash\Bundle\Form\Type\KeyValueType;
+use Splash\Connectors\ShippingBo\Dictionary\ConfigKeys;
 use Splash\Connectors\ShippingBo\Dictionary\ProductAdditionalFields;
 use Splash\Connectors\ShippingBo\Dictionary\SupplierFilterModes;
 use Splash\Connectors\ShippingBo\Services\Product\WarehouseSlotsManager;
@@ -30,7 +31,9 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Throwable;
 
 /**
- * Base Form Type for ReCommerce Connectors Servers
+ * Base Form Type for ShippingBo Connectors Servers
+ *
+ * @SuppressWarnings(CouplingBetweenObjects)
  */
 abstract class AbstractShippingBoType extends AbstractType
 {
@@ -59,7 +62,7 @@ abstract class AbstractShippingBoType extends AbstractType
         $builder
             //==============================================================================
             // Optilog Api Host Url
-            ->add('WsHost', UrlType::class, array(
+            ->add(ConfigKeys::WS_HOST, UrlType::class, array(
                 'label' => "var.apiurl.label",
                 'help' => "var.apiurl.desc",
                 'required' => true,
@@ -82,7 +85,7 @@ abstract class AbstractShippingBoType extends AbstractType
         $builder
             //==============================================================================
             // Optilog Api Key For Authentification
-            ->add('ApiUser', TextType::class, array(
+            ->add(ConfigKeys::API_USER, TextType::class, array(
                 'label' => "var.apiuser.label",
                 'help' => "var.apiuser.desc",
                 'required' => true,
@@ -105,7 +108,7 @@ abstract class AbstractShippingBoType extends AbstractType
         $builder
             //==============================================================================
             // Optilog Api Key For Authentification
-            ->add('timezone', TimezoneType::class, array(
+            ->add(ConfigKeys::TIMEZONE, TimezoneType::class, array(
                 'label' => "var.timezone.label",
                 'help' => "var.timezone.desc",
                 'placeholder' => "Europe/Paris",
@@ -129,7 +132,7 @@ abstract class AbstractShippingBoType extends AbstractType
         $builder
             //==============================================================================
             // Optilog Api Key For Authentification
-            ->add('ApiKey', TextType::class, array(
+            ->add(ConfigKeys::API_KEY, TextType::class, array(
                 'label' => "var.apikey.label",
                 'help' => "var.apikey.desc",
                 'required' => true,
@@ -150,7 +153,7 @@ abstract class AbstractShippingBoType extends AbstractType
     protected function addMinObjectCreateDateField(FormBuilderInterface $builder): self
     {
         $builder
-            ->add('minObjectDate', DateTimeType::class, array(
+            ->add(ConfigKeys::MIN_OBJECT_DATE, DateTimeType::class, array(
                 'label' => "var.minObjectDate.label",
                 'help' => "var.minObjectDate.desc",
                 'widget' => 'single_text',
@@ -179,7 +182,7 @@ abstract class AbstractShippingBoType extends AbstractType
         }
 
         $builder
-            ->add('DefaultShippingMethod', ChoiceType::class, array(
+            ->add(ConfigKeys::DEFAULT_SHIPPING_METHOD, ChoiceType::class, array(
                 'label' => "var.shipping.default.label",
                 'help' => "var.shipping.default.desc",
                 'required' => true,
@@ -203,13 +206,13 @@ abstract class AbstractShippingBoType extends AbstractType
         try {
             /** @var array $data */
             $data = $builder->getData();
-            $choices = $data["ShippingMethodChoices"] ?? array();
+            $choices = $data[ConfigKeys::SHIPPING_METHOD_CHOICES] ?? array();
         } catch (Throwable $ex) {
             $choices = self::getStaticShippingMethodsChoices();
         }
 
         $builder
-            ->add('ShippingMethods', KeyValueType::class, array(
+            ->add(ConfigKeys::SHIPPING_METHODS, KeyValueType::class, array(
                 'label' => "var.carriers.label",
                 'help' => "var.carriers.desc",
                 'required' => false,
@@ -244,7 +247,7 @@ abstract class AbstractShippingBoType extends AbstractType
         );
 
         $builder
-            ->add('OrderOrigins', KeyValueType::class, array(
+            ->add(ConfigKeys::ORDER_ORIGINS, KeyValueType::class, array(
                 'label' => "var.origin.label",
                 'help' => "var.origin.desc",
                 'required' => false,
@@ -274,7 +277,7 @@ abstract class AbstractShippingBoType extends AbstractType
     protected function addItemsCountersField(FormBuilderInterface $builder): self
     {
         $builder
-            ->add("ForceProductCount", IntegerType::class, array(
+            ->add(ConfigKeys::FORCE_PRODUCT_COUNT, IntegerType::class, array(
                 'label' => "var.products.forcedCounter.label",
                 'help' => "var.products.forcedCounter.desc",
                 'required' => false,
@@ -301,10 +304,7 @@ abstract class AbstractShippingBoType extends AbstractType
             return $this;
         }
 
-        $choices = array_combine(
-            array_map(fn (array $whSlot) => sprintf("[%s] %s", $whSlot["id"], $whSlot["name"]), $whSlots),
-            array_keys($whSlots),
-        );
+        $choices = self::getWarehouseSlotsChoices($whSlots);
 
         $builder
             ->add(WarehouseSlotsManager::DEFAULT, ChoiceType::class, array(
@@ -335,10 +335,7 @@ abstract class AbstractShippingBoType extends AbstractType
             return $this;
         }
 
-        $choices = array_combine(
-            array_map(fn (array $whSlot) => sprintf("[%s] %s", $whSlot["id"], $whSlot["name"]), $whSlots),
-            array_keys($whSlots),
-        );
+        $choices = self::getWarehouseSlotsChoices($whSlots);
 
         $builder
             ->add(WarehouseSlotsManager::READ, ChoiceType::class, array(
@@ -420,5 +417,22 @@ abstract class AbstractShippingBoType extends AbstractType
         ;
 
         return $this;
+    }
+
+    /**
+     * Build Warehouse Slots Choices from Stored Slots
+     *
+     * @return array<string, int|string>
+     */
+    private static function getWarehouseSlotsChoices(array $whSlots): array
+    {
+        $choices = array();
+        foreach ($whSlots as $slotId => $whSlot) {
+            if (is_array($whSlot) && is_scalar($whSlot["id"] ?? null) && is_scalar($whSlot["name"] ?? null)) {
+                $choices[sprintf("[%s] %s", $whSlot["id"], $whSlot["name"])] = $slotId;
+            }
+        }
+
+        return $choices;
     }
 }

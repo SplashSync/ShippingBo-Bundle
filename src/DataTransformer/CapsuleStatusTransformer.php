@@ -16,7 +16,7 @@
 namespace Splash\Connectors\ShippingBo\DataTransformer;
 
 use Splash\Connectors\ShippingBo\Dictionary\SupplyCapsuleState;
-use Splash\Models\Objects\Order\Status;
+use Splash\Core\Dictionary\Objects\Order\Status;
 
 class CapsuleStatusTransformer
 {

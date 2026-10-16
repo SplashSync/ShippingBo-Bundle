@@ -15,6 +15,8 @@
 
 namespace Splash\Connectors\ShippingBo\Dictionary;
 
+use Splash\Core\Dictionary\SplFields;
+
 /**
  * Dictionary for Product Additional Fields Configurations
  */
@@ -31,8 +33,8 @@ class ProductAdditionalFields
     public static function getChoices() : array
     {
         return array(
-            self::toTransKey(strtolower(SPL_T_VARCHAR)) => SPL_T_VARCHAR,
-            self::toTransKey(strtolower(SPL_T_BOOL)) => SPL_T_BOOL,
+            self::toTransKey(strtolower(SplFields::VARCHAR)) => SplFields::VARCHAR,
+            self::toTransKey(strtolower(SplFields::BOOL)) => SplFields::BOOL,
         );
     }
 

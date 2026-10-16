@@ -28,7 +28,7 @@ class EditFormType extends AbstractShippingBoType
      * @param FormBuilderInterface $builder
      * @param array                $options
      *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @SuppressWarnings(UnusedFormalParameter)
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {

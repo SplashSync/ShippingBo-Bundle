@@ -15,8 +15,7 @@
 
 namespace Splash\Connectors\ShippingBo\DataTransformer;
 
-use Splash\Client\Splash;
-use Splash\Models\Objects\Order\Status;
+use Splash\Core\Dictionary\Objects\Order\Status;
 
 class StatusTransformer
 {
