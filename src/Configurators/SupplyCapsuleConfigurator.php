@@ -15,8 +15,8 @@
 
 namespace Splash\Connectors\ShippingBo\Configurators;
 
-use Splash\Client\Splash;
-use Splash\Models\AbstractConfigurator;
+use Splash\Core\Client\Splash;
+use Splash\Core\Models\AbstractConfigurator;
 
 /**
  * Main Supply Capsule Fields Configurator
@@ -24,6 +24,10 @@ use Splash\Models\AbstractConfigurator;
 class SupplyCapsuleConfigurator extends AbstractConfigurator
 {
     const CONFIGURATION = array(
+        //====================================================================//
+        // System - Source
+        //====================================================================//
+        "source" => array("required" => false, "inlist" => false),
         //====================================================================//
         // Supplier Order Items
         //====================================================================//

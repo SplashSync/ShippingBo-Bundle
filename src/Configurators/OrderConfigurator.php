@@ -15,8 +15,8 @@
 
 namespace Splash\Connectors\ShippingBo\Configurators;
 
-use Splash\Client\Splash;
-use Splash\Models\AbstractConfigurator;
+use Splash\Core\Client\Splash;
+use Splash\Core\Models\AbstractConfigurator;
 
 /**
  * Main Order Fields Configurator
