@@ -16,82 +16,87 @@
 namespace Splash\Connectors\ShippingBo\Models\Actions;
 
 use Splash\OpenApi\ApiResponse;
+use Splash\OpenApi\Dictionary\ActionOptions;
+use Splash\OpenApi\Interfaces\Visitor\VisitorInterface;
 use Splash\OpenApi\Models\Action\AbstractListAction;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/**
+ * ShippingBo Products List Action
+ *
+ * ShippingBo lists packs apart from simple products: both lists are merged.
+ * A forced total may be returned when listing without filter.
+ */
 class ProductListAction extends AbstractListAction
 {
     /**
-     * Execute Objects List Action.
-     *
-     * @param null|string $filter
-     * @param null|array  $params
-     *
-     * @return ApiResponse
+     * Option: Sandbox Mode, packs are not listed apart
      */
-    public function execute(string $filter = null, array $params = null): ApiResponse
+    public const IS_SANDBOX = "isSandBox";
+
+    /**
+     * Option: Forced Products Total, 0 to disable
+     */
+    public const FORCE_COUNTER = "forceCounter";
+
+    /**
+     * {@inheritDoc}
+     */
+    public function execute(VisitorInterface $visitor, ?string $filter = null, array $params = array()): ApiResponse
     {
         //====================================================================//
         // Execute Get Request
-        $rawResponse = $this->visitor->getConnexion()->get(
-            $this->visitor->getCollectionUri(),
-            $this->getQueryParameters($filter, $params)
-        );
+        $rawResponse = $this->executeRequest($visitor, $filter, $params);
         if (null === $rawResponse) {
-            return $this->getErrorResponse();
+            return $this->getErrorResponse($visitor);
         }
         //====================================================================//
         // Execute Get Request for Packs
-        if (empty($this->options['isSandBox'])) {
-            //====================================================================//
-            // Add Packs Filter to Params
-            $params['extraArgs']["is_pack"] = "true" ;
-            //====================================================================//
-            // Execute Get Request
-            $rawPackResponse = $this->visitor->getConnexion()->get(
-                $this->visitor->getCollectionUri(),
-                $this->getQueryParameters($filter, $params)
-            );
-        } else {
-            $rawPackResponse = array();
+        $rawPackResponse = array();
+        if (!$this->getOption(self::IS_SANDBOX, false)) {
+            $params['extraArgs']["is_pack"] = "true";
+            $rawPackResponse = $this->executeRequest($visitor, $filter, $params) ?? array();
         }
         //====================================================================//
         // Extract Results
         $results = array_merge(
-            $this->extractData($rawResponse),
-            $this->extractData($rawPackResponse ?? array()),
+            $this->extractData($visitor, $rawResponse),
+            $this->extractData($visitor, $rawPackResponse),
         );
         //====================================================================//
         // Compute Meta
         $meta = array(
             'current' => count($results),
-            'total' => $this->extractTotal($rawResponse, $params)
+            'total' => $this->extractTotal($results, $params)
         );
-        if (empty($this->options['raw'])) {
+        //====================================================================//
+        // Force Total Value
+        $forceCounter = $this->getOption(self::FORCE_COUNTER, 0);
+        if (empty($filter) && is_int($forceCounter) && ($forceCounter > 0)) {
+            $meta['total'] = $forceCounter;
+        }
+        if (!$this->getOption(ActionOptions::RAW, false)) {
             $results["meta"] = $meta;
         }
 
-        //====================================================================//
-        // Force Total Value
-        if (empty($this->options['raw']) && empty($filter)) {
-            if (!empty($counter = $this->options['forceCounter'] ?? null) && is_numeric($counter)) {
-                $results["meta"]['total'] = $counter;
-            }
-        }
-
-        return new ApiResponse($this->visitor, true, $results, $meta);
+        return new ApiResponse($visitor, true, $results, $meta);
     }
 
     /**
-     * @return array
+     * {@inheritDoc}
      */
-    protected function getDefaultOptions(): array
+    public function configureOptions(OptionsResolver $resolver): void
     {
-        return array(
-            "filterKey" => "search[user_ref__contains][]",      // Query Key for Filtering Data
-            "pageKey" => null,                                  // Query Filter for Page Number
-            "offsetKey" => "offset",                            // Or Query key for Results Offset
-            "maxKey" => "limit",                                // Query Key for Limit Max Number of Results
-            "raw" => false,                                     // Return raw data
-        );
+        parent::configureOptions($resolver);
+        $resolver->setDefaults(array(
+            ActionOptions::FILTER_KEY => "search[user_ref__contains][]",
+            ActionOptions::PAGE_KEY => null,
+            ActionOptions::OFFSET_KEY => "offset",
+            ActionOptions::MAX_KEY => "limit",
+            self::IS_SANDBOX => false,
+            self::FORCE_COUNTER => 0,
+        ));
+        $resolver->setAllowedTypes(self::IS_SANDBOX, 'bool');
+        $resolver->setAllowedTypes(self::FORCE_COUNTER, 'int');
     }
 }
