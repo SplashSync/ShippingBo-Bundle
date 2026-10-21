@@ -43,8 +43,14 @@ class SupplyCapsuleItem
     #[SPL\Exclude]
     public ?int $id = null;
 
+    /**
+     * Item Source Name, copied from the Supply Capsule.
+     */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("source")]
+    #[Serializer\Groups(SplGroups::DEFAULT)]
     #[SPL\IsReadOnly]
-    public ?string $source = "Splashsync";
+    public ?string $source = self::DEFAULT_SOURCE;
 
     /**
      * Expected Quantity.

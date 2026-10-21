@@ -26,6 +26,11 @@ use Symfony\Component\Validator\Constraints as Assert;
 trait SboSourceTrait
 {
     /**
+     * Default Source Name of Objects pushed by Splash
+     */
+    public const DEFAULT_SOURCE = "Splashsync";
+
+    /**
      * The Entity Source Name.
      */
     #[Assert\NotNull]
@@ -35,7 +40,7 @@ trait SboSourceTrait
     #[SPL\Field(name: "Source", desc: "The Entity Source Name.")]
     #[SPL\IsRequired]
     #[SPL\Flags(listed: true)]
-    public ?string $source = "Splashsync";
+    public ?string $source = self::DEFAULT_SOURCE;
 
     /**
      * The Entity Source Reference.
