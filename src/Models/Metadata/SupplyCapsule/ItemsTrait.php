@@ -15,9 +15,10 @@
 
 namespace Splash\Connectors\ShippingBo\Models\Metadata\SupplyCapsule;
 
-use JMS\Serializer\Annotation as JMS;
 use Splash\Connectors\ShippingBo\Models\Metadata\SupplyCapsuleItem;
 use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 trait ItemsTrait
@@ -27,17 +28,12 @@ trait ItemsTrait
      *
      * @var SupplyCapsuleItem[]
      */
-    #[
-        Assert\All(array(
-            new Assert\Type(SupplyCapsuleItem::class)
-        )),
-        JMS\SerializedName("supply_capsule_items"),
-        JMS\Groups(array("Read", "Write", "Required")),
-        JMS\Accessor(getter: "getValidCapsuleItem"),
-        SPL\ListResource(targetClass: SupplyCapsuleItem::class),
-        SPL\Accessor(factory: "createCapsuleItem"),
-        SPL\IsRequired,
-    ]
+    #[Assert\All(array(
+        new Assert\Type(SupplyCapsuleItem::class)
+    ))]
+    #[SPL\ListResource(targetClass: SupplyCapsuleItem::class)]
+    #[SPL\Accessor(factory: "createCapsuleItem")]
+    #[SPL\IsRequired]
     public array $supplyCapsuleItems = array();
 
     /**
@@ -45,13 +41,39 @@ trait ItemsTrait
      *
      * @var SupplyCapsuleItem[]
      */
-    #[JMS\Exclude]
+    #[SPL\Exclude]
     public array $oldSupplyCapsuleItems = array();
 
     /**
-     * On Post Deserialize, Archive Original Items for Update Comparaisons
+     * Get Supplier Order Items for the Api: only valid items are sent
+     *
+     * @return SupplyCapsuleItem[]
      */
-    #[JMS\PostDeserialize]
+    #[Serializer\SerializedName("supply_capsule_items")]
+    #[Serializer\Groups(SplGroups::DEFAULT_REQUIRED)]
+    public function getApiCapsuleItems(): array
+    {
+        return $this->getValidCapsuleItem();
+    }
+
+    /**
+     * Set Supplier Order Items from the Api & Archive them for Update Comparisons
+     *
+     * @param SupplyCapsuleItem[] $items
+     */
+    #[Serializer\SerializedName("supply_capsule_items")]
+    #[Serializer\Groups(SplGroups::DEFAULT_REQUIRED)]
+    public function setApiCapsuleItems(array $items): static
+    {
+        $this->supplyCapsuleItems = $items;
+        $this->archiveOriginalItems();
+
+        return $this;
+    }
+
+    /**
+     * Archive Original Items for Update Comparisons
+     */
     public function archiveOriginalItems(): void
     {
         $this->oldSupplyCapsuleItems = array();
@@ -112,11 +134,6 @@ trait ItemsTrait
     {
         $capsuleItems = array();
         foreach ($this->supplyCapsuleItems as $capsuleItem) {
-            //====================================================================//
-            // Validate Class
-            if (!($capsuleItem instanceof SupplyCapsuleItem)) {
-                continue;
-            }
             //====================================================================//
             // Product
             if (empty($capsuleItem->productRef) || empty($capsuleItem->quantity)) {

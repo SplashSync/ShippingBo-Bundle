@@ -15,8 +15,9 @@
 
 namespace Splash\Connectors\ShippingBo\Models\Metadata\SupplyCapsule;
 
-use JMS\Serializer\Annotation as JMS;
 use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -27,56 +28,47 @@ trait SupplierTrait
     /**
      * The Internal ID of the Supplier.
      */
-    #[
-        Assert\Type("string"),
-        JMS\SerializedName("supplier_id"),
-        JMS\Groups(array("Read")),
-        JMS\Type("string"),
-        SPL\Field(
-            name: "Supplier ID",
-            desc: "Internal ID of the supplier.",
-            group: "Supplier"
-        ),
-        SPL\IsReadOnly,
-    ]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("supplier_id")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(
+        name: "Supplier ID",
+        desc: "Internal ID of the supplier.",
+        group: "Supplier"
+    )]
+    #[SPL\IsReadOnly]
     public ?string $supplierId = null;
 
     /**
      * The Name of the Supplier.
      */
-    #[
-        Assert\NotNull,
-        Assert\Type("string"),
-        JMS\SerializedName("supplier_name"),
-        JMS\Groups(array("Read", "Write", "List", "Required")),
-        JMS\Type("string"),
-        SPL\Field(
-            name: "Supplier Name",
-            desc: "The name of the supplier.",
-            group: "Supplier"
-        ),
-        SPL\Microdata("http://schema.org/Organization", "legalName"),
-        SPL\Flags(listed: true),
-        SPL\IsRequired,
-    ]
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("supplier_name")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::LIST, SplGroups::REQUIRED))]
+    #[SPL\Field(
+        name: "Supplier Name",
+        desc: "The name of the supplier.",
+        group: "Supplier"
+    )]
+    #[SPL\Microdata("http://schema.org/Organization", "legalName")]
+    #[SPL\Flags(listed: true)]
+    #[SPL\IsRequired]
     public string $supplier_name;
 
     /**
      * The Code of the Supplier.
      */
-    #[
-        Assert\NotNull,
-        Assert\Type("string"),
-        JMS\SerializedName("supplier_code"),
-        JMS\Groups(array("Read", "Write", "Required")),
-        JMS\Type("string"),
-        SPL\Field(
-            name: "Supplier Code",
-            desc: "The code of the supplier.",
-            group: "Supplier"
-        ),
-        SPL\Microdata("http://schema.org/Organization", "identifier"),
-        SPL\IsRequired,
-    ]
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("supplier_code")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::REQUIRED))]
+    #[SPL\Field(
+        name: "Supplier Code",
+        desc: "The code of the supplier.",
+        group: "Supplier"
+    )]
+    #[SPL\Microdata("http://schema.org/Organization", "identifier")]
+    #[SPL\IsRequired]
     public string $supplierCode;
 }

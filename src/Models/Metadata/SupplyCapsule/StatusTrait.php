@@ -15,12 +15,13 @@
 
 namespace Splash\Connectors\ShippingBo\Models\Metadata\SupplyCapsule;
 
-use JMS\Serializer\Annotation as JMS;
-use Splash\Client\Splash;
 use Splash\Connectors\ShippingBo\DataTransformer\CapsuleStatusTransformer;
 use Splash\Connectors\ShippingBo\Dictionary\SupplyCapsuleState;
+use Splash\Core\Client\Splash;
+use Splash\Core\Dictionary\Objects\Order\Status;
 use Splash\Metadata\Attributes as SPL;
-use Splash\Models\Objects\Order\Status;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 trait StatusTrait
@@ -28,68 +29,56 @@ trait StatusTrait
     /**
      * The raw status of the supply capsule.
      */
-    #[
-        Assert\NotNull,
-        Assert\Type("string"),
-        Assert\Choice(SupplyCapsuleState::ALL),
-        JMS\SerializedName("state"),
-        JMS\Groups(array("Read", "Write", "List", "Required")),
-        JMS\Type("string"),
-        SPL\Field(
-            name: "Raw Status",
-            desc: "Supply Capsule Raw Status.",
-        ),
-        SPL\Flags(listed: true),
-        SPL\Choices(SupplyCapsuleState::CHOICES),
-        SPL\PreferRead,
-    ]
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Assert\Choice(SupplyCapsuleState::ALL)]
+    #[Serializer\SerializedName("state")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::LIST, SplGroups::REQUIRED))]
+    #[SPL\Field(
+        name: "Raw Status",
+        desc: "Supply Capsule Raw Status.",
+    )]
+    #[SPL\Flags(listed: true)]
+    #[SPL\Choices(SupplyCapsuleState::CHOICES)]
+    #[SPL\PreferRead]
     public string $state = SupplyCapsuleState::DRAFT;
 
     /**
      * Splash status of the supply capsule.
      */
-    #[
-        JMS\Exclude,
-        SPL\Field(
-            name: "Status",
-            desc: "Supply Capsule Splash Status.",
-        ),
-        SPL\Choices(CapsuleStatusTransformer::CHOICES),
-        SPL\Microdata("http://schema.org/Order", "orderStatus"),
-        SPL\IsReadOnly,
-    ]
+    #[SPL\Field(
+        name: "Status",
+        desc: "Supply Capsule Splash Status.",
+    )]
+    #[SPL\Choices(CapsuleStatusTransformer::CHOICES)]
+    #[SPL\Microdata("http://schema.org/Order", "orderStatus")]
+    #[SPL\IsReadOnly]
     public string $splashState = Status::DRAFT;
 
     /**
      * Is this Order Validated ?
      */
-    #[
-        JMS\Exclude,
-        SPL\Field(
-            name: "Is Valid",
-            desc: "Set this flag to Validate Supply Capsule",
-            group: "Meta"
-        ),
-        SPL\Microdata("http://schema.org/OrderStatus", "OrderProcessing"),
-        SPL\PreferWrite,
-        SPL\IsNotTested,
-    ]
+    #[SPL\Field(
+        name: "Is Valid",
+        desc: "Set this flag to Validate Supply Capsule",
+        group: "Meta"
+    )]
+    #[SPL\Microdata("http://schema.org/OrderStatus", "OrderProcessing")]
+    #[SPL\PreferWrite]
+    #[SPL\IsNotTested]
     protected bool $validated = false;
 
     /**
      * Is this Order Canceled ?
      */
-    #[
-        JMS\Exclude,
-        SPL\Field(
-            name: "Is Canceled",
-            desc: "Set this flag to Cancel Supply Capsule",
-            group: "Meta"
-        ),
-        SPL\Microdata("http://schema.org/OrderStatus", "OrderCancelled"),
-        SPL\PreferWrite,
-        SPL\IsNotTested,
-    ]
+    #[SPL\Field(
+        name: "Is Canceled",
+        desc: "Set this flag to Cancel Supply Capsule",
+        group: "Meta"
+    )]
+    #[SPL\Microdata("http://schema.org/OrderStatus", "OrderCancelled")]
+    #[SPL\PreferWrite]
+    #[SPL\IsNotTested]
     protected bool $canceled = false;
 
     /**

@@ -15,7 +15,6 @@
 
 namespace Splash\Connectors\ShippingBo\Models\Metadata\SupplyCapsule;
 
-use JMS\Serializer\Annotation as JMS;
 use Splash\Connectors\ShippingBo\Models\Metadata\SupplyCapsuleReception;
 use Splash\Metadata\Attributes as SPL;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -27,14 +26,11 @@ trait ReceptionsTrait
      *
      * @var SupplyCapsuleReception[]
      */
-    #[
-        Assert\All(array(
-            new Assert\Type(SupplyCapsuleReception::class)
-        )),
-        JMS\Exclude,
-        SPL\ListResource(targetClass: SupplyCapsuleReception::class),
-        SPL\IsReadOnly,
-    ]
+    #[Assert\All(array(
+        new Assert\Type(SupplyCapsuleReception::class)
+    ))]
+    #[SPL\ListResource(targetClass: SupplyCapsuleReception::class)]
+    #[SPL\IsReadOnly]
     protected array $receptions = array();
 
     /**
