@@ -1,0 +1,65 @@
+################################################################################
+#
+#  This file is part of SplashSync Project.
+#
+#  Copyright (C) Splash Sync <www.splashsync.com>
+#
+#  This program is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+#
+#  For the full copyright and license information, please view the LICENSE
+#  file that was distributed with this source code.
+#
+#  @author Bernard Paquier <contact@splashsync.com>
+#
+################################################################################
+
+################################################################
+# Include Pipeline Templates
+include:
+    - remote: 'https://raw.githubusercontent.com/BadPixxel/Php-Sdk/3.0/gitlab/php/defaults.yaml'
+
+################################################################
+# Quality Tests
+################################################################
+
+################################################################################
+# PHP 8.3 — the only version the Connector supports
+quality:php-8.3:
+    extends:    .quality
+    image:      registry.gitlab.com/badpixxel-projects/php-sdk:php-8.3
+
+################################################################
+# Functional Tests
+################################################################
+
+################################################################################
+# Complete Test Suite, against the ShippingBo Api Sandbox
+functional:shippingbo:
+    extends:    .functional
+    image:      registry.gitlab.com/badpixxel-projects/php-sdk:php-8.3
+    variables:
+        ########################################################################
+        # Give the Job its own Docker Network
+        #
+        # Without it, the runner wires services with legacy links and the
+        # container resolver falls back to public dns, which never answers
+        # for the reserved .local tld: every single Api call then waits for
+        # a dns timeout. On a dedicated network, the embedded Docker resolver
+        # (127.0.0.11) answers for the alias right away.
+        FF_NETWORK_PER_BUILD:   "true"
+    needs:
+        - job:  docker:sandbox
+    services:
+        - name:     $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+          alias:    sandbox.shipping-bo.local
+    ################################################################################
+    # Run Test Script
+    script:
+        # Wait for the ShippingBo Api Sandbox to Start (schema & fixtures on boot)
+        - timeout 300 sh -c 'until curl -sf http://sandbox.shipping-bo.local/shipping_methods > /dev/null; do sleep 2; done'
+        # Populate the empty Sandbox first (Addresses, Products...)
+        - php vendor/bin/phpunit tests/Controller/S00MinimalObjectsTest.php
+        # Execute PhpUnit Tests
+        - php vendor/bin/phpunit --log-junit $CI_PROJECT_DIR/full-report.xml

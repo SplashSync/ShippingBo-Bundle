@@ -1,0 +1,39 @@
+################################################################################
+#
+#  This file is part of SplashSync Project.
+#
+#  Copyright (C) Splash Sync <www.splashsync.com>
+#
+#  This program is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+#
+#  For the full copyright and license information, please view the LICENSE
+#  file that was distributed with this source code.
+#
+#  @author Bernard Paquier <contact@splashsync.com>
+#
+################################################################################
+
+################################################################
+# Build Splx Bridge via Bridge Builder
+# --publish uploads .splx/.phar to the GitLab Generic Package Registry
+build:bridge:
+    image:          registry.gitlab.com/badpixxel-projects/php-sdk:php-8.3
+    stage:          Builds
+    tags:
+        - Dedicated
+    before_script:
+        - composer update
+    script:
+        # Versioned Bridge: the Connector registers as 3.0@shippingbo
+        - php -d phar.readonly=0 vendor/bin/bridge-builder --publish
+        # Native Bridge, only on default branch: the Connector registers under its own name
+        - |
+            if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+                php -d phar.readonly=0 vendor/bin/bridge-builder --native --publish
+            fi
+    artifacts:
+        paths:
+            - dist/
+        expire_in:  1 week
