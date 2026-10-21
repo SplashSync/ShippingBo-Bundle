@@ -23,7 +23,7 @@ class UserProvider implements ProviderInterface
     /**
      * {@inheritDoc}
      */
-    public function provide(Operation $operation, array $uriVariables = array(), array $context = array())
+    public function provide(Operation $operation, array $uriVariables = array(), array $context = array()): object|array|null
     {
         return (object) array('user' => array(
             "id" => $uriVariables['id'],

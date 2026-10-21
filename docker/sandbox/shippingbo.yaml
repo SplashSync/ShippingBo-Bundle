@@ -1,0 +1,41 @@
+api_platform:
+    title:  ShippingBo API SandBox
+
+    ########################################################################
+    # Api Platform 4 syntax: formats are plain mime type lists
+    formats:
+        json:   ['application/json']
+        html:   ['text/html']
+
+    ########################################################################
+    # Pagination: ShippingBo Api uses limit & offset query parameters
+    defaults:
+        pagination_client_items_per_page:           true
+    collection:
+        pagination:
+            items_per_page_parameter_name:          limit
+            page_parameter_name:                    offset
+
+    ########################################################################
+    # Api Platform 4 syntax: api_keys is a map, each entry needs its own key
+    swagger:
+        api_keys:
+            api_user:       { name: "X-API-USER", type: "header" }
+            api_token:      { name: "X-API-TOKEN", type: "header" }
+            api_version:    { name: "X-API-VERSION", type: "header" }
+
+    ########################################################################
+    # Enable CamelCase To SnakeCase Conversion
+    name_converter: 'Symfony\Component\Serializer\NameConverter\CamelCaseToSnakeCaseNameConverter'
+
+services:
+    ########################################################################
+    # Register CamelCase To SnakeCase Conversion
+    Symfony\Component\Serializer\NameConverter\CamelCaseToSnakeCaseNameConverter: ~
+
+    ########################################################################
+    # ShippingBo Normalizer
+    App\Serializer\ApiNormalizer:
+        decorates: 'api_platform.serializer.normalizer.item'
+        arguments:
+            $decorated: '@App\Serializer\ApiNormalizer.inner'

@@ -15,25 +15,22 @@
 #
 ################################################################################
 
-################################################################################
-# ShippingBo Api SandBox Container
-#
-# Fakes the ShippingBo Api V1.
-# TODO: replaced by a standalone image built from docker/sandbox (task 07)
-################################################################################
-
 services:
 
     sandbox:
-        image:              'splashsync/openapi-sandbox:2.0'
+        build:
+            context:        ${PWD}/docker/sandbox
+            dockerfile:     Dockerfile
         container_name:     sandbox.shipping-bo.local
         hostname:           sandbox.shipping-bo.local
+        tty:                true
         volumes:
-            - '${PWD}/docker/sandbox/Controller:/srv/api/src/Controller:ro'
-            - '${PWD}/docker/sandbox/Serializer:/srv/api/src/Serializer:ro'
-            - '${PWD}/docker/sandbox/Migrations:/srv/api/migrations:ro'
-            - '${PWD}/docker/sandbox/Entity:/srv/api/src/Entity:ro'
-            - '${PWD}/docker/sandbox/shippingbo.yml:/srv/api/config/packages/shippingbo.yml:ro'
+            # Local sources over the baked ones, for live edition
+            - '${PWD}/docker/sandbox/Entity/:/app/src/Entity/:ro'
+            - '${PWD}/docker/sandbox/Controller/:/app/src/Controller/:ro'
+            - '${PWD}/docker/sandbox/Serializer/:/app/src/Serializer/:ro'
+            - '${PWD}/docker/sandbox/Migrations/:/app/migrations/:ro'
+            - '${PWD}/docker/sandbox/shippingbo.yaml:/app/config/packages/shippingbo.yaml:ro'
         networks:
             shippingbo:     { ipv4_address: 172.108.0.200, aliases: [ sandbox.shipping-bo.local ] }
             splashsync:     { aliases: [ sandbox.shipping-bo.local ] }

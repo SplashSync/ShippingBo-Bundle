@@ -18,34 +18,32 @@
 ################################################################################
 # ShippingBo API Sandbox Image for Testing
 #
-# This image is based on splashsync/openapi-sandbox:2.0 and bakes in the same
-# files docker/sandbox.yml mounts as volumes for local development, so the
-# sandbox can run as a GitLab CI service (services cannot mount volumes).
+# Based on splashsync/openapi-sandbox:3.0, with the Entities, Controllers and
+# configuration that fake the ShippingBo Api V1.
 #
-# Schema update & data migrations still run on startup (docker-entrypoint).
+# The Api itself stays open, so tests can read it directly. The Oauth2 server
+# is still fully working, and an Oauth2 application is registered at startup,
+# so the connector Oauth2 flow can be exercised for real.
 #
-# No RUN instruction on purpose: the CI runner rejects them on plain builds,
-# COPY only layers build everywhere with a simple `docker build`.
+# No RUN instruction on purpose: the CI runner rejects them on plain builds.
+# None is needed: on startup, the entrypoint runs composer install (autoloader
+# & cache:clear), the schema update and the data migrations.
 ################################################################################
 
-FROM splashsync/openapi-sandbox:2.0
+FROM splashsync/openapi-sandbox:3.0
 
 ################################################################################
-# Copy Custom Entity Definitions
-COPY Entity/ /srv/api/src/Entity/
+# Oauth2 Application, Registered at Container Startup
+#
+# Not secrets: the well known credentials of a throwaway test sandbox.
+ENV OAUTH2_CLIENT_ID=ShippingBoSandbox
+ENV OAUTH2_CLIENT_SECRET=ShippingBoSandboxSecret
+ENV OAUTH2_CLIENT_REDIRECT_URI=http://toolkit.shipping-bo.local/ws/shippingbo
 
 ################################################################################
-# Copy Custom Controllers
-COPY Controller/ /srv/api/src/Controller/
-
-################################################################################
-# Copy Custom Serializer
-COPY Serializer/ /srv/api/src/Serializer/
-
-################################################################################
-# Copy Data Migrations
-COPY Migrations/ /srv/api/migrations/
-
-################################################################################
-# Copy Custom Configuration
-COPY shippingbo.yml /srv/api/config/packages/shippingbo.yml
+# Copy ShippingBo Api Definitions
+COPY Entity/ /app/src/Entity/
+COPY Controller/ /app/src/Controller/
+COPY Serializer/ /app/src/Serializer/
+COPY Migrations/ /app/migrations/
+COPY shippingbo.yaml /app/config/packages/shippingbo.yaml

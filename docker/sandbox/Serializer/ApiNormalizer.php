@@ -15,21 +15,30 @@
 
 namespace App\Serializer;
 
-use ApiPlatform\Core\Bridge\Doctrine\Orm\Paginator;
+use ApiPlatform\Doctrine\Orm\Paginator;
+use ApiPlatform\Metadata\CollectionOperationInterface;
 use App\Entity\SboObjectInterface;
+use ArrayObject;
+use InvalidArgumentException;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 use Symfony\Component\Serializer\SerializerAwareInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 
+/**
+ * Reshape Api Platform Json to ShippingBo Api format
+ *
+ * Items are wrapped in their item index, collections in their collection
+ * index, next to the total count of items.
+ */
 final class ApiNormalizer implements NormalizerInterface, DenormalizerInterface, SerializerAwareInterface
 {
     public const FORMAT = 'json';
 
     /**
-     * @var DenormalizerInterface|NormalizerInterface
+     * Decorated Api Platform Item Normalizer
      */
-    private $decorated;
+    private DenormalizerInterface|NormalizerInterface $decorated;
 
     /**
      * @param NormalizerInterface $decorated
@@ -37,7 +46,10 @@ final class ApiNormalizer implements NormalizerInterface, DenormalizerInterface,
     public function __construct(NormalizerInterface $decorated)
     {
         if (!$decorated instanceof DenormalizerInterface) {
-            throw new \InvalidArgumentException(sprintf('The decorated normalizer must implement the %s.', DenormalizerInterface::class));
+            throw new InvalidArgumentException(sprintf(
+                'The decorated normalizer must implement the %s.',
+                DenormalizerInterface::class
+            ));
         }
 
         $this->decorated = $decorated;
@@ -46,78 +58,89 @@ final class ApiNormalizer implements NormalizerInterface, DenormalizerInterface,
     /**
      * {@inheritDoc}
      */
-    public function supportsNormalization($data, $format = null): bool
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = array()): bool
     {
-        if ($this->decorated->supportsNormalization($data, $format)) {
-            return true;
-        }
-        if ((static::FORMAT === $format) && ($data instanceof Paginator)) {
-            return true;
+        //====================================================================//
+        // A Paginator is a collection: only ShippingBo ones are ours to reshape.
+        // Claiming the others would hand them to the item normalizer, which
+        // would then look for an "id" on the Paginator itself.
+        if ($data instanceof Paginator) {
+            return (self::FORMAT === $format) && self::isManagedObject($context["resource_class"] ?? "");
         }
 
-        return false;
+        return $this->decorated->supportsNormalization($data, $format, $context);
     }
 
     /**
      * {@inheritDoc}
      */
-    public function normalize($object, $format = null, array $context = array())
-    {
+    public function normalize(
+        mixed $object,
+        ?string $format = null,
+        array $context = array()
+    ): ArrayObject|array|string|int|float|bool|null {
         //====================================================================//
-        //  Check if Ressource is Sbo Ressource
-        if (!self::isManagedObject($context["resource_class"])) {
-            return $object;
+        //  Not a ShippingBo Resource: let the decorated normalizer do its job
+        if (!self::isManagedObject($context["resource_class"] ?? "")) {
+            return $this->decorated->normalize($object, $format, $context);
         }
         //====================================================================//
         //  Collection Normalizer
         if ($object instanceof Paginator) {
             $data = array();
-            if (class_exists($context["resource_class"] ?? "")) {
-                $parent = $context["resource_class"]::getCollectionIndex();
-            } else {
-                $parent = "collection";
-            }
-            /** @var SboObjectInterface $obj */
+            //====================================================================//
+            // The collection key comes from the resource class, not from its
+            // items: an empty collection has none.
+            $resourceClass = $context["resource_class"];
+            $parent = is_a($resourceClass, SboObjectInterface::class, true)
+                ? $resourceClass::getCollectionIndex()
+                : null
+            ;
             foreach ($object as $index => $obj) {
-                $parent = $obj::getCollectionIndex();
                 $data[$index] = $this->decorated->normalize($obj, $format, $context);
             }
 
             return $parent ? array($parent => $data, 'total' => $object->getTotalItems()) : $data;
         }
         //====================================================================//
+        //  Api Platform 3 dropped context["operation_type"]: the operation
+        //  object itself tells whether we are on a collection or on an item.
+        $operation = $context["operation"] ?? null;
+        //====================================================================//
+        //  Collection Normalizer
+        if ($operation instanceof CollectionOperationInterface) {
+            return $this->decorated->normalize($object, $format, $context);
+        }
+        //====================================================================//
         //  Item Normalizer
-        if ("item" == $context["operation_type"]) {
-            /** @var SboObjectInterface $object */
+        if ($operation && ($object instanceof SboObjectInterface)) {
             return ($object::getItemIndex() && !isset($context["api_attribute"]))
                 ? array($object::getItemIndex() => $this->decorated->normalize($object, $format, $context))
                 : $this->decorated->normalize($object, $format, $context);
         }
 
-        //====================================================================//
-        //  Collection Normalizer
-        if ("collection" == $context["operation_type"]) {
-            return $this->decorated->normalize($object, $format, $context);
-        }
-
-        return $object;
+        return $this->decorated->normalize($object, $format, $context);
     }
 
     /**
      * {@inheritDoc}
      */
-    public function supportsDenormalization($data, $type, $format = null): bool
-    {
-        return $this->decorated->supportsDenormalization($data, $type, $format);
+    public function supportsDenormalization(
+        mixed $data,
+        string $type,
+        ?string $format = null,
+        array $context = array()
+    ): bool {
+        return $this->decorated->supportsDenormalization($data, $type, $format, $context);
     }
 
     /**
      * {@inheritDoc}
      */
-    public function denormalize($data, $class, $format = null, array $context = array())
+    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = array()): mixed
     {
         //====================================================================//
-        //  Check if Ressource is Sbo Ressource
+        //  Check if Resource is Sbo Resource
         if (!self::isManagedObject($class)) {
             return $data;
         }
@@ -128,7 +151,15 @@ final class ApiNormalizer implements NormalizerInterface, DenormalizerInterface,
     /**
      * {@inheritDoc}
      */
-    public function setSerializer(SerializerInterface $serializer)
+    public function getSupportedTypes(?string $format): array
+    {
+        return $this->decorated->getSupportedTypes($format);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setSerializer(SerializerInterface $serializer): void
     {
         if ($this->decorated instanceof SerializerAwareInterface) {
             $this->decorated->setSerializer($serializer);
@@ -138,9 +169,7 @@ final class ApiNormalizer implements NormalizerInterface, DenormalizerInterface,
     /**
      * Check if Object is managed by Sbo Serializer
      *
-     * @param class-string $className
-     *
-     * @return bool
+     * @param class-string|string $className
      */
     private static function isManagedObject(string $className): bool
     {

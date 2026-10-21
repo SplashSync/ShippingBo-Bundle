@@ -19,7 +19,7 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata as Meta;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -36,6 +36,8 @@ use Symfony\Component\Validator\Constraints as Assert;
     ),
     normalizationContext: array("groups" => array("read")),
     denormalizationContext: array("groups" => array("write")),
+    // Slot <-> Contents relations are both readable: eager loading would join them endlessly
+    forceEager: false,
 )]
 class WarehouseSlot implements SboObjectInterface
 {
