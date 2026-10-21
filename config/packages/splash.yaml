@@ -60,6 +60,6 @@ splash:
                 ProductAdditionalFields:       { "tstVarchar": "varchar", "Plusieurs Môts": "varchar", "tstBool": "bool" }
 
     test:
-        VAT: 0
+        VAT:                0.0
         DoublesPrecision:   1
         PricesPrecision:    2
