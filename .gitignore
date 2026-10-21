@@ -12,3 +12,6 @@
 /.phpunit.result.cache
 /bridges/*.phar
 /bridges/*.splx
+
+# Symfony auto-generated config reference, pure noise in diffs
+/config/reference.php

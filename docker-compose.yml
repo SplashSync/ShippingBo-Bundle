@@ -1,16 +1,16 @@
 ################################################################################
 #
 #  This file is part of SplashSync Project.
-# 
+#
 #  Copyright (C) Splash Sync <www.splashsync.com>
-# 
+#
 #  This program is distributed in the hope that it will be useful,
 #  but WITHOUT ANY WARRANTY; without even the implied warranty of
 #  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-# 
+#
 #  For the full copyright and license information, please view the LICENSE
 #  file that was distributed with this source code.
-# 
+#
 #  @author Bernard Paquier <contact@splashsync.com>
 #
 ################################################################################
@@ -18,11 +18,13 @@
 ################################################################################
 # Docker Compose File
 #
-# This Docker File intend to Create a Complete Dev Environnement
-# for Splash Optilog Connector
+# This Docker File intend to Create a Complete Dev Environment
+# for Splash ShippingBo Connector
+#
+# Services are Split in ./docker/*.yml files
 #
 # For a faster access to you container, you can add this IP to /etc/hosts
-# 
+#
 #    172.108.0.100       toolkit.shipping-bo.local
 #    172.108.0.200       sandbox.shipping-bo.local
 #
@@ -30,71 +32,23 @@
 
 name: "splash-shippingbo"
 
-services:
-    
+include:
     ################################################################################
-    # Splash Toolkit Container   
-    toolkit:
-        image:              'splashsync/toolkit:2.5'
-        container_name:     toolkit.shipping-bo.local
-        volumes:
-            # Specify Local Configuration File
-            - './config/packages/splash.yaml:/app/config/packages/splash.yaml:ro'
-            # Uncomment to use Local Sources instead of Release
-            - './src:/app/connectors/ShippingBo/:ro'
-            - './tests/Controller:/app/tests/Controller/:ro'
-            - './phpunit.xml.dist:/app/phpunit.xml.dist:ro'
-        env_file:
-            - .env
-        hostname:           toolkit.shipping-bo.local
-        networks:
-            shippingbo:     { ipv4_address: 172.108.0.100, aliases: [ toolkit.shipping-bo.local ] }
-            splashsync:     { aliases: [ toolkit.shipping-bo.local ] }
-
+    # Splash Toolkit Container
+    - ./docker/toolkit.yml
     ################################################################################
-    # Splash Toolkit 3.0 Container
-    toolkit-3.0:
-        image:              'splashsync/toolkit:3.0'
-        container_name:     toolkit-3.0.shipping-bo.local
-        volumes:
-            # Specify Local Configuration File
-            - './config/packages/splash.yaml:/app/config/packages/splash.yaml:ro'
-            # Inject Compiled Connector
-            - './dist:/app/bridges/'
-        env_file:
-            - .env
-        networks:
-            shippingbo:     { ipv4_address: 172.108.0.103, aliases: [ toolkit-3.0.shipping-bo.local ] }
-
+    # ShippingBo Api SandBox
+    - ./docker/sandbox.yml
     ################################################################################
-    # Splash OpenApi Faker
-    openapi:
-        image:              'splashsync/openapi-sandbox:2.0'
-        container_name:     sandbox.shipping-bo.local
-        volumes:
-#             # Specify API Entities to Use
-            - './docker/sandbox/Controller:/srv/api/src/Controller:ro'
-            - './docker/sandbox/Serializer:/srv/api/src/Serializer:ro'
-            - './docker/sandbox/Migrations:/srv/api/migrations:ro'
-            - './docker/sandbox/Entity:/srv/api/src/Entity:ro'
-            - './docker/sandbox/shippingbo.yml:/srv/api/config/packages/shippingbo.yml:ro'
-        hostname:           sandbox.shipping-bo.local
-        networks:
-            shippingbo:     { ipv4_address: 172.108.0.200, aliases: [ sandbox.shipping-bo.local ] }
-            splashsync:     { aliases: [ sandbox.shipping-bo.local ] }
-
+    # Php Sdk Container, where Composer, GrumPHP & PhpUnit are executed
+    - ./docker/php.yml
     ################################################################################
-    # PHP 8.1
-    php-8.1:
-        image:          splashsync/php-sdk:php-8.1
-        container_name: shipping-bo-8.1
-        volumes:
-            - ./:/var/www/html
-            - vendor-php81:/var/www/html/vendor
+    # Public Https Tunnel, for ShippingBo WebHooks & Oauth2 callbacks
+    - ./docker/ngrok.yml
 
 networks:
     ################################################################################
-    # Default Private Network    
+    # Default Private Network
     shippingbo:
         driver: bridge
         ipam:
@@ -104,6 +58,3 @@ networks:
     # External Splash Network
     splashsync:
         external: true
-
-volumes:
-    vendor-php81: ~

@@ -1,29 +1,82 @@
 ### ——————————————————————————————————————————————————————————————————
-### —— Local Makefile
+### —— Splash ShippingBo Connector Makefile
 ### ——————————————————————————————————————————————————————————————————
 
-# Register Toolkit as Symfony Container
-SF_CONTAINERS += openapi
+APP_CONTAINER ?= "toolkit"
 
-include vendor/splash/toolkit/make/toolkit.mk
 include vendor/badpixxel/php-sdk/make/sdk.mk
 
-.PHONY: serve
-serve: 	## Execute Functional Test
-	symfony serve --no-tls
+################################################################################
+# Containers where the code is executed: composer, grumphp & phpunit run there
+CODE_SERVICES ?= php-8.3
+
+COMMAND ?= echo "No command given"
+COLOR_CYAN := $(shell tput setaf 6)
+COLOR_RESET := $(shell tput sgr0)
 
 .PHONY: upgrade
-upgrade: ## Upgrade Toolkit & Open API Schemas
-	@$(DOCKER_COMPOSE) exec toolkit rm -Rf var/cache
-	@$(DOCKER_COMPOSE) exec openapi rm -Rf var/cache
-	@$(DOCKER_COMPOSE) exec openapi php bin/console doctrine:schema:update --force --complete
+upgrade:	## Update Composer Dependencies in All Code Containers
+	$(MAKE) up
+	$(MAKE) all COMMAND="composer update -q || composer update"
+
+.PHONY: verify
+verify:		## Verify Code & Run Tests in All Code Containers
+	$(MAKE) up
+	$(MAKE) all COMMAND="composer update -q || composer update"
+	$(MAKE) all COMMAND="php vendor/bin/grumphp run --testsuite=travis"
+	$(MAKE) all COMMAND="php vendor/bin/grumphp run --testsuite=csfixer"
+	$(MAKE) all COMMAND="php vendor/bin/grumphp run --testsuite=phpstan"
+	$(MAKE) all COMMAND="php vendor/bin/phpunit"
 
 .PHONY: test
-test: 	## Execute Functional Test
-	@$(DOCKER_COMPOSE) exec toolkit php vendor/bin/phpunit tests/Controller/S00MinimalObjectsTest.php --testdox
-	@$(DOCKER_COMPOSE) exec toolkit php vendor/bin/phpunit --testdox
+test:		## Execute Functional Tests in All Code Containers
+	$(MAKE) up
+	$(MAKE) all COMMAND="php vendor/bin/phpunit"
+
+.PHONY: phpstan
+phpstan:	## Execute PhpStan in All Code Containers
+	$(MAKE) all COMMAND="php vendor/bin/grumphp run --testsuite=phpstan"
+
+.PHONY: reload
+reload:		## Clear Toolkit Cache
+	docker compose exec toolkit rm -Rf var/cache/*
+	docker compose exec toolkit bin/console cache:clear --no-debug
+
+.PHONY: sandbox
+sandbox:	## Rebuild the ShippingBo Api Sandbox Image
+	docker compose build sandbox
+	docker compose up -d sandbox
 
 .PHONY: bridge
-bridge: 	## Execute Functional Test
-	php vendor/bin/bridge-builder --native
+bridge:		## Build the ShippingBo Splx Bridge in dist/
+	php -d phar.readonly=0 vendor/bin/bridge-builder
 
+.PHONY: bridge-dev
+bridge-dev:	## Build the ShippingBo Bridge as a debuggable build dir
+	php -d phar.readonly=0 vendor/bin/bridge-builder --native --dev
+
+.PHONY: manifest
+manifest: 	## Build Connector Manifests (splash.json / splash.yml / swagger.json)
+	php bin/console splash:server:manifest
+	php bin/console splash:server:swagger
+
+.PHONY: connect
+connect:	## Run Connect Test against the ShippingBo Sandbox
+	docker compose exec toolkit bin/console splash:server:connect --ws=ThisIsSandBoxWsId
+
+.PHONY: tunnel
+tunnel:		## Start ngrok tunnel to the toolkit container (profile "tunnel")
+	docker compose --profile tunnel up -d ngrok
+
+.PHONY: tunnel-stop
+tunnel-stop:	## Stop the ngrok tunnel
+	docker compose stop ngrok
+	docker compose rm -f ngrok
+
+.PHONY: all
+all: # Execute a Command in All Code Containers
+	@$(foreach service,$(CODE_SERVICES), \
+		set -e; \
+		echo "$(COLOR_CYAN) >> Executing '$(COMMAND)' in container: $(service) $(COLOR_RESET)"; \
+		docker compose exec $(service) sh -c "$(COMMAND)"; \
+	)

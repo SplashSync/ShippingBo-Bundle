@@ -21,13 +21,19 @@ parameters:
 
     mode:           "splashsync"
 
+    # Bridge builds land in dist/, as a whole project of their own: analysing
+    # them means analysing a second vendor tree.
+    exclude:        ['vendor', 'var', 'doc', 'dist']
+
     # For Building Splash Documentation
     doc-enable:     true
     doc-target:     '/public'
     doc-contents:   ["php-composer", "php-docker", "splash-faq"]
     
-    # For Building Splash Manifest
-    yml-enable:     false
+    # For Building Splash Manifest & OpenApi Definition
+    # Both feed the module page on splashsync.com, regenerated on every commit
+    yml-enable:     true
+    swagger-enable: true
 
     # For Building Splash Module
     mod-enable:     false

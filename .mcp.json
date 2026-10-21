@@ -1,8 +1,8 @@
 {
-  "mcpServers": {
-      "toolkit": {
-          "type": "http",
-          "url": "http://172.108.0.103/_mcp"
-      }
-  }
+    "mcpServers": {
+        "toolkit": {
+            "type": "http",
+            "url": "http://172.108.0.100/_mcp"
+        }
+    }
 }
