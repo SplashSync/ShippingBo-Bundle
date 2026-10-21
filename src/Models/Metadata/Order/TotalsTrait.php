@@ -289,10 +289,16 @@ trait TotalsTrait
             : 0.0
         ;
 
+        //====================================================================//
+        // Tax Excluded Base, like other totals, when ShippingBo provides it
+        $taxExcluded = isset($this->total_discount_cents)
+            ? (float) $this->total_discount_cents / 100
+            : null
+        ;
         $price = PricesHelper::encode(
-            null,
+            $taxExcluded,
             (float) $vatRate,
-            (float) ($this->total_discount_tax_included_cents ?? 0) / 100,
+            isset($taxExcluded) ? null : (float) ($this->total_discount_tax_included_cents ?? 0) / 100,
             $this->total_discount_tax_included_currency ?? "EUR",
         );
 

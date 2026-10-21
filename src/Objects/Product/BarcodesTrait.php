@@ -45,6 +45,8 @@ trait BarcodesTrait
             ->identifier("ean13_multi_master")
             ->name("Multi-Ean Master")
             ->isWriteOnly()
+            // Action trigger: adds a barcode, cannot be read back
+            ->isNotTested()
         ;
     }
 
@@ -60,6 +62,12 @@ trait BarcodesTrait
                 $this->out[$fieldName] = InlineHelper::fromArray(
                     $this->getBarcodesManager()->list($this->object->id)
                 );
+
+                break;
+            case 'ean13_multi_master':
+                //====================================================================//
+                // Write Only Field
+                $this->out[$fieldName] = null;
 
                 break;
             default:

@@ -92,7 +92,7 @@ build:bridge:
         - composer update
     script:
         # Build native variant (produces shippingbo.splx)
-        - php -d phar.readonly=0 vendor/bin/bridge-builder --native
+        # - php -d phar.readonly=0 vendor/bin/bridge-builder --native
         # Build versioned variant (produces shippingbo-2.0.splx) and publish all dist/*.splx at once
         - php -d phar.readonly=0 vendor/bin/bridge-builder --publish
     artifacts:

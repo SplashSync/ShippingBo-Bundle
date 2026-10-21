@@ -93,7 +93,7 @@ trait ItemsTrait
     public function updateItemsSources(): void
     {
         foreach ($this->supplyCapsuleItems as &$upItem) {
-            $upItem->source = $this->source;
+            $upItem->source = $this->source ?? self::DEFAULT_SOURCE;
         }
     }
 

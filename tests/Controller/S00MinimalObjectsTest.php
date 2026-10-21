@@ -42,7 +42,7 @@ class S00MinimalObjectsTest extends ConnectorTestCase
     /**
      * Minimum Number of Addresses on Sandbox
      */
-    const MIN_ADDRESSES = 5;
+    const MIN_ADDRESSES = 200;
 
     /**
      * Minimum Number of Warehouse Slots on Sandbox
@@ -60,11 +60,12 @@ class S00MinimalObjectsTest extends ConnectorTestCase
     }
 
     /**
-     * Ensure at least Five Addresses are Created
+     * Ensure at least Two Hundred Addresses are Created
+     * This avoid collisions when reading multiple objects
      *
      * @throws Exception
      */
-    public function testAtLeastFiveAddresses(): void
+    public function testAtLeastTwoHundredsAddresses(): void
     {
         $objectType = "Address";
         TestSequences::configure(self::SEQUENCE);

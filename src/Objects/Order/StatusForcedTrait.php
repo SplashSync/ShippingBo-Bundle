@@ -37,7 +37,26 @@ trait StatusForcedTrait
             ->name("Force Delivered")
             ->microData("http://schema.org/OrderStatus", "ForceDelivered")
             ->isWriteOnly()
+            // Action trigger: cannot be read back
+            ->isNotTested()
         ;
+    }
+
+    /**
+     * Read requested Field
+     *
+     * Force Delivered is a write only flag: reading it always returns false.
+     *
+     * @param string $key       Input List Key
+     * @param string $fieldName Field Identifier / Name
+     */
+    protected function getStatusForcedFields(string $key, string $fieldName): void
+    {
+        if ('forceDelivered' !== $fieldName) {
+            return;
+        }
+        $this->out[$fieldName] = false;
+        unset($this->in[$key]);
     }
 
     /**
