@@ -14,11 +14,19 @@
  */
 
 /**
- * Faker Bridge Connector Bundles
+ * ShippingBo Bridge Connector Bundles
+ *
+ * The ShippingBo Bundle itself is auto-discovered from connector/ShippingBo:
+ * only the Bundles it relies on are declared here.
  */
 return array(
     //==============================================================================
     // SPLASH OPENAPI BUNDLES
     Splash\Metadata\SplashMetadataBundle::class => array("all" => true),
-    Splash\OpenApi\Bundle\SplashOpenApiBundle::class => array("all" => true),
+    Splash\OpenApi\SplashOpenApiBundle::class => array("all" => true),
+    //==============================================================================
+    // OAUTH2 BUNDLE & ITS CLIENT BUNDLE
+    Knp\Bundle\TimeBundle\KnpTimeBundle::class => array("all" => true),
+    KnpU\OAuth2ClientBundle\KnpUOAuth2ClientBundle::class => array("all" => true),
+    Splash\Security\Oauth2\SplashOauth2Bundle::class => array("all" => true),
 );
