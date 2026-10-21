@@ -15,9 +15,11 @@
 
 namespace Splash\Connectors\ShippingBo\Models\Metadata\SupplyCapsuleItem;
 
-use JMS\Serializer\Annotation as JMS;
+use Splash\Core\Dictionary\SplFields;
+use Splash\Core\Helpers\ObjectsHelper;
 use Splash\Metadata\Attributes as SPL;
-use Splash\Models\Helpers\ObjectsHelper;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 trait ProductTrait
@@ -25,57 +27,44 @@ trait ProductTrait
     /**
      * Product ID.
      */
-    #[
-        Assert\Type("int"),
-        JMS\SerializedName("product_id"),
-        JMS\Groups(array("Read")),
-        JMS\Type("integer"),
-        SPL\Field(
-            type: SPL_T_ID.IDSPLIT."Product",
-            name: "Product ID",
-            desc: "Product Identifier",
-        ),
-        SPL\Microdata("http://schema.org/Product", "productID"),
-        SPL\IsReadOnly,
-    ]
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("product_id")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(
+        type: SplFields::ID.ObjectsHelper::SPLIT."Product",
+        name: "Product ID",
+        desc: "Product Identifier",
+    )]
+    #[SPL\Microdata("http://schema.org/Product", "productID")]
+    #[SPL\IsReadOnly]
     public ?int $productId = null;
 
     /**
      * Product SKU.
      */
-    #[
-        Assert\Type("string"),
-        JMS\SerializedName("product_ref"),
-        JMS\Groups(array("Read", "Write")),
-        JMS\Type("string"),
-        SPL\Microdata("http://schema.org/Product", "sku"),
-        SPL\IsRequired
-    ]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("product_ref")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Microdata("http://schema.org/Product", "sku")]
+    #[SPL\IsRequired]
     public ?string $productRef = null;
 
     /**
      * Product Identified SKU.
      */
-    #[
-        Assert\Type("string"),
-        JMS\SerializedName("product_user_ref"),
-        JMS\Groups(array("Read")),
-        JMS\Type("string"),
-        SPL\IsReadOnly
-    ]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("product_user_ref")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public ?string $productUserRef = null;
 
     /**
      * Product EAN 13.
      */
-    #[
-        Assert\Type("string"),
-        JMS\SerializedName("product_ean"),
-        JMS\Groups(array("Read", "Write")),
-        JMS\Type("string"),
-        JMS\SkipWhenEmpty,
-        SPL\Microdata("http://schema.org/Product", "gtin13"),
-    ]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("product_ean")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Microdata("http://schema.org/Product", "gtin13")]
     public ?string $productEan = null;
 
     /**
