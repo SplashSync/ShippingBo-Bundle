@@ -15,17 +15,11 @@
 
 namespace Splash\Connectors\ShippingBo\Objects\SupplierOrder;
 
-use Splash\OpenApi\Models\Metadata\CRUDTrait as OpenApiCRUDTrait;
-
 /**
  * ShippingBo Orders CRUD Functions
  */
 trait CRUDTrait
 {
-    use OpenApiCRUDTrait{
-        OpenApiCRUDTrait::update as coreUpdate;
-    }
-
     /**
      * Add Extra Feature for Supply Capsule Updates
      * - Item Updates

@@ -35,7 +35,7 @@ trait PrimaryTrait
         }
         //====================================================================//
         // Configure List Action for Primary Request
-        $this->visitor->setListAction(
+        $this->getVisitor()->setListAction(
             ListAction::class,
             array(
                 "filterKey" => $this->connector->isSandbox()

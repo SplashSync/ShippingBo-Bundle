@@ -17,22 +17,14 @@ namespace Splash\Connectors\ShippingBo\Objects\Order;
 
 use Exception;
 use Splash\Connectors\ShippingBo\DataTransformer\TotalsTransformer;
-use Splash\Connectors\ShippingBo\Hydrator\Hydrator;
-use Splash\Connectors\ShippingBo\Models\Api\Order;
-use Splash\Core\SplashCore as Splash;
-use Splash\OpenApi\Models\Objects\CRUDTrait as OpenApiCRUDTrait;
+use Splash\Connectors\ShippingBo\Models\Metadata\Order;
+use Splash\Core\Client\Splash;
 
 /**
  * ShippingBo Orders CRUD Functions
  */
 trait CRUDTrait
 {
-    use OpenApiCRUDTrait{
-        OpenApiCRUDTrait::load as coreLoad;
-        OpenApiCRUDTrait::create as coreCreate;
-        OpenApiCRUDTrait::update as coreUpdate;
-    }
-
     /**
      * Load Request Object
      *
@@ -87,9 +79,7 @@ trait CRUDTrait
         } else {
             //====================================================================//
             // Complete Create Request with Items Attributes
-            /** @var Hydrator $hydrator */
-            $hydrator = $this->getVisitor()->getHydrator();
-            $hydrator->setExtractExtra(TotalsTransformer::getInitialValues($this->in));
+            $this->connector->getHydrator()->setExtractExtra(TotalsTransformer::getInitialValues($this->in));
             //====================================================================//
             // Execute Core Action
             $order = $this->coreCreate();
@@ -125,55 +115,19 @@ trait CRUDTrait
         }
         //====================================================================//
         // Update Order Shipping Address
-        if ($this->isToUpdate("ShippingAddress") && !$this->updateShippingAddress()) {
-            return null;
+        if ($this->isToUpdate("ShippingAddress")) {
+            if (!$this->connector->getLocator()->getShippingAddressManager()->update($this->object)) {
+                return null;
+            }
         }
         //====================================================================//
         // Update Order Items
-        if ($this->isToUpdate("Items")) {
-            $itemsUpdate = $this->updateOrderItems();
-            //====================================================================//
-            // Update Order Items Fail
-            if (false === $itemsUpdate) {
-                return null;
-            }
-            //====================================================================//
-            // Update Order Items Done
-            if ((true === $itemsUpdate) && (!$this->computeOrderItems())) {
-                return null;
-            }
+        // Writing a whole list only flags the object as updated: items
+        // changes are detected by comparing them with the loaded ones.
+        if (!$this->connector->getLocator()->getOrderItemsManager()->update($this->object)) {
+            return null;
         }
 
         return $response;
-    }
-
-    /**
-     * Update Order Shipping Address after Main Update
-     *
-     * @throws Exception
-     *
-     * @return bool
-     */
-    protected function updateShippingAddress(): bool
-    {
-        $address = $this->object->shippingAddress;
-        $addressId = $this->object->getShippingAddressId() ?? $address->id ?? null;
-        //====================================================================//
-        // Safety Check
-        if (!$address || empty($addressId)) {
-            return false;
-        }
-        //====================================================================//
-        // Build Request Uri
-        $uri = "/addresses/".$addressId;
-        $body = $this->getVisitor()->getHydrator()->extract($address);
-        //====================================================================//
-        // Execute Request
-        if (!$this->getVisitor()->getConnexion()->patch($uri, $body)) {
-            return Splash::log()->err("An error occurred while updating Order Shipping Address");
-        }
-        Splash::log()->war("Order Shipping Address Updated");
-
-        return true;
     }
 }

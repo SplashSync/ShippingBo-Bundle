@@ -15,7 +15,7 @@
 
 namespace Splash\Connectors\ShippingBo\Objects\Order;
 
-use Splash\Connectors\ShippingBo\Models\Api\Order;
+use Splash\Connectors\ShippingBo\Models\Metadata\Order;
 
 /**
  * Manage Rejected Orders Creation

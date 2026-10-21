@@ -15,9 +15,10 @@
 
 namespace Splash\Connectors\ShippingBo\Objects\Order;
 
-use Splash\Client\Splash;
 use Splash\Connectors\ShippingBo\DataTransformer\StatusTransformer;
 use Splash\Connectors\ShippingBo\Services\Product\WarehouseSlotsManager;
+use Splash\Core\Client\Splash;
+use Splash\Core\Dictionary\SplFields;
 
 /**
  * Order Forced Status Trait
@@ -31,7 +32,7 @@ trait StatusForcedTrait
      */
     protected function buildStatusForcedFields(): void
     {
-        $this->fieldsFactory()->create(SPL_T_BOOL)
+        $this->fieldsFactory()->create(SplFields::BOOL)
             ->identifier("forceDelivered")
             ->name("Force Delivered")
             ->microData("http://schema.org/OrderStatus", "ForceDelivered")

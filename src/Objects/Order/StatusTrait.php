@@ -15,8 +15,9 @@
 
 namespace Splash\Connectors\ShippingBo\Objects\Order;
 
-use Splash\Client\Splash;
 use Splash\Connectors\ShippingBo\DataTransformer\StatusTransformer;
+use Splash\Core\Client\Splash;
+use Splash\Core\Dictionary\SplFields;
 
 /**
  * Order Status Trait
@@ -36,7 +37,7 @@ trait StatusTrait
 
         //====================================================================//
         // Order Current Status
-        $this->fieldsFactory()->create(SPL_T_VARCHAR)
+        $this->fieldsFactory()->create(SplFields::VARCHAR)
             ->Identifier("splashStatut")
             ->Name("Order status")
             ->Description("Status of the order")
@@ -51,7 +52,7 @@ trait StatusTrait
 
         //====================================================================//
         // Is Validated
-        $this->fieldsFactory()->create(SPL_T_BOOL)
+        $this->fieldsFactory()->create(SplFields::BOOL)
             ->Identifier("isValidated")
             ->Name("Is Valid")
             ->MicroData("http://schema.org/OrderStatus", "OrderProcessing")
@@ -60,7 +61,7 @@ trait StatusTrait
 
         //====================================================================//
         // Is Canceled
-        $this->fieldsFactory()->create(SPL_T_BOOL)
+        $this->fieldsFactory()->create(SplFields::BOOL)
             ->Identifier("isCanceled")
             ->Name("Is Canceled")
             ->MicroData("http://schema.org/OrderStatus", "OrderCancelled")

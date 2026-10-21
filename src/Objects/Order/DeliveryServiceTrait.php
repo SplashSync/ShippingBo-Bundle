@@ -15,7 +15,7 @@
 
 namespace Splash\Connectors\ShippingBo\Objects\Order;
 
-use Splash\Core\SplashCore as Splash;
+use Splash\Core\Client\Splash;
 
 /**
  * Manage Order Delivery Services
@@ -104,7 +104,7 @@ trait DeliveryServiceTrait
         $carriers = $this->getParameter("ShippingMethods", array());
         //====================================================================//
         // Identify Service from Name
-        if (is_array($carriers) && isset($carriers[trim($serviceName)])) {
+        if (is_array($carriers) && is_string($carriers[trim($serviceName)] ?? null)) {
             $serviceName = $carriers[trim($serviceName)];
             //====================================================================//
             // Service is Now Rejected

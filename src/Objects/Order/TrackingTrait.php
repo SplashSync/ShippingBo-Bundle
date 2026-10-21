@@ -15,7 +15,8 @@
 
 namespace Splash\Connectors\ShippingBo\Objects\Order;
 
-use Splash\Connectors\ShippingBo\Models\Api\Shipment;
+use Splash\Connectors\ShippingBo\Models\Metadata\Shipment;
+use Splash\Core\Dictionary\SplFields;
 
 /**
  * ShippingBo Orders Tracking Fields Access
@@ -29,7 +30,7 @@ trait TrackingTrait
     {
         //====================================================================//
         // Order First Shipping Carrier Name
-        $this->fieldsFactory()->create(SPL_T_VARCHAR)
+        $this->fieldsFactory()->create(SplFields::VARCHAR)
             ->identifier("carrierName")
             ->name("Carrier name")
             ->microData("http://schema.org/ParcelDelivery", "name")
@@ -38,7 +39,7 @@ trait TrackingTrait
         ;
         //====================================================================//
         // Order First Shipping Tracking Number
-        $this->fieldsFactory()->create(SPL_T_VARCHAR)
+        $this->fieldsFactory()->create(SplFields::VARCHAR)
             ->identifier("shippingRef")
             ->name("Tracking Number")
             ->microData("http://schema.org/ParcelDelivery", "trackingNumber")
@@ -47,7 +48,7 @@ trait TrackingTrait
         ;
         //====================================================================//
         // Order First Shipping Tracking Url
-        $this->fieldsFactory()->create(SPL_T_URL)
+        $this->fieldsFactory()->create(SplFields::URL)
             ->identifier("trackingUrl")
             ->name("Tracking Url")
             ->microData("http://schema.org/ParcelDelivery", "trackingUrl")
@@ -94,12 +95,8 @@ trait TrackingTrait
         }
         //====================================================================//
         // Get First Shipment
-        foreach ($this->object->shipments as $shipment) {
-            if ($shipment instanceof Shipment) {
-                return $shipment;
-            }
-        }
+        $shipment = reset($this->object->shipments);
 
-        return null;
+        return $shipment ?: null;
     }
 }
