@@ -16,120 +16,120 @@
 namespace Splash\Connectors\ShippingBo\Test\Controller;
 
 use Exception;
+use PHPUnit\Framework\Assert;
+use Splash\Bundle\Phpunit\ConnectorTestCase;
+use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
 use Splash\Connectors\ShippingBo\Services\Product\WarehouseSlotsManager;
-use Splash\Connectors\ShippingBo\Services\ShippingBoConnector;
-use Splash\Tests\Tools\ObjectsCase;
-use Splash\Tests\Tools\Traits\ObjectsSetTestsTrait;
+use Splash\Validator\Phpunit\TestContext;
+use Splash\Validator\Phpunit\Tests\Create\ObjectCreateTest;
+use Splash\Validator\Phpunit\TestSequences;
 
 /**
- * Add Minimal Number of Objects
+ * Add Minimal Number of Objects on ShippingBo Sandbox
  */
-class S00MinimalObjectsTest extends ObjectsCase
+class S00MinimalObjectsTest extends ConnectorTestCase
 {
-    use ObjectsSetTestsTrait;
-
     /**
      * Connector Server ID
      */
     const CONNECTOR = 'ThisIsSandBoxWsId';
 
     /**
-     * Connector Webhook Action
+     * Connector Test Sequence
      */
-    const ACTION = 'webhook';
+    const SEQUENCE = 'ShippingBo Sandbox';
 
     /**
-     * Test Connector Loading
+     * Minimum Number of Addresses on Sandbox
+     */
+    const MIN_ADDRESSES = 5;
+
+    /**
+     * Minimum Number of Warehouse Slots on Sandbox
+     */
+    const MIN_SLOTS = 2;
+
+    /**
+     * Connector is loaded, and is the ShippingBo one
      *
      * @throws Exception
      */
     public function testConnectorLoading(): void
     {
-        //====================================================================//
-        // Load Connector
-        $connector = $this->getConnector(self::CONNECTOR);
-        $this->assertInstanceOf(ShippingBoConnector::class, $connector);
+        Assert::assertInstanceOf(ShippingBoConnector::class, self::getConnector(self::CONNECTOR));
     }
 
     /**
-     * Ensure at least Two Addresses are Created
+     * Ensure at least Five Addresses are Created
      *
      * @throws Exception
      */
-    public function testAtLeastTwoAddress(): void
+    public function testAtLeastFiveAddresses(): void
     {
         $objectType = "Address";
+        TestSequences::configure(self::SEQUENCE);
+        TestContext::init(self::SEQUENCE, $objectType);
         //====================================================================//
-        // Load Connector
-        $connector = $this->getConnector(self::CONNECTOR);
-        $this->assertInstanceOf(ShippingBoConnector::class, $connector);
-        //====================================================================//
-        // Load Objects List
-        $rawList = $connector->getObjectList($objectType);
-        $this->assertIsArray($rawList);
+        // Count Existing Addresses
+        $rawList = self::getShippingBoConnector()->getObjectList($objectType);
         $count = $rawList['meta']['current'] ?? 0;
         //====================================================================//
-        // Check Counter
-        if ($count >= 5) {
-            return;
-        }
-        //====================================================================//
-        // Get Target Field
-        $fields = $connector->getObjectFields($objectType);
-        //====================================================================//
-        // Generate Dummy Object Data
-        $dummyData = $this->prepareForTesting($objectType, $fields[0]);
-        $this->assertIsArray($dummyData);
-        $this->assertNotEmpty($dummyData);
-        //====================================================================//
-        // Add Addresses
-        while ($count < 5) {
-            //====================================================================//
-            //   Verify Create Works
-            $this->assertIsString(
-                $connector->setObject($objectType, null, $dummyData)
-            );
+        // Create Missing Addresses with Fake Data
+        $createTest = new ObjectCreateTest();
+        while ($count < self::MIN_ADDRESSES) {
+            $dataset = $createTest->generateDataset($objectType);
+            Assert::assertNotEmpty($dataset);
+            $createTest->executeFromModule($objectType, $dataset, false);
             $count++;
         }
     }
 
     /**
-     * Ensure at least Two Warehouse Slots are Created
+     * Ensure at least Two Warehouse Slots are Created & Writable
      *
      * @throws Exception
      */
     public function testAtLeastTwoWarehouseSlots(): void
     {
-        //====================================================================//
-        // Load Connector
-        $connector = $this->getConnector(self::CONNECTOR);
-        $this->assertInstanceOf(ShippingBoConnector::class, $connector);
+        $connector = self::getShippingBoConnector();
         $warehouseSlotManager = $connector->getLocator()->getWarehouseSlotsManager();
         //====================================================================//
-        // Count Number of Warehouses SLots
-        $connector->connect();
-        $this->assertTrue($warehouseSlotManager->fetchWarehouseSlots());
-        $activeSlots = $warehouseSlotManager->getActiveSlots();
-        $count = count($activeSlots);
+        // Count Number of Warehouses Slots
+        Assert::assertTrue($connector->connect());
+        Assert::assertTrue($warehouseSlotManager->fetchWarehouseSlots());
+        $count = count($warehouseSlotManager->getActiveSlots());
         //====================================================================//
-        // Add Warehouses SLot
-        while ($count < 2) {
+        // Add Warehouses Slots
+        while ($count < self::MIN_SLOTS) {
             $count++;
             $response = $connector->getConnexion()->post("/warehouse_slots", array(
                 "name" => sprintf("TestSlot%d", $count)
             ));
-            $this->assertIsArray($response);
+            Assert::assertIsArray($response);
         }
         //====================================================================//
-        // Register All Stocks as Writable
-        $this->assertTrue($connector->connect());
-        $this->assertTrue($warehouseSlotManager->fetchWarehouseSlots());
+        // Register All Slots as Writable
+        Assert::assertTrue($connector->connect());
+        Assert::assertTrue($warehouseSlotManager->fetchWarehouseSlots());
         $activeSlots = $warehouseSlotManager->getActiveSlots();
-        $this->assertNotEmpty($activeSlots);
+        Assert::assertNotEmpty($activeSlots);
         $connector->setParameter(
             WarehouseSlotsManager::WRITE,
             array_map(fn (array $whSlot) => $whSlot["id"], $activeSlots)
         );
         $connector->updateConfiguration();
+    }
+
+    /**
+     * Get ShippingBo Sandbox Connector
+     *
+     * @throws Exception
+     */
+    private static function getShippingBoConnector(): ShippingBoConnector
+    {
+        $connector = self::getConnector(self::CONNECTOR);
+        Assert::assertInstanceOf(ShippingBoConnector::class, $connector);
+
+        return $connector;
     }
 }

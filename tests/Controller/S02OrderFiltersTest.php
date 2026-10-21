@@ -15,40 +15,36 @@
 
 namespace Splash\Connectors\ShippingBo\Test\Controller;
 
+use DateTime;
 use Exception;
-use Splash\Connectors\ShippingBo\Services\ShippingBoConnector;
-use Splash\Tests\Tools\ObjectsCase;
-use Splash\Tests\Tools\Traits\ObjectsSetTestsTrait;
+use PHPUnit\Framework\Assert;
+use Splash\Bundle\Phpunit\ConnectorTestCase;
+use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
+use Splash\Connectors\ShippingBo\Dictionary\ConfigKeys;
+use Splash\Validator\Phpunit\TestContext;
+use Splash\Validator\Phpunit\TestFields;
+use Splash\Validator\Phpunit\Tests\Write\ObjectWritingTest;
+use Splash\Validator\Phpunit\TestSequences;
 
 /**
  * Test of ShippingBo Connector Order Filters
  */
-class S02OrderFiltersTest extends ObjectsCase
+class S02OrderFiltersTest extends ConnectorTestCase
 {
-    use ObjectsSetTestsTrait;
-
     /**
      * Connector Server ID
      */
     const CONNECTOR = 'ThisIsSandBoxWsId';
 
     /**
-     * Connector Webhook Action
+     * Connector Test Sequence
      */
-    const ACTION = 'webhook';
+    const SEQUENCE = 'ShippingBo Sandbox';
 
     /**
-     * Test Connector Loading
-     *
-     * @throws Exception
+     * Response of Rejected Orders Creation
      */
-    public function testConnectorLoading(): void
-    {
-        //====================================================================//
-        // Load Connector
-        $connector = $this->getConnector(self::CONNECTOR);
-        $this->assertInstanceOf(ShippingBoConnector::class, $connector);
-    }
+    const REJECTED = 'REJECTED';
 
     /**
      * Verify Connector Setup
@@ -57,26 +53,23 @@ class S02OrderFiltersTest extends ObjectsCase
      */
     public function testCheckConnectorSetup(): void
     {
-        //====================================================================//
-        // Load Connector
-        $connector = $this->getConnector(self::CONNECTOR);
-        $this->assertInstanceOf(ShippingBoConnector::class, $connector);
+        $connector = self::getShippingBoConnector();
         //====================================================================//
         // Setup Connector
-        $minDate = new \DateTime('2000-01-01');
-        $connector->setParameter("minObjectDate", $minDate);
+        $minDate = new DateTime('2000-01-01');
+        $connector->setParameter(ConfigKeys::MIN_OBJECT_DATE, $minDate);
         $connector->updateConfiguration();
         //====================================================================//
         // Verify
-        $this->assertEquals($minDate, $connector->getParameter("minObjectDate"));
-        $this->assertEquals(array(
+        Assert::assertEquals($minDate, $connector->getParameter(ConfigKeys::MIN_OBJECT_DATE));
+        Assert::assertEquals(array(
             "DropShipping" => "REJECTED",
             "Colissimo" => "default"
-        ), $connector->getParameter("ShippingMethods"));
-        $this->assertEquals(array(
+        ), $connector->getParameter(ConfigKeys::SHIPPING_METHODS));
+        Assert::assertEquals(array(
             "AllowedWebsite" => "pass",
             "RejectedWebsite" => "REJECTED"
-        ), $connector->getParameter("OrderOrigins"));
+        ), $connector->getParameter(ConfigKeys::ORDER_ORIGINS));
     }
 
     /**
@@ -84,50 +77,33 @@ class S02OrderFiltersTest extends ObjectsCase
      *
      * @dataProvider orderDataProvider
      *
-     * @param string $fieldId
-     * @param string $value
-     * @param bool   $rejected
-     *
      * @throws Exception
-     *
-     * @return void
      */
     public function testOrderFiltered(string $fieldId, string $value, bool $rejected): void
     {
         $objectType = "Order";
-        //====================================================================//
-        // Load Connector
-        $connector = $this->getConnector(self::CONNECTOR);
-        $this->assertInstanceOf(ShippingBoConnector::class, $connector);
+        TestSequences::configure(self::SEQUENCE);
+        TestContext::init(self::SEQUENCE, $objectType);
+        $connector = self::getShippingBoConnector();
         //====================================================================//
         // Get Target Field
-        $fields = $connector->getObjectFields($objectType);
-        $field = $this->findField($fields, array($fieldId));
-        $this->assertIsArray($field);
+        $field = TestFields::getAll($objectType)->get($fieldId);
+        Assert::assertNotNull($field);
         //====================================================================//
-        // Generate Dummy Object Data
-        $dummyData = $this->prepareForTesting($objectType, $field);
-        if (false == $dummyData) {
-            return;
-        }
+        // Generate Dummy Object Data & Force Tested Value
+        $dataset = (new ObjectWritingTest())->generateDataset($objectType, $field);
+        Assert::assertIsArray($dataset);
+        $dataset[$fieldId] = $value;
         //====================================================================//
-        // Force Dummy Object Data
-        $dummyData[$fieldId] = $value;
-        if (!$rejected) {
-            //====================================================================//
-            //   Verify Create Works
-            $this->assertIsString(
-                $connector->setObject($objectType, null, $dummyData)
-            );
+        // Verify Create Works, or is Rejected
+        $objectId = $connector->setObject($objectType, null, $dataset);
+        if ($rejected) {
+            Assert::assertEquals(self::REJECTED, $objectId);
 
             return;
         }
-        //====================================================================//
-        // verify Create is Rejected
-        $this->assertEquals(
-            "REJECTED",
-            $connector->setObject($objectType, null, $dummyData)
-        );
+        Assert::assertIsString($objectId);
+        Assert::assertNotEquals(self::REJECTED, $objectId);
     }
 
     /**
@@ -150,5 +126,18 @@ class S02OrderFiltersTest extends ObjectsCase
             "OriginOk2" => array("origin", "AnyWebsite", false),
             "OriginKo" => array("origin", "RejectedWebsite", true),
         );
+    }
+
+    /**
+     * Get ShippingBo Sandbox Connector
+     *
+     * @throws Exception
+     */
+    private static function getShippingBoConnector(): ShippingBoConnector
+    {
+        $connector = self::getConnector(self::CONNECTOR);
+        Assert::assertInstanceOf(ShippingBoConnector::class, $connector);
+
+        return $connector;
     }
 }
