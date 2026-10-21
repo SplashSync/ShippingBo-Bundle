@@ -122,7 +122,7 @@ trait OrderItemsTrait
     public function updateItemsSources(): void
     {
         foreach ($this->items as $index => &$upItem) {
-            $upItem->source = $this->source;
+            $upItem->source = $this->source ?? self::DEFAULT_SOURCE;
             //====================================================================//
             // source_ref is frozen by ShippingBo after item creation.
             // Only assign it to brand new items; existing items keep their
