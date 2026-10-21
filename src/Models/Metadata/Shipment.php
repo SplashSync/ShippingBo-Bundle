@@ -13,46 +13,36 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api;
+namespace Splash\Connectors\ShippingBo\Models\Metadata;
 
 use DateTime;
-use JMS\Serializer\Annotation as JMS;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Core\Dictionary\SplFields;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Splash\OpenApi\Interfaces\HydratorAwareObjectInterface;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Class representing the Order Shipment model.
  */
-class Shipment
+class Shipment implements HydratorAwareObjectInterface
 {
+    use Core\SboHydratorAwareTrait;
+
     //====================================================================//
     // JSON PREFIXES
     const COLLECTION_PROP = "shipments";
     const ITEMS_PROP = "shipment";
 
-    //====================================================================//
-    // SPLASH EXCLUDED PROPS
-    const EXCLUDED = array(
-        "id",
-    );
-
     /**
      * Unique Identifier.
      *
      * @var null|string
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("id")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @JMS\Exclude()
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[SPL\Exclude]
     public ?string $id = null;
 
     //====================================================================//
@@ -63,30 +53,22 @@ class Shipment
      * Carrier ID.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("carrier_id")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @JMS\Type("string")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("carrier_id")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public ?string $carrierId;
 
     /**
      * Carrier Name.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("carrier_name")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @JMS\Type("string")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("carrier_name")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public ?string $carrierName;
 
     //====================================================================//
@@ -97,45 +79,33 @@ class Shipment
      * Shipping Method ID.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("shipping_method_id")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @JMS\Type("string")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("shipping_method_id")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public ?string $shippingMethodId = null;
 
     /**
      * Shipping Method NAme.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("shipping_method_name")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @JMS\Type("string")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("shipping_method_name")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public ?string $shippingMethodName = null;
 
     /**
      * Shipping Reference.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("shipping_ref")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @JMS\Type("string")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("shipping_ref")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public ?string $shippingRef = null;
 
     //====================================================================//
@@ -146,29 +116,21 @@ class Shipment
      * Tracking Url.
      *
      * @var null|string
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("tracking_url")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @JMS\Type("string")
-     *
-     * @SPL\Type("url")
      */
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("tracking_url")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Field(type: SplFields::URL)]
+    #[SPL\IsReadOnly]
     public ?string $trackingUrl = null;
 
     /**
      * Delivery Date.
      *
      * @var null|DateTime
-     *
-     * @JMS\SerializedName("delivery_at")
-     *
-     * @JMS\Groups ({"Read"})
-     *
-     * @JMS\Type("datetime")
      */
+    #[Serializer\SerializedName("delivery_at")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\Exclude]
     public ?DateTime $deliveryAt = null;
 }

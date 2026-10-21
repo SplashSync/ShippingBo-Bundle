@@ -16,17 +16,21 @@
 namespace Splash\Connectors\ShippingBo\Objects;
 
 use Exception;
-use Splash\Connectors\ShippingBo\Models\Metadata as ApiModels;
-use Splash\Connectors\ShippingBo\Services\ShippingBoConnector;
-use Splash\Models\Objects\PrimaryKeysAwareInterface;
+use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
+use Splash\Connectors\ShippingBo\Models\Metadata;
+use Splash\Core\Interfaces\Object\PrimaryKeysAwareInterface;
 use Splash\OpenApi\Action\Json;
-use Splash\OpenApi\Models\Metadata\AbstractApiMetadataObject;
+use Splash\OpenApi\Models\Objects\AbstractRestAndMetadataObject;
 
 /**
  * Splash Mapper for Supplier Order
  */
-class SupplierOrder extends AbstractApiMetadataObject implements PrimaryKeysAwareInterface
+class SupplierOrder extends AbstractRestAndMetadataObject implements PrimaryKeysAwareInterface
 {
+    //====================================================================//
+    // ShippingBo Core Traits
+    use Core\VisitorAwareTrait;
+
     //====================================================================//
     // ShippingBo Supply Capsule Traits
     use SupplierOrder\CoreTrait;
@@ -38,7 +42,7 @@ class SupplierOrder extends AbstractApiMetadataObject implements PrimaryKeysAwar
     //====================================================================//
 
     /**
-     * @var ApiModels\SupplyCapsule
+     * @var Metadata\SupplyCapsule
      */
     protected object $object;
 
@@ -51,22 +55,15 @@ class SupplierOrder extends AbstractApiMetadataObject implements PrimaryKeysAwar
         protected ShippingBoConnector $connector
     ) {
         parent::__construct(
+            $connector->getVisitor(Metadata\SupplyCapsule::class),
             $connector->getMetadataAdapter(),
-            $connector->getConnexion(),
-            $connector->getHydrator(),
-            ApiModels\SupplyCapsule::class
+            Metadata\SupplyCapsule::class
         );
-        $this->visitor->setTimezone("UTC");
-        $isSandbox = $this->connector->isSandbox();
         //====================================================================//
-        // Prepare Api Visitor
-        $this->visitor->setModel(
-            ApiModels\SupplyCapsule::class,
-            "/supply_capsules",
-            "/supply_capsules/{id}",
-            array("id")
-        );
-        $this->visitor->setListAction(
+        // Setup Api Visitor
+        $isSandbox = $connector->isSandbox();
+        $this->getVisitor()->setTimezone("UTC");
+        $this->getVisitor()->setListAction(
             Json\ListAction::class,
             array(
                 "filterKey" => "search[source_ref__contains][]",

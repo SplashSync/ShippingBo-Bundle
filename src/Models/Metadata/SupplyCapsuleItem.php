@@ -15,8 +15,9 @@
 
 namespace Splash\Connectors\ShippingBo\Models\Metadata;
 
-use JMS\Serializer\Annotation as JMS;
 use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -36,43 +37,35 @@ class SupplyCapsuleItem
     /**
      * Unique ID.
      */
-    #[
-        Assert\NotNull(),
-        Assert\Type("int"),
-        JMS\Groups(array("Read", "Write")),
-        JMS\Type("int"),
-    ]
+    #[Assert\NotNull()]
+    #[Assert\Type("int")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Exclude]
     public ?int $id = null;
 
     #[SPL\IsReadOnly]
-    public string $source = "Splashsync";
+    public ?string $source = "Splashsync";
 
     /**
      * Expected Quantity.
      */
-    #[
-        Assert\NotNull(),
-        Assert\Type("int"),
-        JMS\SerializedName("quantity"),
-        JMS\Groups(array("Read", "Write", "Required")),
-        JMS\Type("integer"),
-        SPL\Microdata("http://schema.org/QuantitativeValue", "value"),
-        SPL\IsRequired,
-        SPL\PreferWrite,
-    ]
+    #[Assert\NotNull()]
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("quantity")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::REQUIRED))]
+    #[SPL\Microdata("http://schema.org/QuantitativeValue", "value")]
+    #[SPL\IsRequired]
+    #[SPL\PreferWrite]
     public int $quantity = 0;
 
     /**
      * Received Quantity.
      */
-    #[
-        Assert\NotNull(),
-        Assert\Type("int"),
-        JMS\SerializedName("received_quantity"),
-        JMS\Groups(array("Read")),
-        JMS\Type("integer"),
-        SPL\IsReadOnly,
-    ]
+    #[Assert\NotNull()]
+    #[Assert\Type("int")]
+    #[Serializer\SerializedName("received_quantity")]
+    #[Serializer\Groups(array(SplGroups::READ))]
+    #[SPL\IsReadOnly]
     public int $receivedQuantity = 0;
 
     /**
@@ -134,7 +127,7 @@ class SupplyCapsuleItem
             $this->productRef ?? null,
             $this->productUserRef ?? null,
             $this->productEan ?? null,
-            $this->quantity ?? null,
+            $this->quantity,
         )));
     }
 }

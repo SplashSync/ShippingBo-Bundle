@@ -13,24 +13,35 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api;
+namespace Splash\Connectors\ShippingBo\Models\Metadata;
 
-use JMS\Serializer\Annotation as JMS;
-use Splash\Models\Objects\ObjectsTrait;
-use Splash\Models\Objects\PricesTrait;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Attributes\Rest\RestResource;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Splash\OpenApi\Interfaces\HydratorAwareObjectInterface;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Class representing the Order model.
  *
- * @SuppressWarnings(PHPMD.TooManyFields)
+ * @SuppressWarnings(TooManyFields)
  */
-class Order
+#[SPL\SplashObject(
+    name: "Customer Order",
+    description: "ShippingBo Order Object",
+    ico: "fa fa-shopping-cart",
+)]
+#[RestResource(
+    collectionUri: "/orders",
+    itemUri: "/orders/{id}",
+)]
+class Order implements HydratorAwareObjectInterface
 {
+    use Core\SboHydratorAwareTrait;
+
     //====================================================================//
     // Splash Core Traits
-    use PricesTrait;
-    use ObjectsTrait;
     //====================================================================//
     // SBO CORE DATA
     use Core\SboCoreTrait;
@@ -52,42 +63,16 @@ class Order
     const COLLECTION_PROP = "orders";
     const ITEMS_PROP = "order";
 
-    //====================================================================//
-    // SPLASH EXCLUDED PROPS
-    const EXCLUDED = array(
-        "id",
-        "oldItems",
-        // Grand Total Raw
-        "total_price_cents",
-        "total_without_tax_cents",
-        "total_tax_cents",
-        "total_price_currency",
-        // Shipping Total
-        "total_shipping_cents",
-        "total_shipping_tax_included_cents",
-        "total_shipping_tax_cents",
-        "total_shipping_tax_included_currency",
-        // Discounts Total
-        "total_discount_cents",
-        "total_discount_tax_included_cents",
-        "total_discount_tax_included_currency",
-    );
-
     /**
      * Unique Identifier.
      *
      * @var string
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("id")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups ({"Read", "List"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("id")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::LIST))]
+    #[SPL\Exclude]
     public string $id;
 
     //====================================================================//

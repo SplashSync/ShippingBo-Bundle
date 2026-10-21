@@ -13,23 +13,25 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Models\Api;
+namespace Splash\Connectors\ShippingBo\Models\Metadata;
 
-use JMS\Serializer\Annotation as JMS;
-use Splash\Models\Objects\PricesTrait;
-use Splash\OpenApi\Validator as SPL;
+use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Splash\OpenApi\Interfaces\HydratorAwareObjectInterface;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Class representing the Order Item model.
  *
- * @SuppressWarnings(PHPMD.CamelCasePropertyName)
+ * @SuppressWarnings(CamelCasePropertyName)
  */
-class OrderItem
+class OrderItem implements HydratorAwareObjectInterface
 {
+    use Core\SboHydratorAwareTrait;
+
     //====================================================================//
     // Splash Core Traits
-    use PricesTrait;
 
     //====================================================================//
     // SBO CORE DATA
@@ -44,31 +46,16 @@ class OrderItem
     const COLLECTION_PROP = "order_items";
     const ITEMS_PROP = "order_item";
 
-    //====================================================================//
-    // SPLASH EXCLUDED PROPS
-    const EXCLUDED = array(
-        "id",
-        "price_cents",
-        "tax_cents",
-        "price_tax_included_cents",
-        "price_tax_included_currency"
-    );
-
     /**
      * Unique identifier.
      *
      * @var null|string
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("id")
-     *
-     * @JMS\Type("string")
-     *
-     * @JMS\Groups ({"Read", "Write", "List"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("id")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::LIST))]
+    #[SPL\Exclude]
     public ?string $id = null;
 
     //====================================================================//
@@ -79,57 +66,38 @@ class OrderItem
      * Product Name.
      *
      * @var string
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("title")
-     *
-     * @JMS\Groups ({"Read", "Write", "Required"})
-     *
-     * @JMS\Type("string")
-     *
-     * @SPL\Microdata({"http://schema.org/partOfInvoice", "description"})
      */
-    public string $title = "";
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("title")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::REQUIRED))]
+    #[SPL\Microdata("http://schema.org/partOfInvoice", "description")]
+    #[SPL\IsRequired]
+    public ?string $title = null;
 
     /**
      * Product SKU.
      *
      * @var string
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("product_ref")
-     *
-     * @JMS\Groups ({"Read", "Write", "Required"})
-     *
-     * @JMS\Type("string")
-     *
-     * @SPL\Microdata({"http://schema.org/Product", "sku"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("product_ref")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::REQUIRED))]
+    #[SPL\Microdata("http://schema.org/Product", "sku")]
+    #[SPL\IsRequired]
     public ?string $product_ref;
 
     /**
      * Product EAN 13.
      *
      * @var null|string
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("string")
-     *
-     * @JMS\SerializedName("product_ean")
-     *
-     * @JMS\Groups ({"Read", "Write"})
-     *
-     * @JMS\Type("string")
-     *
-     * @SPL\Microdata({"http://schema.org/Product", "gtin13"})
      */
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("product_ean")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE))]
+    #[SPL\Microdata("http://schema.org/Product", "gtin13")]
     public ?string $product_ean = null;
 
     //====================================================================//
@@ -140,20 +108,14 @@ class OrderItem
      * Ordered Quantities.
      *
      * @var int
-     *
-     * @Assert\NotNull()
-     *
-     * @Assert\Type("integer")
-     *
-     * @JMS\SerializedName("quantity")
-     *
-     * @JMS\Groups ({"Read", "Write", "Required"})
-     *
-     * @JMS\Type("integer")
-     *
-     * @SPL\Microdata({"http://schema.org/QuantitativeValue", "value"})
      */
-    public int $quantity;
+    #[Assert\NotNull]
+    #[Assert\Type("integer")]
+    #[Serializer\SerializedName("quantity")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::REQUIRED))]
+    #[SPL\Microdata("http://schema.org/QuantitativeValue", "value")]
+    #[SPL\IsRequired]
+    public ?int $quantity = null;
 
     //====================================================================//
     // ORDER ITEM MAIN METHODS
@@ -196,7 +158,7 @@ class OrderItem
      */
     public function isValid(): bool
     {
-        return !empty($this->title ?? null)
+        return !empty($this->title)
             && (!empty($this->product_ref ?? null) || !empty($this->product_ean ?? null))
             && (($this->quantity ?? 0) >= 0)
         ;
@@ -233,7 +195,7 @@ class OrderItem
     public function getMd5(): string
     {
         return md5(serialize(array(
-            $this->title ?? null,
+            $this->title,
             $this->product_ref ?? null,
             $this->product_ean ?? null,
             $this->quantity ?? null,

@@ -15,8 +15,11 @@
 
 namespace Splash\Connectors\ShippingBo\Models\Metadata;
 
-use JMS\Serializer\Annotation as JMS;
 use Splash\Metadata\Attributes as SPL;
+use Splash\OpenApi\Attributes\Rest\RestResource;
+use Splash\OpenApi\Dictionary\SerializerGroups as SplGroups;
+use Splash\OpenApi\Interfaces\HydratorAwareObjectInterface;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -27,8 +30,14 @@ use Symfony\Component\Validator\Constraints as Assert;
     description: "ShippingBo Supply Capsule Object",
     ico: "fa fa-truck",
 )]
-class SupplyCapsule
+#[RestResource(
+    collectionUri: "/supply_capsules",
+    itemUri: "/supply_capsules/{id}",
+)]
+class SupplyCapsule implements HydratorAwareObjectInterface
 {
+    use Core\SboHydratorAwareTrait;
+
     //====================================================================//
     // SBO CORE DATA
     use Core\SboCoreTrait;
@@ -44,32 +53,25 @@ class SupplyCapsule
     const COLLECTION_PROP = "supply_capsules";
     const ITEMS_PROP = "supply_capsule";
 
-    #[
-        Assert\NotNull,
-        Assert\Type("string"),
-        JMS\Groups(array("Read", "Write", "List")),
-        JMS\Type("string"),
-    ]
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::LIST))]
+    #[SPL\Exclude]
     public string $id;
 
-    #[
-        Assert\NotNull,
-        Assert\Type("string"),
-        JMS\SerializedName("source_ref"),
-        JMS\Groups(array("Read", "Write", "List", "Required")),
-        JMS\Accessor(
-            getter: "getSourceRef",
-        ),
-        SPL\Flags(
-            required: true,
-            listed: true,
-            primary: true,
-            searchable: true
-        ),
-        SPL\Microdata("http://schema.org/Order", "name"),
-        SPL\Accessor(
-            setter: "setSourceRef"
-        ),
-    ]
-    public string $source_ref;
+    #[Assert\NotNull]
+    #[Assert\Type("string")]
+    #[Serializer\SerializedName("source_ref")]
+    #[Serializer\Groups(array(SplGroups::READ, SplGroups::WRITE, SplGroups::LIST, SplGroups::REQUIRED))]
+    #[SPL\Flags(
+        required: true,
+        listed: true,
+        primary: true,
+        searchable: true
+    )]
+    #[SPL\Microdata("http://schema.org/Order", "name")]
+    #[SPL\Accessor(
+        setter: "setSourceRef"
+    )]
+    public ?string $source_ref = null;
 }
