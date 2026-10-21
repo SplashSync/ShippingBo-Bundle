@@ -15,14 +15,15 @@
 
 namespace Splash\Connectors\ShippingBo\Services\Product;
 
-use Splash\Client\Splash;
+use Splash\Connectors\ShippingBo\Interfaces\ShippingBoConnectorAwareInterface;
 use Splash\Connectors\ShippingBo\Models\Connector\ShippingBoConnectorAwareTrait;
+use Splash\Core\Client\Splash;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Manage Shipping Bo Warehouse Slots
  */
-class WarehouseSlotsManager
+class WarehouseSlotsManager implements ShippingBoConnectorAwareInterface
 {
     use ShippingBoConnectorAwareTrait;
 
@@ -159,21 +160,15 @@ class WarehouseSlotsManager
         if (!is_array($whSlots) || (1 != count($whSlots))) {
             return array();
         }
-        $whSlot = array_shift($whSlots);
-        //====================================================================//
-        // Safety Check
-        if (!$whSlot || !is_array($whSlot["slot_contents"])) {
-            return array();
-        }
         //====================================================================//
         // Walk on Warehouse Slot Contents
-        foreach ($whSlot["slot_contents"] as $whSlotContent) {
-            $productRef = (string) ($whSlotContent["product_ref"] ?? null);
-            $productStock = (int) ($whSlotContent["stock"] ?? null);
+        foreach (self::getSlotContents(array_shift($whSlots)) as $whSlotContent) {
+            $productRef = $whSlotContent["product_ref"] ?? null;
+            $productStock = self::toInt($whSlotContent["stock"] ?? null);
             //====================================================================//
             // Register Product Stock
-            if ($productRef && $productStock > 0) {
-                $productStocks[$productRef] = $productStock;
+            if (is_scalar($productRef) && !empty($productRef) && ($productStock > 0)) {
+                $productStocks[(string) $productRef] = $productStock;
             }
         }
 
@@ -200,21 +195,18 @@ class WarehouseSlotsManager
         //====================================================================//
         // Walk on Warehouse Slots
         foreach ($whSlots["warehouse_slots"] as $whSlot) {
-            //====================================================================//
-            // Safety Check
-            if (empty($whSlot["slot_contents"]) || !is_array($whSlot["slot_contents"])) {
-                continue;
-            }
+            $slotId = is_array($whSlot) ? self::toInt($whSlot["id"] ?? null) : 0;
             //====================================================================//
             // Walk on Warehouse Slot Contents
-            foreach ($whSlot["slot_contents"] as $whSlotContent) {
+            foreach (self::getSlotContents($whSlot) as $whSlotContent) {
                 //====================================================================//
                 // This is Expected Product
-                if ($productId == ($whSlotContent["product_id"] ?? null)) {
-                    /** @var int $stock */
-                    $stock = $whSlotContent['stock'] ?? 0;
-                    $stocks[$whSlot["id"]] = $stock;
-                    $this->lastSlotsContentsIds[$this->getCacheKey($whSlot["id"], $productId)] = $whSlotContent['id'];
+                if (!$slotId || ($productId != ($whSlotContent["product_id"] ?? null))) {
+                    continue;
+                }
+                $stocks[$slotId] = self::toInt($whSlotContent['stock'] ?? null);
+                if ($contentId = self::toInt($whSlotContent['id'] ?? null)) {
+                    $this->lastSlotsContentsIds[$this->getCacheKey($slotId, $productId)] = $contentId;
                 }
             }
         }
@@ -320,10 +312,9 @@ class WarehouseSlotsManager
      */
     public function getAllSlots(): array
     {
-        return is_array($slots = $this->connector->getParameter(self::STORAGE, array()))
-            ? $slots :
-            array()
-        ;
+        $slots = $this->connector->getParameter(self::STORAGE, array());
+
+        return is_array($slots) ? array_filter($slots, "is_array") : array();
     }
 
     /**
@@ -333,10 +324,9 @@ class WarehouseSlotsManager
      */
     public function getReadableSlots(): array
     {
-        return is_array($slots = $this->connector->getParameter(self::READ, array()))
-            ? $slots :
-            array()
-        ;
+        $slots = $this->connector->getParameter(self::READ, array());
+
+        return is_array($slots) ? self::toSlotIds($slots) : array();
     }
 
     /**
@@ -346,10 +336,9 @@ class WarehouseSlotsManager
      */
     public function getWritableSlots(): array
     {
-        return is_array($slots = $this->connector->getParameter(self::WRITE, array()))
-            ? $slots :
-            array()
-        ;
+        $slots = $this->connector->getParameter(self::WRITE, array());
+
+        return is_array($slots) ? self::toSlotIds($slots) : array();
     }
 
     /**
@@ -379,13 +368,49 @@ class WarehouseSlotsManager
         if (!is_array($whSlots = $response['warehouse_slots'] ?? null)) {
             return null;
         }
-
         //====================================================================//
-        // Reformat results
-        return array_combine(
-            array_map(fn (array $slot) => $slot["id"], $whSlots),
-            array_map(fn (array $slot) => array_intersect_key($slot, self::SLOT_KEYS), $whSlots)
-        );
+        // Reformat results, indexed by Slot Id
+        $slots = array();
+        foreach ($whSlots as $slot) {
+            if (is_array($slot) && is_scalar($slotId = $slot["id"] ?? null)) {
+                $slots[(string) $slotId] = array_intersect_key($slot, self::SLOT_KEYS);
+            }
+        }
+
+        return $slots;
+    }
+
+    /**
+     * Extract Contents of a Raw Warehouse Slot
+     *
+     * @return array<array<string, mixed>>
+     */
+    private static function getSlotContents(mixed $whSlot): array
+    {
+        if (!is_array($whSlot) || !is_array($slotContents = $whSlot["slot_contents"] ?? null)) {
+            return array();
+        }
+
+        /** @var array<array<string, mixed>> */
+        return array_filter($slotContents, "is_array");
+    }
+
+    /**
+     * Convert a Raw Api Value to Integer, 0 if not Numeric
+     */
+    private static function toInt(mixed $value): int
+    {
+        return is_numeric($value) ? (int) $value : 0;
+    }
+
+    /**
+     * Keep Numeric Warehouse Slots Ids only
+     *
+     * @return int[]
+     */
+    private static function toSlotIds(array $slots): array
+    {
+        return array_values(array_map("intval", array_filter($slots, "is_numeric")));
     }
 
     /**

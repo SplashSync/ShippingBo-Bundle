@@ -16,15 +16,16 @@
 namespace Splash\Connectors\ShippingBo\Services\SupplyCapsule;
 
 use Splash\Connectors\ShippingBo\DataTransformer\CapsuleStatusTransformer;
+use Splash\Connectors\ShippingBo\Interfaces\ShippingBoConnectorAwareInterface;
 use Splash\Connectors\ShippingBo\Models\Connector\ShippingBoConnectorAwareTrait;
 use Splash\Connectors\ShippingBo\Models\Metadata\SupplyCapsule;
 use Splash\Connectors\ShippingBo\Models\Metadata\SupplyCapsuleItem;
-use Splash\Core\SplashCore as Splash;
+use Splash\Core\Client\Splash;
 
 /**
  *
  */
-class SupplyCapsuleItemsManager
+class SupplyCapsuleItemsManager implements ShippingBoConnectorAwareInterface
 {
     use ShippingBoConnectorAwareTrait;
 

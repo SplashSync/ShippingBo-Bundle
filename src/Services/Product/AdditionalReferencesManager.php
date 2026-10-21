@@ -13,17 +13,25 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Helpers;
+namespace Splash\Connectors\ShippingBo\Services\Product;
 
-use Splash\Connectors\ShippingBo\Models\Api\AdditionalReference;
-use Splash\Core\SplashCore as Splash;
-use Splash\OpenApi\Models\Connexion\ConnexionInterface;
+use Splash\Connectors\ShippingBo\Interfaces\ShippingBoConnectorAwareInterface;
+use Splash\Connectors\ShippingBo\Models\Connector\ShippingBoConnectorAwareTrait;
+use Splash\Connectors\ShippingBo\Models\Metadata\AdditionalReference;
+use Splash\Core\Client\Splash;
 
 /**
- * Tooling Class to Manage Product Additional References
+ * Manage Product Additional References (Order Items to Product Mappings)
  */
-class AdditionalReferenceManager
+class AdditionalReferencesManager implements ShippingBoConnectorAwareInterface
 {
+    use ShippingBoConnectorAwareTrait;
+
+    /**
+     * Api Path of Order Items to Product Mappings
+     */
+    public const URI = "/order_item_product_mappings";
+
     /**
      * Create a Product Additional Reference
      *
@@ -32,7 +40,7 @@ class AdditionalReferenceManager
      *
      * @return AdditionalReference
      */
-    public static function create(string $productId, string $reference): AdditionalReference
+    public function create(string $productId, string $reference): AdditionalReference
     {
         $addRef = new AdditionalReference();
         $addRef->productValue = $productId;
@@ -44,7 +52,7 @@ class AdditionalReferenceManager
     /**
      * Add Product Additional Reference
      */
-    public static function add(ConnexionInterface $connexion, AdditionalReference $addRef): bool
+    public function add(AdditionalReference $addRef): bool
     {
         //====================================================================//
         // Safety Check
@@ -53,8 +61,8 @@ class AdditionalReferenceManager
         }
         //====================================================================//
         // Execute Item Create Request
-        $createResponse = $connexion->post(
-            "/order_item_product_mappings",
+        $createResponse = $this->connector->getConnexion()->post(
+            self::URI,
             $addRef->toArray()
         );
         if (!$createResponse) {
@@ -69,11 +77,11 @@ class AdditionalReferenceManager
     /**
      * Delete Product Additional Reference
      */
-    public static function remove(ConnexionInterface $connexion, string $resourceId): bool
+    public function remove(string $resourceId): bool
     {
         //====================================================================//
         // Execute Delete Item Request
-        if (null === $connexion->delete("/order_item_product_mappings/".$resourceId)) {
+        if (null === $this->connector->getConnexion()->delete(self::URI."/".$resourceId)) {
             return Splash::log()->err(
                 sprintf("Unable to delete Additional Ref. %s", $resourceId)
             );

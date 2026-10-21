@@ -13,30 +13,38 @@
  *  file that was distributed with this source code.
  */
 
-namespace Splash\Connectors\ShippingBo\Helpers;
+namespace Splash\Connectors\ShippingBo\Services\Product;
 
-use Splash\Core\SplashCore as Splash;
-use Splash\OpenApi\Models\Connexion\ConnexionInterface;
+use Splash\Connectors\ShippingBo\Interfaces\ShippingBoConnectorAwareInterface;
+use Splash\Connectors\ShippingBo\Models\Connector\ShippingBoConnectorAwareTrait;
+use Splash\Core\Client\Splash;
 
 /**
- * Tooling Class to Manage Product Multi Ean Barcodes
+ * Manage Product Multi Ean Barcodes
  */
-class BarcodeManager
+class BarcodesManager implements ShippingBoConnectorAwareInterface
 {
+    use ShippingBoConnectorAwareTrait;
+
+    /**
+     * Api Path of Product Barcodes
+     */
+    public const URI = "/product_barcodes";
+
     /**
      * Get Product Barcodes List
      *
      * @param string $productId ProductId
      *
-     * @return string[]
+     * @return array<int, string> Barcodes values, indexed by Barcode Id
      */
-    public static function list(ConnexionInterface $connexion, string $productId): array
+    public function list(string $productId): array
     {
         try {
             //====================================================================//
             // Get Product Barcodes List
-            $listResponse = $connexion->get(
-                "/product_barcodes",
+            $listResponse = $this->connector->getConnexion()->get(
+                self::URI,
                 array("product_id" => $productId)
             );
             //====================================================================//
@@ -51,12 +59,12 @@ class BarcodeManager
             $barcodes = array();
             foreach ($barcodeItems as $item) {
                 if (is_numeric($item["id"] ?? null) && is_scalar($item["value"] ?? null)) {
-                    $barcodes[$item["id"]] = (string) $item["value"];
+                    $barcodes[(int) $item["id"]] = (string) $item["value"];
                 }
             }
 
             return $barcodes;
-        } catch (\Throwable | \TypeError) {
+        } catch (\Throwable) {
             return array();
         }
     }
@@ -64,7 +72,7 @@ class BarcodeManager
     /**
      * Create Product Barcode
      */
-    public static function add(ConnexionInterface $connexion, string $productId, string $barcode): bool
+    public function add(string $productId, string $barcode): bool
     {
         //====================================================================//
         // Safety Check
@@ -73,8 +81,8 @@ class BarcodeManager
         }
         //====================================================================//
         // Execute Item Create Request
-        $createResponse = $connexion->post(
-            "/product_barcodes",
+        $createResponse = $this->connector->getConnexion()->post(
+            self::URI,
             array(
                 "product_id" => (int) $productId,
                 "key" => "ean",
@@ -93,11 +101,11 @@ class BarcodeManager
     /**
      * Delete Barcode Item
      */
-    public static function remove(ConnexionInterface $connexion, string $resourceId): bool
+    public function remove(string $resourceId): bool
     {
         //====================================================================//
         // Execute Delete Item Request
-        if (null === $connexion->delete("/product_barcodes/".$resourceId)) {
+        if (null === $this->connector->getConnexion()->delete(self::URI."/".$resourceId)) {
             return Splash::log()->err(
                 sprintf("Unable to delete Barcode %s", $resourceId)
             );
