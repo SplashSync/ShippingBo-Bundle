@@ -1,0 +1,19 @@
+{% trans_default_domain "ShippingBoBundle" %}
+
+{# Oauth2 Mode Selected: connect, refresh & revoke the ShippingBo Account Access #}
+{% if connector.oauth2Mode %}
+    <!-- Oauth2 Connection Block -->
+    <div class="panel panel-default card">
+        <div class="panel-heading card-header">
+            <h3 class="panel-title card-title text-primary">
+                <i class="fa fa-fw fa-user-secret"></i>
+                {{ 'admin.oauth2.title'|trans }}
+            </h3>
+        </div>
+        <div class="panel-body card-body">
+            {% include '@SplashOauth2/Oauth2/connect.html.twig' %}
+            {% include '@SplashOauth2/Oauth2/refresh.html.twig' %}
+        </div>
+    </div>
+    <!-- End Oauth2 Connection Block -->
+{% endif %}
