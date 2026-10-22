@@ -31,6 +31,7 @@ use Splash\Connectors\ShippingBo\Services\ShippingBoLocator;
 use Splash\Connectors\ShippingBo\Widgets;
 use Splash\Metadata\Services\MetadataAdapter;
 use Splash\OpenApi\Models\Connector\RestAdapterAwareTrait;
+use Splash\Security\Oauth2\Interfaces\Oauth2AwareInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
@@ -38,16 +39,20 @@ use Symfony\Component\EventDispatcher\EventDispatcherInterface;
  * ShippingBo REST API Connector for Splash
  *
  * Each part of the connector lives in its own trait:
- * - Connector\ProfileTrait:     profile, templates, forms & actions
- * - Connector\AdminTrait:       ping, connect, self-test & information
- * - Connector\ConnexionTrait:   Api connexion, hydrator, visitors & services
- * - Connector\ApiCatalogTrait:  remote lists fetched on connect
- * - Connector\FilesTrait:       raw files delivery
+ * - Connector\ProfileTrait:        profile, templates, forms & actions
+ * - Connector\Oauth2Trait:         Oauth2 authentication, when selected
+ * - Connector\AdminTrait:          ping, connect, self-test & information
+ * - Connector\ConnexionTrait:      Api connexion, hydrator, visitors & services
+ * - Connector\ApiCatalogTrait:     remote lists fetched on connect
+ * - Connector\FilesTrait:          raw files delivery
  *
  * @SuppressWarnings(CouplingBetweenObjects)
  */
 #[AutoconfigureTag(ConnectorInterface::TAG)]
-class ShippingBoConnector extends AbstractConnector implements TrackingInterface, PrimaryKeysInterface
+class ShippingBoConnector extends AbstractConnector implements
+    TrackingInterface,
+    PrimaryKeysInterface,
+    Oauth2AwareInterface
 {
     use GenericObjectMapperTrait;
     use GenericObjectPrimaryMapperTrait;
