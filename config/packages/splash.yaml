@@ -43,6 +43,19 @@ splash:
                 isSandbox:          true
 
         ########################################################################
+        # ShippingBo SandBox, Oauth2 Mode
+        ShippingBo-SandBox-Oauth2:
+            id:                 ThisIsSandBoxOauth2WsId
+            key:                ThisIsNotASecretKeyForSandBoxOauth2
+            name:               ShippingBo Sandbox Oauth2
+            connector:          shippingbo
+            config:
+                AuthMode:           oauth2
+                WsHost:             http://sandbox.shipping-bo.local
+                timezone:           UTC
+                isSandbox:          true
+
+        ########################################################################
         # ShippingBo Staging
         ShippingBo-Staging:
             id:                 ThisIsStagingWsId
@@ -59,7 +72,27 @@ splash:
                 timezone:       'Europe/Paris'
                 ProductAdditionalFields:       { "tstVarchar": "varchar", "Plusieurs Môts": "varchar", "tstBool": "bool" }
 
+        ########################################################################
+        # ShippingBo Staging, Bridge Connector & Oauth2 Mode
+        # Shared Application credentials & APP_SECRET are read by the worker
+        # from the Toolkit process environment (env_file)
+#        ShippingBo-Staging-Bridge:
+#            id:                 ThisIsStagingBridgeWsId
+#            key:                ThisIsNotASecretKeyForStagingBridge
+#            name:               ShippingBo Staging Bridge
+#            connector:          3.0@shippingbo
+#            config:
+#                AuthMode:       oauth2
+#                timezone:       'Europe/Paris'
+#                ProductAdditionalFields:       { "tstVarchar": "varchar", "Plusieurs Môts": "varchar", "tstBool": "bool" }
+
     test:
         VAT:                0.0
         DoublesPrecision:   1
         PricesPrecision:    2
+
+################################################################################
+# Local Toolkit & Sandbox are plain http: redirect uris must keep their scheme
+################################################################################
+splash_oauth2:
+    force_https:            false

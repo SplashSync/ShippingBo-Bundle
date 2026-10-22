@@ -35,7 +35,7 @@ services:
             # Use Local Sources instead of Release
             - '${PWD}/src/:/app/connectors/ShippingBo/:ro'
             # Push Bridge Connector
-            # - '${PWD}/dist/:/app/bridges/:ro'
+            - '${PWD}/dist/:/app/bridges/:ro'
             # Keep Connectors Settings & Oauth2 Tokens across image updates
             - 'toolkit-var:/app/var'
         env_file:           ${PWD}/.env
