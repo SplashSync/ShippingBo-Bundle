@@ -31,6 +31,11 @@ class ApiEndpoints
     const VERSION = 1;
 
     /**
+     * User Agent, sent on every request: [OauthApplicationName]/[Version]
+     */
+    const USER_AGENT = "SplashSync/3.0 (ShippingBo Connector)";
+
+    /**
      * Api Path used for Ping
      */
     const PING = "/products";
