@@ -3,7 +3,7 @@
     "info": {
         "title": "ShippingBo API",
         "description": "Splash Integration for ShippingBo OpenApi V1",
-        "version": "master",
+        "version": "3.0",
         "x-splash-server": {
             "shortdesc": "ShippingBo API",
             "longdesc": "Splash Integration for ShippingBo OpenApi V1",
@@ -11,30 +11,30 @@
             "scopes": [],
             "servertype": "ShippingBo Api V1",
             "serverurl": "shippingbo.com",
-            "moduleauthor": "Splash Official \u003Cwww.splashsync.com\u003E",
-            "moduleversion": "master"
+            "moduleauthor": "Splash Official <www.splashsync.com>",
+            "moduleversion": "3.0"
         }
     },
     "tags": [
         {
             "name": "Customer Order",
-            "description": "- **Type:** `Order`\n- **Icon:** `fa fa-shopping-cart`\n\nShippingBo Order Object\n\n### Configuration\n\n| Action | Allowed | Push | Pull |\n|--------|:-------:|:----:|:----:|\n| Create | \u2705 | \u2705 | \ud83d\udeab |\n| Update | \u2705 | \u2705 | \u2705 |\n| Delete | \ud83d\udeab | \ud83d\udeab | \ud83d\udeab |\n\n\u003CSchemaDefinition schemaRef=\u0022#\/components\/schemas\/Order\u0022 \/\u003E"
+            "description": "- **Type:** `Order`\n- **Icon:** `fa fa-shopping-cart`\n\nShippingBo Order Object\n\n### Configuration\n\n| Action | Allowed | Push | Pull |\n|--------|:-------:|:----:|:----:|\n| Create | \u2705 | \u2705 | \ud83d\udeab |\n| Update | \u2705 | \u2705 | \u2705 |\n| Delete | \u2705 | \ud83d\udeab | \ud83d\udeab |\n\n<SchemaDefinition schemaRef=\"#/components/schemas/Order\" />"
         },
         {
             "name": "Product",
-            "description": "- **Type:** `Product`\n- **Icon:** `fa fa-product-hunt`\n\nShippingBo Product Object\n\n### Configuration\n\n| Action | Allowed | Push | Pull |\n|--------|:-------:|:----:|:----:|\n| Create | \u2705 | \u2705 | \ud83d\udeab |\n| Update | \u2705 | \u2705 | \u2705 |\n| Delete | \ud83d\udeab | \ud83d\udeab | \ud83d\udeab |\n\n\u003CSchemaDefinition schemaRef=\u0022#\/components\/schemas\/Product\u0022 \/\u003E"
+            "description": "- **Type:** `Product`\n- **Icon:** `fa fa-product-hunt`\n\nShippingBo Product Object\n\n### Configuration\n\n| Action | Allowed | Push | Pull |\n|--------|:-------:|:----:|:----:|\n| Create | \u2705 | \u2705 | \ud83d\udeab |\n| Update | \u2705 | \u2705 | \u2705 |\n| Delete | \u2705 | \ud83d\udeab | \ud83d\udeab |\n\n<SchemaDefinition schemaRef=\"#/components/schemas/Product\" />"
         },
         {
             "name": "Customer Address",
-            "description": "- **Type:** `Address`\n- **Icon:** `fa fa-envelope`\n\nShippingBo Address Object\n\n### Configuration\n\n| Action | Allowed | Push | Pull |\n|--------|:-------:|:----:|:----:|\n| Create | \u2705 | \u2705 | \ud83d\udeab |\n| Update | \u2705 | \u2705 | \u2705 |\n| Delete | \ud83d\udeab | \ud83d\udeab | \ud83d\udeab |\n\n\u003CSchemaDefinition schemaRef=\u0022#\/components\/schemas\/Address\u0022 \/\u003E"
+            "description": "- **Type:** `Address`\n- **Icon:** `fa fa-envelope`\n\nShippingBo Address Object\n\n### Configuration\n\n| Action | Allowed | Push | Pull |\n|--------|:-------:|:----:|:----:|\n| Create | \u2705 | \u2705 | \ud83d\udeab |\n| Update | \u2705 | \u2705 | \u2705 |\n| Delete | \u2705 | \ud83d\udeab | \ud83d\udeab |\n\n<SchemaDefinition schemaRef=\"#/components/schemas/Address\" />"
         },
         {
             "name": "Supplier Order",
-            "description": "- **Type:** `SupplierOrder`\n- **Icon:** `fa fa-truck`\n\nShippingBo Supply Capsule Object\n\n### Configuration\n\n| Action | Allowed | Push | Pull |\n|--------|:-------:|:----:|:----:|\n| Create | \u2705 | \u2705 | \ud83d\udeab |\n| Update | \u2705 | \u2705 | \u2705 |\n| Delete | \ud83d\udeab | \ud83d\udeab | \ud83d\udeab |\n\n\u003CSchemaDefinition schemaRef=\u0022#\/components\/schemas\/SupplierOrder\u0022 \/\u003E"
+            "description": "- **Type:** `SupplierOrder`\n- **Icon:** `fa fa-truck`\n\nShippingBo Supply Capsule Object\n\n### Configuration\n\n| Action | Allowed | Push | Pull |\n|--------|:-------:|:----:|:----:|\n| Create | \u2705 | \u2705 | \ud83d\udeab |\n| Update | \u2705 | \u2705 | \u2705 |\n| Delete | \u2705 | \ud83d\udeab | \ud83d\udeab |\n\n<SchemaDefinition schemaRef=\"#/components/schemas/SupplierOrder\" />"
         }
     ],
     "paths": {
-        "\/order\/list": {
+        "/order/list": {
             "post": {
                 "tags": [
                     "Customer Order"
@@ -45,7 +45,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "properties": {
@@ -87,11 +87,11 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "array",
                                     "items": {
-                                        "$ref": "#\/components\/schemas\/OrderListItem"
+                                        "$ref": "#/components/schemas/OrderListItem"
                                     }
                                 }
                             }
@@ -100,7 +100,7 @@
                 }
             }
         },
-        "\/order\/get": {
+        "/order/get": {
             "post": {
                 "tags": [
                     "Customer Order"
@@ -111,7 +111,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -138,9 +138,9 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
-                                    "$ref": "#\/components\/schemas\/Order"
+                                    "$ref": "#/components/schemas/Order"
                                 }
                             }
                         }
@@ -148,7 +148,7 @@
                 }
             }
         },
-        "\/order\/set": {
+        "/order/set": {
             "post": {
                 "tags": [
                     "Customer Order"
@@ -159,7 +159,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -172,7 +172,7 @@
                                         "description": "Object identifier \u2014 `null` to create a new object"
                                     },
                                     "fields": {
-                                        "$ref": "#\/components\/schemas\/Order"
+                                        "$ref": "#/components/schemas/Order"
                                     }
                                 }
                             }
@@ -183,7 +183,7 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "string",
                                     "description": "Identifier of the created or updated object"
@@ -194,7 +194,7 @@
                     "500": {
                         "description": "Write failure \u2014 the server answers `null`. Check `Splash::log()` messages for error details.",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "nullable": true,
                                     "description": "Always `null` on write failure"
@@ -205,7 +205,7 @@
                 }
             }
         },
-        "\/order\/delete": {
+        "/order/delete": {
             "post": {
                 "tags": [
                     "Customer Order"
@@ -216,7 +216,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -236,7 +236,7 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "boolean",
                                     "description": "True when the object was deleted"
@@ -247,7 +247,7 @@
                 }
             }
         },
-        "\/product\/list": {
+        "/product/list": {
             "post": {
                 "tags": [
                     "Product"
@@ -258,7 +258,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "properties": {
@@ -300,11 +300,11 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "array",
                                     "items": {
-                                        "$ref": "#\/components\/schemas\/ProductListItem"
+                                        "$ref": "#/components/schemas/ProductListItem"
                                     }
                                 }
                             }
@@ -313,7 +313,7 @@
                 }
             }
         },
-        "\/product\/get": {
+        "/product/get": {
             "post": {
                 "tags": [
                     "Product"
@@ -324,7 +324,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -351,9 +351,9 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
-                                    "$ref": "#\/components\/schemas\/Product"
+                                    "$ref": "#/components/schemas/Product"
                                 }
                             }
                         }
@@ -361,7 +361,7 @@
                 }
             }
         },
-        "\/product\/set": {
+        "/product/set": {
             "post": {
                 "tags": [
                     "Product"
@@ -372,7 +372,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -385,7 +385,7 @@
                                         "description": "Object identifier \u2014 `null` to create a new object"
                                     },
                                     "fields": {
-                                        "$ref": "#\/components\/schemas\/Product"
+                                        "$ref": "#/components/schemas/Product"
                                     }
                                 }
                             }
@@ -396,7 +396,7 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "string",
                                     "description": "Identifier of the created or updated object"
@@ -407,7 +407,7 @@
                     "500": {
                         "description": "Write failure \u2014 the server answers `null`. Check `Splash::log()` messages for error details.",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "nullable": true,
                                     "description": "Always `null` on write failure"
@@ -418,7 +418,7 @@
                 }
             }
         },
-        "\/product\/delete": {
+        "/product/delete": {
             "post": {
                 "tags": [
                     "Product"
@@ -429,7 +429,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -449,7 +449,7 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "boolean",
                                     "description": "True when the object was deleted"
@@ -460,7 +460,7 @@
                 }
             }
         },
-        "\/address\/list": {
+        "/address/list": {
             "post": {
                 "tags": [
                     "Customer Address"
@@ -471,7 +471,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "properties": {
@@ -513,11 +513,11 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "array",
                                     "items": {
-                                        "$ref": "#\/components\/schemas\/AddressListItem"
+                                        "$ref": "#/components/schemas/AddressListItem"
                                     }
                                 }
                             }
@@ -526,7 +526,7 @@
                 }
             }
         },
-        "\/address\/get": {
+        "/address/get": {
             "post": {
                 "tags": [
                     "Customer Address"
@@ -537,7 +537,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -564,9 +564,9 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
-                                    "$ref": "#\/components\/schemas\/Address"
+                                    "$ref": "#/components/schemas/Address"
                                 }
                             }
                         }
@@ -574,7 +574,7 @@
                 }
             }
         },
-        "\/address\/set": {
+        "/address/set": {
             "post": {
                 "tags": [
                     "Customer Address"
@@ -585,7 +585,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -598,7 +598,7 @@
                                         "description": "Object identifier \u2014 `null` to create a new object"
                                     },
                                     "fields": {
-                                        "$ref": "#\/components\/schemas\/Address"
+                                        "$ref": "#/components/schemas/Address"
                                     }
                                 }
                             }
@@ -609,7 +609,7 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "string",
                                     "description": "Identifier of the created or updated object"
@@ -620,7 +620,7 @@
                     "500": {
                         "description": "Write failure \u2014 the server answers `null`. Check `Splash::log()` messages for error details.",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "nullable": true,
                                     "description": "Always `null` on write failure"
@@ -631,7 +631,7 @@
                 }
             }
         },
-        "\/address\/delete": {
+        "/address/delete": {
             "post": {
                 "tags": [
                     "Customer Address"
@@ -642,7 +642,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -662,7 +662,7 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "boolean",
                                     "description": "True when the object was deleted"
@@ -673,7 +673,7 @@
                 }
             }
         },
-        "\/supplierorder\/list": {
+        "/supplierorder/list": {
             "post": {
                 "tags": [
                     "Supplier Order"
@@ -684,7 +684,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "properties": {
@@ -726,11 +726,11 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "array",
                                     "items": {
-                                        "$ref": "#\/components\/schemas\/SupplierOrderListItem"
+                                        "$ref": "#/components/schemas/SupplierOrderListItem"
                                     }
                                 }
                             }
@@ -739,7 +739,7 @@
                 }
             }
         },
-        "\/supplierorder\/get": {
+        "/supplierorder/get": {
             "post": {
                 "tags": [
                     "Supplier Order"
@@ -750,7 +750,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -777,9 +777,9 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
-                                    "$ref": "#\/components\/schemas\/SupplierOrder"
+                                    "$ref": "#/components/schemas/SupplierOrder"
                                 }
                             }
                         }
@@ -787,7 +787,7 @@
                 }
             }
         },
-        "\/supplierorder\/set": {
+        "/supplierorder/set": {
             "post": {
                 "tags": [
                     "Supplier Order"
@@ -798,7 +798,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -811,7 +811,7 @@
                                         "description": "Object identifier \u2014 `null` to create a new object"
                                     },
                                     "fields": {
-                                        "$ref": "#\/components\/schemas\/SupplierOrder"
+                                        "$ref": "#/components/schemas/SupplierOrder"
                                     }
                                 }
                             }
@@ -822,7 +822,7 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "string",
                                     "description": "Identifier of the created or updated object"
@@ -833,7 +833,7 @@
                     "500": {
                         "description": "Write failure \u2014 the server answers `null`. Check `Splash::log()` messages for error details.",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "nullable": true,
                                     "description": "Always `null` on write failure"
@@ -844,7 +844,7 @@
                 }
             }
         },
-        "\/supplierorder\/delete": {
+        "/supplierorder/delete": {
             "post": {
                 "tags": [
                     "Supplier Order"
@@ -855,7 +855,7 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application\/json": {
+                        "application/json": {
                             "schema": {
                                 "type": "object",
                                 "required": [
@@ -875,7 +875,7 @@
                     "200": {
                         "description": "Task data payload",
                         "content": {
-                            "application\/json": {
+                            "application/json": {
                                 "schema": {
                                     "type": "boolean",
                                     "description": "True when the object was deleted"
@@ -969,7 +969,7 @@
                 "description": "Image structure: a Splash File with dimensions",
                 "allOf": [
                     {
-                        "$ref": "#\/components\/schemas\/SplashFile"
+                        "$ref": "#/components/schemas/SplashFile"
                     },
                     {
                         "type": "object",
@@ -995,69 +995,69 @@
                     "createdAt": {
                         "type": "string",
                         "format": "datetime",
-                        "title": "CreatedAt",
-                        "description": "CreatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateOrderCreated`",
+                        "title": "Created At",
+                        "description": "The creation timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateOrderCreated`",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                        "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                         "x-schema-org-itemprop": "dateOrderCreated",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "updatedAt": {
                         "type": "string",
                         "format": "datetime",
-                        "title": "UpdatedAt",
-                        "description": "UpdatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateUpdated`",
+                        "title": "Updated At",
+                        "description": "The update timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateUpdated`",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                        "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                         "x-schema-org-itemprop": "dateUpdated",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "source": {
                         "type": "string",
                         "title": "Source",
-                        "description": "Source\n\n- `\ud83d\udccb In List`",
+                        "description": "The Entity Source Name.\n\n- `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true
                     },
                     "source_ref": {
                         "type": "string",
-                        "title": "Source_ref",
-                        "description": "Source_ref\n\n- **Microdata:** `http:\/\/splashync.com\/schemas` \u2192 `ObjectId`\n- `\ud83d\udccb In List`",
+                        "title": "Source ref.",
+                        "description": "The Entity Source Reference.\n\n- **Microdata:** `http://splashync.com/schemas` \u2192 `ObjectId`\n- `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/splashync.com\/schemas",
+                        "x-schema-org-itemtype": "http://splashync.com/schemas",
                         "x-schema-org-itemprop": "ObjectId"
                     },
                     "origin": {
                         "type": "string",
                         "title": "Origin",
-                        "description": "Origin\n\n- **Microdata:** `http:\/\/splashync.com\/schemas` \u2192 `SourceNodeName`",
+                        "description": "The Entity Origin Name.\n\n- **Microdata:** `http://splashync.com/schemas` \u2192 `SourceNodeName`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/splashync.com\/schemas",
+                        "x-schema-org-itemtype": "http://splashync.com/schemas",
                         "x-schema-org-itemprop": "SourceNodeName"
                     },
                     "origin_ref": {
                         "type": "string",
-                        "title": "Origin_ref",
-                        "description": "Origin_ref\n\n- **Microdata:** `http:\/\/schema.org\/Order` \u2192 `orderNumber`\n- `\ud83d\udccb In List`",
+                        "title": "Origin Ref",
+                        "description": "The Entity Origin Reference.\n\n- **Microdata:** `http://schema.org/Order` \u2192 `orderNumber`\n- `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Order",
+                        "x-schema-org-itemtype": "http://schema.org/Order",
                         "x-schema-org-itemprop": "orderNumber"
                     },
                     "origin_created_at": {
                         "type": "string",
                         "format": "datetime",
-                        "title": "Origin_created_at",
-                        "description": "Origin_created_at\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateCreated`",
+                        "title": "Origin Created",
+                        "description": "The Entity Origin Creation Date.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateCreated`",
                         "x-splash-type": "datetime",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                        "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                         "x-schema-org-itemprop": "dateCreated",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "state": {
                         "type": "string",
@@ -1093,7 +1093,7 @@
                         "description": "ShippedAt",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "closedAt": {
                         "type": "string",
@@ -1102,7 +1102,7 @@
                         "description": "ClosedAt",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "stateChangedAt": {
                         "type": "string",
@@ -1111,7 +1111,7 @@
                         "description": "StateChangedAt",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "latestShippedAt": {
                         "type": "string",
@@ -1120,7 +1120,7 @@
                         "description": "LatestShippedAt",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "earliestShippedAt": {
                         "type": "string",
@@ -1129,7 +1129,7 @@
                         "description": "EarliestShippedAt",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "latestDeliveryAt": {
                         "type": "string",
@@ -1138,7 +1138,7 @@
                         "description": "LatestDeliveryAt",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "earliestDeliveryAt": {
                         "type": "string",
@@ -1147,89 +1147,89 @@
                         "description": "EarliestDeliveryAt",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "shipping_address_id": {
                         "type": "string",
                         "format": "objectid::Address",
                         "title": "Shipping_address_id",
-                        "description": "Shipping_address_id\n\n- **Microdata:** `http:\/\/schema.org\/Order` \u2192 `orderDelivery`",
+                        "description": "Shipping_address_id\n\n- **Microdata:** `http://schema.org/Order` \u2192 `orderDelivery`\n- `\ud83e\uddea No Tests`",
                         "x-splash-type": "objectid::Address",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Order",
+                        "x-schema-org-itemtype": "http://schema.org/Order",
                         "x-schema-org-itemprop": "orderDelivery",
-                        "example": "181::Address"
+                        "example": "462::Address"
                     },
                     "billing_address_id": {
                         "type": "string",
                         "format": "objectid::Address",
                         "title": "Billing_address_id",
-                        "description": "Billing_address_id\n\n- **Microdata:** `http:\/\/schema.org\/Order` \u2192 `billingAddress`",
+                        "description": "Billing_address_id\n\n- **Microdata:** `http://schema.org/Order` \u2192 `billingAddress`",
                         "x-splash-type": "objectid::Address",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Order",
+                        "x-schema-org-itemtype": "http://schema.org/Order",
                         "x-schema-org-itemprop": "billingAddress",
-                        "example": "138::Address"
+                        "example": "779::Address"
                     },
                     "relayRef": {
                         "type": "string",
                         "title": "RelayRef",
-                        "description": "RelayRef\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `description`",
+                        "description": "RelayRef\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `description`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "description"
                     },
                     "shippingAddress__fullname": {
                         "type": "string",
                         "title": "Fullname",
-                        "description": "Fullname\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `alternateName`",
+                        "description": "Fullname\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `alternateName`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "alternateName"
                     },
                     "shippingAddress__firstname": {
                         "type": "string",
                         "title": "Firstname",
-                        "description": "Firstname\n\n- **Microdata:** `http:\/\/schema.org\/Person` \u2192 `familyName`",
+                        "description": "Firstname\n\n- **Microdata:** `http://schema.org/Person` \u2192 `familyName`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Person",
+                        "x-schema-org-itemtype": "http://schema.org/Person",
                         "x-schema-org-itemprop": "familyName"
                     },
                     "shippingAddress__lastname": {
                         "type": "string",
                         "title": "Lastname",
-                        "description": "Lastname\n\n- **Microdata:** `http:\/\/schema.org\/Person` \u2192 `givenName`",
+                        "description": "Lastname\n\n- **Microdata:** `http://schema.org/Person` \u2192 `givenName`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Person",
+                        "x-schema-org-itemtype": "http://schema.org/Person",
                         "x-schema-org-itemprop": "givenName"
                     },
                     "shippingAddress__company": {
                         "type": "string",
                         "title": "Company",
-                        "description": "Company\n\n- **Microdata:** `http:\/\/schema.org\/Organization` \u2192 `legalName`",
+                        "description": "Company\n\n- **Microdata:** `http://schema.org/Organization` \u2192 `legalName`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Organization",
+                        "x-schema-org-itemtype": "http://schema.org/Organization",
                         "x-schema-org-itemprop": "legalName"
                     },
                     "shippingAddress__email": {
                         "type": "string",
                         "format": "email",
                         "title": "Email",
-                        "description": "Email\n\n- **Microdata:** `http:\/\/schema.org\/ContactPoint` \u2192 `email`",
+                        "description": "Email\n\n- **Microdata:** `http://schema.org/ContactPoint` \u2192 `email`",
                         "x-splash-type": "email",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/ContactPoint",
+                        "x-schema-org-itemtype": "http://schema.org/ContactPoint",
                         "x-schema-org-itemprop": "email"
                     },
                     "shippingAddress__phone1": {
                         "type": "string",
                         "format": "phone",
                         "title": "Phone1",
-                        "description": "Phone1\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `telephone`",
+                        "description": "Phone1\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `telephone`",
                         "x-splash-type": "phone",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "telephone",
                         "example": "+33612345678"
                     },
@@ -1237,28 +1237,28 @@
                         "type": "string",
                         "format": "phone",
                         "title": "Phone2",
-                        "description": "Phone2\n\n- **Microdata:** `http:\/\/schema.org\/Person` \u2192 `telephone`",
+                        "description": "Phone2\n\n- **Microdata:** `http://schema.org/Person` \u2192 `telephone`",
                         "x-splash-type": "phone",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Person",
+                        "x-schema-org-itemtype": "http://schema.org/Person",
                         "x-schema-org-itemprop": "telephone",
                         "example": "+33612345678"
                     },
                     "shippingAddress__street1": {
                         "type": "string",
                         "title": "Street1",
-                        "description": "Street1\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `streetAddress`",
+                        "description": "Street1\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `streetAddress`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "streetAddress"
                     },
                     "shippingAddress__street2": {
                         "type": "string",
                         "title": "Street2",
-                        "description": "Street2\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `postOfficeBoxNumber`",
+                        "description": "Street2\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `postOfficeBoxNumber`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "postOfficeBoxNumber"
                     },
                     "shippingAddress__street3": {
@@ -1278,37 +1278,37 @@
                     "shippingAddress__city": {
                         "type": "string",
                         "title": "City",
-                        "description": "City\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `addressLocality`",
+                        "description": "City\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `addressLocality`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "addressLocality"
                     },
                     "shippingAddress__zip": {
                         "type": "string",
                         "title": "Zip",
-                        "description": "Zip\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `postalCode`",
+                        "description": "Zip\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `postalCode`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "postalCode"
                     },
                     "shippingAddress__state": {
                         "type": "string",
                         "title": "State",
-                        "description": "State\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `addressRegion`",
+                        "description": "State\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `addressRegion`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "addressRegion"
                     },
                     "shippingAddress__country": {
                         "type": "string",
                         "format": "country",
                         "title": "Country",
-                        "description": "Country\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `addressCountry`",
+                        "description": "Country\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `addressCountry`",
                         "x-splash-type": "country",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "addressCountry"
                     },
                     "shippingAddress__building": {
@@ -1335,72 +1335,72 @@
                     "shippingAddress__updatedAt": {
                         "type": "string",
                         "format": "datetime",
-                        "title": "UpdatedAt",
-                        "description": "UpdatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateUpdated`",
+                        "title": "Updated At",
+                        "description": "The update timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateUpdated`",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                        "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                         "x-schema-org-itemprop": "dateUpdated",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "billingAddress__fullname": {
                         "type": "string",
                         "title": "Fullname",
-                        "description": "Fullname\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `alternateName`",
+                        "description": "Fullname\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `alternateName`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "alternateName"
                     },
                     "billingAddress__firstname": {
                         "type": "string",
                         "title": "Firstname",
-                        "description": "Firstname\n\n- **Microdata:** `http:\/\/schema.org\/Person` \u2192 `familyName`",
+                        "description": "Firstname\n\n- **Microdata:** `http://schema.org/Person` \u2192 `familyName`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Person",
+                        "x-schema-org-itemtype": "http://schema.org/Person",
                         "x-schema-org-itemprop": "familyName"
                     },
                     "billingAddress__lastname": {
                         "type": "string",
                         "title": "Lastname",
-                        "description": "Lastname\n\n- **Microdata:** `http:\/\/schema.org\/Person` \u2192 `givenName`",
+                        "description": "Lastname\n\n- **Microdata:** `http://schema.org/Person` \u2192 `givenName`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Person",
+                        "x-schema-org-itemtype": "http://schema.org/Person",
                         "x-schema-org-itemprop": "givenName"
                     },
                     "billingAddress__company": {
                         "type": "string",
                         "title": "Company",
-                        "description": "Company\n\n- **Microdata:** `http:\/\/schema.org\/Organization` \u2192 `legalName`",
+                        "description": "Company\n\n- **Microdata:** `http://schema.org/Organization` \u2192 `legalName`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Organization",
+                        "x-schema-org-itemtype": "http://schema.org/Organization",
                         "x-schema-org-itemprop": "legalName"
                     },
                     "billingAddress__email": {
                         "type": "string",
                         "format": "email",
                         "title": "Email",
-                        "description": "Email\n\n- **Microdata:** `http:\/\/schema.org\/ContactPoint` \u2192 `email`",
+                        "description": "Email\n\n- **Microdata:** `http://schema.org/ContactPoint` \u2192 `email`",
                         "x-splash-type": "email",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/ContactPoint",
+                        "x-schema-org-itemtype": "http://schema.org/ContactPoint",
                         "x-schema-org-itemprop": "email"
                     },
                     "billingAddress__phone1": {
                         "type": "string",
                         "format": "phone",
                         "title": "Phone1",
-                        "description": "Phone1\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `telephone`",
+                        "description": "Phone1\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `telephone`",
                         "x-splash-type": "phone",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "telephone",
                         "example": "+33612345678"
                     },
@@ -1408,31 +1408,31 @@
                         "type": "string",
                         "format": "phone",
                         "title": "Phone2",
-                        "description": "Phone2\n\n- **Microdata:** `http:\/\/schema.org\/Person` \u2192 `telephone`",
+                        "description": "Phone2\n\n- **Microdata:** `http://schema.org/Person` \u2192 `telephone`",
                         "x-splash-type": "phone",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Person",
+                        "x-schema-org-itemtype": "http://schema.org/Person",
                         "x-schema-org-itemprop": "telephone",
                         "example": "+33612345678"
                     },
                     "billingAddress__street1": {
                         "type": "string",
                         "title": "Street1",
-                        "description": "Street1\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `streetAddress`",
+                        "description": "Street1\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `streetAddress`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "streetAddress"
                     },
                     "billingAddress__street2": {
                         "type": "string",
                         "title": "Street2",
-                        "description": "Street2\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `postOfficeBoxNumber`",
+                        "description": "Street2\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `postOfficeBoxNumber`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "postOfficeBoxNumber"
                     },
                     "billingAddress__street3": {
@@ -1454,41 +1454,41 @@
                     "billingAddress__city": {
                         "type": "string",
                         "title": "City",
-                        "description": "City\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `addressLocality`",
+                        "description": "City\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `addressLocality`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "addressLocality"
                     },
                     "billingAddress__zip": {
                         "type": "string",
                         "title": "Zip",
-                        "description": "Zip\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `postalCode`",
+                        "description": "Zip\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `postalCode`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "postalCode"
                     },
                     "billingAddress__state": {
                         "type": "string",
                         "title": "State",
-                        "description": "State\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `addressRegion`",
+                        "description": "State\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `addressRegion`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "addressRegion"
                     },
                     "billingAddress__country": {
                         "type": "string",
                         "format": "country",
                         "title": "Country",
-                        "description": "Country\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `addressCountry`",
+                        "description": "Country\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `addressCountry`",
                         "x-splash-type": "country",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "addressCountry"
                     },
                     "billingAddress__building": {
@@ -1518,21 +1518,21 @@
                     "billingAddress__updatedAt": {
                         "type": "string",
                         "format": "datetime",
-                        "title": "UpdatedAt",
-                        "description": "UpdatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateUpdated`",
+                        "title": "Updated At",
+                        "description": "The update timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateUpdated`",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                        "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                         "x-schema-org-itemprop": "dateUpdated",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "chosen_delivery_service": {
                         "type": "string",
                         "title": "Chosen_delivery_service",
-                        "description": "Chosen_delivery_service\n\n- **Microdata:** `http:\/\/schema.org\/ParcelDelivery` \u2192 `identifier`",
+                        "description": "Chosen_delivery_service\n\n- **Microdata:** `http://schema.org/ParcelDelivery` \u2192 `identifier`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/ParcelDelivery",
+                        "x-schema-org-itemtype": "http://schema.org/ParcelDelivery",
                         "x-schema-org-itemprop": "identifier"
                     },
                     "totalWeight": {
@@ -1546,21 +1546,21 @@
                     "totalPrice": {
                         "allOf": [
                             {
-                                "$ref": "#\/components\/schemas\/SplashPrice"
+                                "$ref": "#/components/schemas/SplashPrice"
                             }
                         ],
                         "title": "TotalPrice",
-                        "description": "TotalPrice\n\n- **Microdata:** `http:\/\/schema.org\/Invoice` \u2192 `total`",
+                        "description": "TotalPrice\n\n- **Microdata:** `http://schema.org/Invoice` \u2192 `total`",
                         "x-splash-type": "price",
                         "format": "price",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Invoice",
+                        "x-schema-org-itemtype": "http://schema.org/Invoice",
                         "x-schema-org-itemprop": "total",
                         "example": {
                             "base": 0,
-                            "ht": 150.56,
+                            "ht": 73.86,
                             "vat": 20,
-                            "tax": 30.11,
-                            "ttc": 180.67,
+                            "tax": 14.77,
+                            "ttc": 88.63,
                             "code": "EUR",
                             "symbol": "\u20ac",
                             "name": "Euro"
@@ -1569,21 +1569,21 @@
                     "totalShippingPrice": {
                         "allOf": [
                             {
-                                "$ref": "#\/components\/schemas\/SplashPrice"
+                                "$ref": "#/components/schemas/SplashPrice"
                             }
                         ],
                         "title": "TotalShippingPrice",
-                        "description": "TotalShippingPrice\n\n- **Microdata:** `http:\/\/schema.org\/Invoice` \u2192 `totalShipping`",
+                        "description": "TotalShippingPrice\n\n- **Microdata:** `http://schema.org/Invoice` \u2192 `totalShipping`",
                         "x-splash-type": "price",
                         "format": "price",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Invoice",
+                        "x-schema-org-itemtype": "http://schema.org/Invoice",
                         "x-schema-org-itemprop": "totalShipping",
                         "example": {
                             "base": 0,
-                            "ht": 37.69,
+                            "ht": 136.56,
                             "vat": 20,
-                            "tax": 7.54,
-                            "ttc": 45.23,
+                            "tax": 27.31,
+                            "ttc": 163.87,
                             "code": "EUR",
                             "symbol": "\u20ac",
                             "name": "Euro"
@@ -1592,21 +1592,21 @@
                     "totalDiscountPrice": {
                         "allOf": [
                             {
-                                "$ref": "#\/components\/schemas\/SplashPrice"
+                                "$ref": "#/components/schemas/SplashPrice"
                             }
                         ],
                         "title": "TotalDiscountPrice",
-                        "description": "TotalDiscountPrice\n\n- **Microdata:** `http:\/\/schema.org\/Invoice` \u2192 `totalDiscount`",
+                        "description": "TotalDiscountPrice\n\n- **Microdata:** `http://schema.org/Invoice` \u2192 `totalDiscount`",
                         "x-splash-type": "price",
                         "format": "price",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Invoice",
+                        "x-schema-org-itemtype": "http://schema.org/Invoice",
                         "x-schema-org-itemprop": "totalDiscount",
                         "example": {
                             "base": 0,
-                            "ht": 188.65,
+                            "ht": 179.56,
                             "vat": 20,
-                            "tax": 37.73,
-                            "ttc": 226.38,
+                            "tax": 35.91,
+                            "ttc": 215.47,
                             "code": "EUR",
                             "symbol": "\u20ac",
                             "name": "Euro"
@@ -1616,20 +1616,20 @@
                         "type": "string",
                         "format": "url",
                         "title": "Admin_url",
-                        "description": "Admin_url\n\n- **Microdata:** `https:\/\/schema.org\/Order` \u2192 `adminUrl`",
+                        "description": "Admin_url\n\n- **Microdata:** `https://schema.org/Order` \u2192 `adminUrl`",
                         "x-splash-type": "url",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "https:\/\/schema.org\/Order",
+                        "x-schema-org-itemtype": "https://schema.org/Order",
                         "x-schema-org-itemprop": "adminUrl"
                     },
                     "splashStatut": {
                         "type": "string",
                         "title": "Order status",
-                        "description": "Status of the order\n\n- **Microdata:** `http:\/\/schema.org\/Order` \u2192 `orderStatus`",
+                        "description": "Status of the order\n\n- **Microdata:** `http://schema.org/Order` \u2192 `orderStatus`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Order",
+                        "x-schema-org-itemtype": "http://schema.org/Order",
                         "x-schema-org-itemprop": "orderStatus",
                         "enum": [
                             "OrderCanceled",
@@ -1649,59 +1649,59 @@
                     "isValidated": {
                         "type": "boolean",
                         "title": "Is Valid",
-                        "description": "Is Valid\n\n- **Microdata:** `http:\/\/schema.org\/OrderStatus` \u2192 `OrderProcessing`\n- `\ud83e\uddea No Tests`",
+                        "description": "Is Valid\n\n- **Microdata:** `http://schema.org/OrderStatus` \u2192 `OrderProcessing`\n- `\ud83e\uddea No Tests`",
                         "x-splash-type": "bool",
                         "format": "bool",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/OrderStatus",
+                        "x-schema-org-itemtype": "http://schema.org/OrderStatus",
                         "x-schema-org-itemprop": "OrderProcessing"
                     },
                     "isCanceled": {
                         "type": "boolean",
                         "title": "Is Canceled",
-                        "description": "Is Canceled\n\n- **Microdata:** `http:\/\/schema.org\/OrderStatus` \u2192 `OrderCancelled`\n- `\ud83e\uddea No Tests`",
+                        "description": "Is Canceled\n\n- **Microdata:** `http://schema.org/OrderStatus` \u2192 `OrderCancelled`\n- `\ud83e\uddea No Tests`",
                         "x-splash-type": "bool",
                         "format": "bool",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/OrderStatus",
+                        "x-schema-org-itemtype": "http://schema.org/OrderStatus",
                         "x-schema-org-itemprop": "OrderCancelled"
                     },
                     "forceDelivered": {
                         "type": "boolean",
                         "title": "Force Delivered",
-                        "description": "Force Delivered\n\n- **Microdata:** `http:\/\/schema.org\/OrderStatus` \u2192 `ForceDelivered`",
+                        "description": "Force Delivered\n\n- **Microdata:** `http://schema.org/OrderStatus` \u2192 `ForceDelivered`\n- `\ud83e\uddea No Tests`",
                         "x-splash-type": "bool",
                         "format": "bool",
                         "writeOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/OrderStatus",
+                        "x-schema-org-itemtype": "http://schema.org/OrderStatus",
                         "x-schema-org-itemprop": "ForceDelivered"
                     },
                     "carrierName": {
                         "type": "string",
                         "title": "Carrier name",
-                        "description": "Carrier name\n\n- **Microdata:** `http:\/\/schema.org\/ParcelDelivery` \u2192 `name`",
+                        "description": "Carrier name\n\n- **Microdata:** `http://schema.org/ParcelDelivery` \u2192 `name`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/ParcelDelivery",
+                        "x-schema-org-itemtype": "http://schema.org/ParcelDelivery",
                         "x-schema-org-itemprop": "name"
                     },
                     "shippingRef": {
                         "type": "string",
                         "title": "Tracking Number",
-                        "description": "Tracking Number\n\n- **Microdata:** `http:\/\/schema.org\/ParcelDelivery` \u2192 `trackingNumber`",
+                        "description": "Tracking Number\n\n- **Microdata:** `http://schema.org/ParcelDelivery` \u2192 `trackingNumber`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/ParcelDelivery",
+                        "x-schema-org-itemtype": "http://schema.org/ParcelDelivery",
                         "x-schema-org-itemprop": "trackingNumber"
                     },
                     "trackingUrl": {
                         "type": "string",
                         "format": "url",
                         "title": "Tracking Url",
-                        "description": "Tracking Url\n\n- **Microdata:** `http:\/\/schema.org\/ParcelDelivery` \u2192 `trackingUrl`",
+                        "description": "Tracking Url\n\n- **Microdata:** `http://schema.org/ParcelDelivery` \u2192 `trackingUrl`",
                         "x-splash-type": "url",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/ParcelDelivery",
+                        "x-schema-org-itemtype": "http://schema.org/ParcelDelivery",
                         "x-schema-org-itemprop": "trackingUrl"
                     },
                     "items": {
@@ -1714,107 +1714,107 @@
                                 "title": {
                                     "type": "string",
                                     "title": "Title",
-                                    "description": "Title\n\n- **Microdata:** `http:\/\/schema.org\/partOfInvoice` \u2192 `description`",
+                                    "description": "Title\n\n- **Microdata:** `http://schema.org/partOfInvoice` \u2192 `description`",
                                     "x-splash-type": "varchar@list",
                                     "format": "varchar@list",
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/partOfInvoice",
+                                    "x-schema-org-itemtype": "http://schema.org/partOfInvoice",
                                     "x-schema-org-itemprop": "description"
                                 },
                                 "product_ref": {
                                     "type": "string",
                                     "title": "Product_ref",
-                                    "description": "Product_ref\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `sku`",
+                                    "description": "Product_ref\n\n- **Microdata:** `http://schema.org/Product` \u2192 `sku`",
                                     "x-splash-type": "varchar@list",
                                     "format": "varchar@list",
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                                    "x-schema-org-itemtype": "http://schema.org/Product",
                                     "x-schema-org-itemprop": "sku"
                                 },
                                 "product_ean": {
                                     "type": "string",
                                     "title": "Product_ean",
-                                    "description": "Product_ean\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `gtin13`",
+                                    "description": "Product_ean\n\n- **Microdata:** `http://schema.org/Product` \u2192 `gtin13`",
                                     "x-splash-type": "varchar@list",
                                     "format": "varchar@list",
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                                    "x-schema-org-itemtype": "http://schema.org/Product",
                                     "x-schema-org-itemprop": "gtin13"
                                 },
                                 "quantity": {
                                     "type": "integer",
                                     "title": "Quantity",
-                                    "description": "Quantity\n\n- **Microdata:** `http:\/\/schema.org\/QuantitativeValue` \u2192 `value`",
+                                    "description": "Quantity\n\n- **Microdata:** `http://schema.org/QuantitativeValue` \u2192 `value`",
                                     "x-splash-type": "int@list",
                                     "format": "int@list",
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/QuantitativeValue",
+                                    "x-schema-org-itemtype": "http://schema.org/QuantitativeValue",
                                     "x-schema-org-itemprop": "value"
                                 },
                                 "createdAt": {
                                     "type": "string",
                                     "format": "datetime@list",
-                                    "title": "CreatedAt",
-                                    "description": "CreatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateItemCreated`",
+                                    "title": "Created At",
+                                    "description": "The creation timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateItemCreated`",
                                     "x-splash-type": "datetime@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                                    "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                                     "x-schema-org-itemprop": "dateItemCreated",
-                                    "example": "2026-09-24 13:02:11"
+                                    "example": "2026-10-22 13:29:02"
                                 },
                                 "updatedAt": {
                                     "type": "string",
                                     "format": "datetime@list",
-                                    "title": "UpdatedAt",
-                                    "description": "UpdatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateUpdated`",
+                                    "title": "Updated At",
+                                    "description": "The update timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateUpdated`",
                                     "x-splash-type": "datetime@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                                    "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                                     "x-schema-org-itemprop": "dateUpdated",
-                                    "example": "2026-09-24 13:02:11"
+                                    "example": "2026-10-22 13:29:02"
                                 },
                                 "source": {
                                     "type": "string",
                                     "title": "Source",
-                                    "description": "Source",
+                                    "description": "The Entity Source Name.",
                                     "x-splash-type": "varchar@list",
                                     "format": "varchar@list",
                                     "readOnly": true
                                 },
                                 "source_ref": {
                                     "type": "string",
-                                    "title": "Source_ref",
-                                    "description": "Source_ref\n\n- **Microdata:** `http:\/\/splashync.com\/schemas` \u2192 `ObjectId`",
+                                    "title": "Source ref.",
+                                    "description": "The Entity Source Reference.\n\n- **Microdata:** `http://splashync.com/schemas` \u2192 `ObjectId`",
                                     "x-splash-type": "varchar@list",
                                     "format": "varchar@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/splashync.com\/schemas",
+                                    "x-schema-org-itemtype": "http://splashync.com/schemas",
                                     "x-schema-org-itemprop": "ObjectId"
                                 },
                                 "discount": {
                                     "type": "number",
                                     "title": "Discount",
-                                    "description": "Discount\n\n- **Prefer Read** \u2014 field should only be read \u0026 exported to other servers\n- **Microdata:** `http:\/\/schema.org\/Order` \u2192 `discount`",
+                                    "description": "Discount\n\n- **Prefer Read** \u2014 field should only be read & exported to other servers\n- **Microdata:** `http://schema.org/Order` \u2192 `discount`",
                                     "x-splash-type": "double@list",
                                     "format": "double@list",
                                     "writeOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/Order",
+                                    "x-schema-org-itemtype": "http://schema.org/Order",
                                     "x-schema-org-itemprop": "discount"
                                 },
                                 "price": {
                                     "allOf": [
                                         {
-                                            "$ref": "#\/components\/schemas\/SplashPrice"
+                                            "$ref": "#/components/schemas/SplashPrice"
                                         }
                                     ],
                                     "title": "Price",
-                                    "description": "Price\n\n- **Prefer Write** \u2014 field should only be written \u0026 imported from other servers\n- **Microdata:** `http:\/\/schema.org\/PriceSpecification` \u2192 `price`",
+                                    "description": "Price\n\n- **Prefer Write** \u2014 field should only be written & imported from other servers\n- **Microdata:** `http://schema.org/PriceSpecification` \u2192 `price`",
                                     "x-splash-type": "price@list",
                                     "format": "price@list",
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/PriceSpecification",
+                                    "x-schema-org-itemtype": "http://schema.org/PriceSpecification",
                                     "x-schema-org-itemprop": "price",
                                     "example": {
                                         "base": 0,
-                                        "ht": 56.28,
+                                        "ht": 97.89,
                                         "vat": 20,
-                                        "tax": 11.26,
-                                        "ttc": 67.54,
+                                        "tax": 19.58,
+                                        "ttc": 117.47,
                                         "code": "EUR",
                                         "symbol": "\u20ac",
                                         "name": "Euro"
@@ -1911,11 +1911,11 @@
                     },
                     "source_ref": {
                         "type": "string",
-                        "title": "Source_ref"
+                        "title": "Source ref."
                     },
                     "origin_ref": {
                         "type": "string",
-                        "title": "Origin_ref"
+                        "title": "Origin Ref"
                     },
                     "state": {
                         "type": "string",
@@ -1932,103 +1932,103 @@
                     "user_ref": {
                         "type": "string",
                         "title": "User_ref",
-                        "description": "User_ref\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `model`\n- `\ud83d\udd11 Primary` `\ud83d\udccb In List`",
+                        "description": "User_ref\n\n- **Microdata:** `http://schema.org/Product` \u2192 `model`\n- `\ud83d\udd11 Primary` `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "model"
                     },
                     "ean13": {
                         "type": "integer",
                         "title": "Ean13",
-                        "description": "Ean13\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `gtin13`",
+                        "description": "Ean13\n\n- **Microdata:** `http://schema.org/Product` \u2192 `gtin13`",
                         "x-splash-type": "int",
                         "format": "int",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "gtin13"
                     },
                     "title": {
                         "type": "string",
                         "title": "Title",
-                        "description": "Title\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `name`",
+                        "description": "Title\n\n- **Microdata:** `http://schema.org/Product` \u2192 `name`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "name"
                     },
                     "location": {
                         "type": "string",
                         "title": "Location",
-                        "description": "Location\n\n- **Prefer Read** \u2014 field should only be read \u0026 exported to other servers\n- **Microdata:** `http:\/\/schema.org\/Offer` \u2192 `inventoryLocation`",
+                        "description": "Location\n\n- **Prefer Read** \u2014 field should only be read & exported to other servers\n- **Microdata:** `http://schema.org/Offer` \u2192 `inventoryLocation`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Offer",
+                        "x-schema-org-itemtype": "http://schema.org/Offer",
                         "x-schema-org-itemprop": "inventoryLocation"
                     },
                     "hsCode": {
                         "type": "string",
                         "title": "HsCode",
-                        "description": "HsCode\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `customsHsCode`",
+                        "description": "HsCode\n\n- **Microdata:** `http://schema.org/Product` \u2192 `customsHsCode`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "customsHsCode"
                     },
                     "supplier": {
                         "type": "string",
                         "title": "Supplier",
-                        "description": "Supplier\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `manufacturer`",
+                        "description": "Supplier\n\n- **Microdata:** `http://schema.org/Product` \u2192 `manufacturer`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "manufacturer"
                     },
                     "createdAt": {
                         "type": "string",
                         "format": "datetime",
-                        "title": "CreatedAt",
-                        "description": "CreatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateCreated`",
+                        "title": "Created At",
+                        "description": "The creation timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateCreated`",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                        "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                         "x-schema-org-itemprop": "dateCreated",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "updatedAt": {
                         "type": "string",
                         "format": "datetime",
-                        "title": "UpdatedAt",
-                        "description": "UpdatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateUpdated`",
+                        "title": "Updated At",
+                        "description": "The update timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateUpdated`",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                        "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                         "x-schema-org-itemprop": "dateUpdated",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "source": {
                         "type": "string",
                         "title": "Source",
-                        "description": "Source\n\n- `\ud83d\udccb In List`",
+                        "description": "The Entity Source Name.\n\n- `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true
                     },
                     "source_ref": {
                         "type": "string",
-                        "title": "Source_ref",
-                        "description": "Source_ref\n\n- **Microdata:** `http:\/\/splashync.com\/schemas` \u2192 `ObjectId`\n- `\ud83d\udccb In List`",
+                        "title": "Source ref.",
+                        "description": "The Entity Source Reference.\n\n- **Microdata:** `http://splashync.com/schemas` \u2192 `ObjectId`\n- `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/splashync.com\/schemas",
+                        "x-schema-org-itemtype": "http://splashync.com/schemas",
                         "x-schema-org-itemprop": "ObjectId"
                     },
                     "otherRef1": {
                         "type": "string",
                         "title": "OtherRef1",
-                        "description": "[Technical] Description\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `description`",
+                        "description": "OtherRef1\n\n- **Microdata:** `http://schema.org/Product` \u2192 `description`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "description"
                     },
                     "otherRef2": {
@@ -2132,85 +2132,88 @@
                     "weight": {
                         "type": "number",
                         "title": "Weight",
-                        "description": "Weight\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `weight`",
+                        "description": "Product weight\n\n- **Template:** `Splash\\Templates\\Product\\Dimensions\\Weight::class`\n- **Microdata:** `http://schema.org/Product` \u2192 `weight`",
                         "x-splash-type": "double",
                         "format": "double",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
-                        "x-schema-org-itemprop": "weight"
+                        "x-schema-org-itemtype": "http://schema.org/Product",
+                        "x-schema-org-itemprop": "weight",
+                        "x-technical-description": "Product weight value. Mapped to schema.org Product/weight. Value is always in metric units (Kg)."
                     },
                     "height": {
                         "type": "number",
                         "title": "Height",
-                        "description": "Height\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `height`",
+                        "description": "Product height\n\n- **Template:** `Splash\\Templates\\Product\\Dimensions\\Height::class`\n- **Microdata:** `http://schema.org/Product` \u2192 `height`",
                         "x-splash-type": "double",
                         "format": "double",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
-                        "x-schema-org-itemprop": "height"
+                        "x-schema-org-itemtype": "http://schema.org/Product",
+                        "x-schema-org-itemprop": "height",
+                        "x-technical-description": "Product height value. Mapped to schema.org Product/height. Value is always in metric units (m)."
                     },
                     "length": {
                         "type": "number",
                         "title": "Length",
-                        "description": "Length\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `depth`",
+                        "description": "Product length\n\n- **Template:** `Splash\\Templates\\Product\\Dimensions\\Length::class`\n- **Microdata:** `http://schema.org/Product` \u2192 `depth`",
                         "x-splash-type": "double",
                         "format": "double",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
-                        "x-schema-org-itemprop": "depth"
+                        "x-schema-org-itemtype": "http://schema.org/Product",
+                        "x-schema-org-itemprop": "depth",
+                        "x-technical-description": "Product length / depth value. Mapped to schema.org Product/depth. Value is always in metric units (m)."
                     },
                     "width": {
                         "type": "number",
                         "title": "Width",
-                        "description": "Width\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `width`",
+                        "description": "Product width\n\n- **Template:** `Splash\\Templates\\Product\\Dimensions\\Width::class`\n- **Microdata:** `http://schema.org/Product` \u2192 `width`",
                         "x-splash-type": "double",
                         "format": "double",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
-                        "x-schema-org-itemprop": "width"
+                        "x-schema-org-itemtype": "http://schema.org/Product",
+                        "x-schema-org-itemprop": "width",
+                        "x-technical-description": "Product width value. Mapped to schema.org Product/width. Value is always in metric units (m)."
                     },
                     "pictureUrl": {
                         "type": "string",
                         "format": "url",
                         "title": "PictureUrl",
-                        "description": "PictureUrl\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `coverImageUrl`",
+                        "description": "PictureUrl\n\n- **Microdata:** `http://schema.org/Product` \u2192 `coverImageUrl`",
                         "x-splash-type": "url",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "coverImageUrl"
                     },
                     "picture": {
                         "type": "string",
                         "title": "Picture",
-                        "description": "Picture\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `coverImage`",
+                        "description": "Picture\n\n- **Microdata:** `http://schema.org/Product` \u2192 `coverImage`",
                         "x-splash-type": "image",
                         "format": "image",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "coverImage"
                     },
                     "admin_url": {
                         "type": "string",
                         "format": "url",
                         "title": "Admin_url",
-                        "description": "Admin_url\n\n- **Microdata:** `https:\/\/schema.org\/Product` \u2192 `adminUrl`",
+                        "description": "Admin_url\n\n- **Microdata:** `https://schema.org/Product` \u2192 `adminUrl`",
                         "x-splash-type": "url",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "https:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "https://schema.org/Product",
                         "x-schema-org-itemprop": "adminUrl"
                     },
                     "enabled": {
                         "type": "boolean",
                         "title": "[Technical] Active",
-                        "description": "[Technical] Active\n\n- **No Sync** \u2014 field prefers being left unchanged, without any synchronization\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `offered`\n- `\ud83e\uddea No Tests`",
+                        "description": "[Technical] Active\n\n- **No Sync** \u2014 field prefers being left unchanged, without any synchronization\n- **Microdata:** `http://schema.org/Product` \u2192 `offered`\n- `\ud83e\uddea No Tests`",
                         "x-splash-type": "bool",
                         "format": "bool",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "offered"
                     },
                     "stock_available": {
                         "type": "integer",
                         "title": "Available Stock",
-                        "description": "Available Stock\n\n- **Microdata:** `http:\/\/schema.org\/Offer` \u2192 `inventoryLevel`",
+                        "description": "Available Stock\n\n- **Microdata:** `http://schema.org/Offer` \u2192 `inventoryLevel`",
                         "x-splash-type": "int",
                         "format": "int",
-                        "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Offer",
+                        "x-schema-org-itemtype": "http://schema.org/Offer",
                         "x-schema-org-itemprop": "inventoryLevel"
                     },
                     "ean13_multi": {
@@ -2223,7 +2226,7 @@
                     "ean13_multi_master": {
                         "type": "integer",
                         "title": "Multi-Ean Master",
-                        "description": "Multi-Ean Master",
+                        "description": "Multi-Ean Master\n\n- `\ud83e\uddea No Tests`",
                         "x-splash-type": "int",
                         "format": "int",
                         "writeOnly": true
@@ -2238,28 +2241,28 @@
                     "additional_field_tstvarchar": {
                         "type": "string",
                         "title": "[C] TstVarchar",
-                        "description": "[C] TstVarchar\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `TstVarchar`",
+                        "description": "[C] TstVarchar\n\n- **Microdata:** `http://schema.org/Product` \u2192 `TstVarchar`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "TstVarchar"
                     },
                     "additional_field_plusieurs_mots": {
                         "type": "string",
                         "title": "[C] Plusieurs M\u00f4ts",
-                        "description": "[C] Plusieurs M\u00f4ts\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `Plusieurs M\u00f4ts`",
+                        "description": "[C] Plusieurs M\u00f4ts\n\n- **Microdata:** `http://schema.org/Product` \u2192 `Plusieurs M\u00f4ts`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "Plusieurs M\u00f4ts"
                     },
                     "additional_field_tstbool": {
                         "type": "boolean",
                         "title": "[C] TstBool",
-                        "description": "[C] TstBool\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `TstBool`",
+                        "description": "[C] TstBool\n\n- **Microdata:** `http://schema.org/Product` \u2192 `TstBool`",
                         "x-splash-type": "bool",
                         "format": "bool",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                        "x-schema-org-itemtype": "http://schema.org/Product",
                         "x-schema-org-itemprop": "TstBool"
                     },
                     "pack": {
@@ -2280,45 +2283,45 @@
                                 "quantity": {
                                     "type": "integer",
                                     "title": "Quantity",
-                                    "description": "Quantity\n\n- **Microdata:** `https:\/\/schema.org\/ProductCollection` \u2192 `size`",
+                                    "description": "Quantity\n\n- **Microdata:** `https://schema.org/ProductCollection` \u2192 `size`",
                                     "x-splash-type": "int@list",
                                     "format": "int@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "https:\/\/schema.org\/ProductCollection",
+                                    "x-schema-org-itemtype": "https://schema.org/ProductCollection",
                                     "x-schema-org-itemprop": "size"
                                 },
                                 "component_product_id": {
                                     "type": "string",
                                     "format": "objectid::Product@list",
                                     "title": "Component_product_id",
-                                    "description": "Component_product_id\n\n- **Microdata:** `https:\/\/schema.org\/ProductCollection` \u2192 `identifier`",
+                                    "description": "Component_product_id\n\n- **Microdata:** `https://schema.org/ProductCollection` \u2192 `identifier`",
                                     "x-splash-type": "objectid::Product@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "https:\/\/schema.org\/ProductCollection",
+                                    "x-schema-org-itemtype": "https://schema.org/ProductCollection",
                                     "x-schema-org-itemprop": "identifier",
-                                    "example": "33::Product"
+                                    "example": "930::Product"
                                 },
                                 "createdAt": {
                                     "type": "string",
                                     "format": "datetime@list",
-                                    "title": "CreatedAt",
-                                    "description": "CreatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateCreated`",
+                                    "title": "Created At",
+                                    "description": "The creation timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateCreated`",
                                     "x-splash-type": "datetime@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                                    "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                                     "x-schema-org-itemprop": "dateCreated",
-                                    "example": "2026-09-24 13:02:11"
+                                    "example": "2026-10-22 13:29:02"
                                 },
                                 "updatedAt": {
                                     "type": "string",
                                     "format": "datetime@list",
-                                    "title": "UpdatedAt",
-                                    "description": "UpdatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateUpdated`",
+                                    "title": "Updated At",
+                                    "description": "The update timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateUpdated`",
                                     "x-splash-type": "datetime@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                                    "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                                     "x-schema-org-itemprop": "dateUpdated",
-                                    "example": "2026-09-24 13:02:11"
+                                    "example": "2026-10-22 13:29:02"
                                 }
                             }
                         }
@@ -2381,24 +2384,24 @@
                                 "createdAt": {
                                     "type": "string",
                                     "format": "datetime@list",
-                                    "title": "CreatedAt",
-                                    "description": "CreatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateCreated`",
+                                    "title": "Created At",
+                                    "description": "The creation timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateCreated`",
                                     "x-splash-type": "datetime@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                                    "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                                     "x-schema-org-itemprop": "dateCreated",
-                                    "example": "2026-09-24 13:02:11"
+                                    "example": "2026-10-22 13:29:02"
                                 },
                                 "updatedAt": {
                                     "type": "string",
                                     "format": "datetime@list",
-                                    "title": "UpdatedAt",
-                                    "description": "UpdatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateUpdated`",
+                                    "title": "Updated At",
+                                    "description": "The update timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateUpdated`",
                                     "x-splash-type": "datetime@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                                    "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                                     "x-schema-org-itemprop": "dateUpdated",
-                                    "example": "2026-09-24 13:02:11"
+                                    "example": "2026-10-22 13:29:02"
                                 }
                             }
                         }
@@ -2445,24 +2448,24 @@
                                 "createdAt": {
                                     "type": "string",
                                     "format": "datetime@list",
-                                    "title": "CreatedAt",
-                                    "description": "CreatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateCreated`",
+                                    "title": "Created At",
+                                    "description": "The creation timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateCreated`",
                                     "x-splash-type": "datetime@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                                    "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                                     "x-schema-org-itemprop": "dateCreated",
-                                    "example": "2026-09-24 13:02:11"
+                                    "example": "2026-10-22 13:29:02"
                                 },
                                 "updatedAt": {
                                     "type": "string",
                                     "format": "datetime@list",
-                                    "title": "UpdatedAt",
-                                    "description": "UpdatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateUpdated`",
+                                    "title": "Updated At",
+                                    "description": "The update timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateUpdated`",
                                     "x-splash-type": "datetime@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                                    "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                                     "x-schema-org-itemprop": "dateUpdated",
-                                    "example": "2026-09-24 13:02:11"
+                                    "example": "2026-10-22 13:29:02"
                                 }
                             }
                         }
@@ -2488,7 +2491,7 @@
                     },
                     "source_ref": {
                         "type": "string",
-                        "title": "Source_ref"
+                        "title": "Source ref."
                     }
                 }
             },
@@ -2501,55 +2504,55 @@
                     "fullname": {
                         "type": "string",
                         "title": "Fullname",
-                        "description": "Fullname\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `alternateName`",
+                        "description": "Fullname\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `alternateName`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "alternateName"
                     },
                     "firstname": {
                         "type": "string",
                         "title": "Firstname",
-                        "description": "Firstname\n\n- **Microdata:** `http:\/\/schema.org\/Person` \u2192 `familyName`\n- `\ud83d\udccb In List`",
+                        "description": "Firstname\n\n- **Microdata:** `http://schema.org/Person` \u2192 `familyName`\n- `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Person",
+                        "x-schema-org-itemtype": "http://schema.org/Person",
                         "x-schema-org-itemprop": "familyName"
                     },
                     "lastname": {
                         "type": "string",
                         "title": "Lastname",
-                        "description": "Lastname\n\n- **Microdata:** `http:\/\/schema.org\/Person` \u2192 `givenName`\n- `\ud83d\udccb In List`",
+                        "description": "Lastname\n\n- **Microdata:** `http://schema.org/Person` \u2192 `givenName`\n- `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Person",
+                        "x-schema-org-itemtype": "http://schema.org/Person",
                         "x-schema-org-itemprop": "givenName"
                     },
                     "company": {
                         "type": "string",
                         "title": "Company",
-                        "description": "Company\n\n- **Microdata:** `http:\/\/schema.org\/Organization` \u2192 `legalName`",
+                        "description": "Company\n\n- **Microdata:** `http://schema.org/Organization` \u2192 `legalName`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Organization",
+                        "x-schema-org-itemtype": "http://schema.org/Organization",
                         "x-schema-org-itemprop": "legalName"
                     },
                     "email": {
                         "type": "string",
                         "format": "email",
                         "title": "Email",
-                        "description": "Email\n\n- **Microdata:** `http:\/\/schema.org\/ContactPoint` \u2192 `email`\n- `\ud83d\udccb In List`",
+                        "description": "Email\n\n- **Microdata:** `http://schema.org/ContactPoint` \u2192 `email`\n- `\ud83d\udccb In List`",
                         "x-splash-type": "email",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/ContactPoint",
+                        "x-schema-org-itemtype": "http://schema.org/ContactPoint",
                         "x-schema-org-itemprop": "email"
                     },
                     "phone1": {
                         "type": "string",
                         "format": "phone",
                         "title": "Phone1",
-                        "description": "Phone1\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `telephone`",
+                        "description": "Phone1\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `telephone`",
                         "x-splash-type": "phone",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "telephone",
                         "example": "+33612345678"
                     },
@@ -2557,28 +2560,28 @@
                         "type": "string",
                         "format": "phone",
                         "title": "Phone2",
-                        "description": "Phone2\n\n- **Microdata:** `http:\/\/schema.org\/Person` \u2192 `telephone`",
+                        "description": "Phone2\n\n- **Microdata:** `http://schema.org/Person` \u2192 `telephone`",
                         "x-splash-type": "phone",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Person",
+                        "x-schema-org-itemtype": "http://schema.org/Person",
                         "x-schema-org-itemprop": "telephone",
                         "example": "+33612345678"
                     },
                     "street1": {
                         "type": "string",
                         "title": "Street1",
-                        "description": "Street1\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `streetAddress`",
+                        "description": "Street1\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `streetAddress`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "streetAddress"
                     },
                     "street2": {
                         "type": "string",
                         "title": "Street2",
-                        "description": "Street2\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `postOfficeBoxNumber`",
+                        "description": "Street2\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `postOfficeBoxNumber`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "postOfficeBoxNumber"
                     },
                     "street3": {
@@ -2598,37 +2601,37 @@
                     "city": {
                         "type": "string",
                         "title": "City",
-                        "description": "City\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `addressLocality`\n- `\ud83d\udccb In List`",
+                        "description": "City\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `addressLocality`\n- `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "addressLocality"
                     },
                     "zip": {
                         "type": "string",
                         "title": "Zip",
-                        "description": "Zip\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `postalCode`",
+                        "description": "Zip\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `postalCode`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "postalCode"
                     },
                     "state": {
                         "type": "string",
                         "title": "State",
-                        "description": "State\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `addressRegion`",
+                        "description": "State\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `addressRegion`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "addressRegion"
                     },
                     "country": {
                         "type": "string",
                         "format": "country",
                         "title": "Country",
-                        "description": "Country\n\n- **Microdata:** `http:\/\/schema.org\/PostalAddress` \u2192 `addressCountry`",
+                        "description": "Country\n\n- **Microdata:** `http://schema.org/PostalAddress` \u2192 `addressCountry`",
                         "x-splash-type": "country",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/PostalAddress",
+                        "x-schema-org-itemtype": "http://schema.org/PostalAddress",
                         "x-schema-org-itemprop": "addressCountry"
                     },
                     "building": {
@@ -2655,24 +2658,24 @@
                     "createdAt": {
                         "type": "string",
                         "format": "datetime",
-                        "title": "CreatedAt",
-                        "description": "CreatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateCreated`",
+                        "title": "Created At",
+                        "description": "The creation timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateCreated`",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                        "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                         "x-schema-org-itemprop": "dateCreated",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "updatedAt": {
                         "type": "string",
                         "format": "datetime",
-                        "title": "UpdatedAt",
-                        "description": "UpdatedAt\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateUpdated`",
+                        "title": "Updated At",
+                        "description": "The update timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateUpdated`",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                        "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                         "x-schema-org-itemprop": "dateUpdated",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     }
                 },
                 "required": [
@@ -2712,33 +2715,33 @@
                     "source_ref": {
                         "type": "string",
                         "title": "Source_ref",
-                        "description": "Source_ref\n\n- **Microdata:** `http:\/\/schema.org\/Order` \u2192 `name`\n- `\ud83d\udd11 Primary` `\ud83d\udccb In List`",
+                        "description": "Source_ref\n\n- **Microdata:** `http://schema.org/Order` \u2192 `name`\n- `\ud83d\udd11 Primary` `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Order",
+                        "x-schema-org-itemtype": "http://schema.org/Order",
                         "x-schema-org-itemprop": "name"
                     },
                     "createdAt": {
                         "type": "string",
                         "format": "datetime",
                         "title": "Created At",
-                        "description": "The creation timestamp of the entity.\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateCreated`",
+                        "description": "The creation timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateCreated`",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                        "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                         "x-schema-org-itemprop": "dateCreated",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "updatedAt": {
                         "type": "string",
                         "format": "datetime",
                         "title": "Updated At",
-                        "description": "The update timestamp of the entity.\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateUpdated`",
+                        "description": "The update timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateUpdated`",
                         "x-splash-type": "datetime",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                        "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                         "x-schema-org-itemprop": "dateUpdated",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "source": {
                         "type": "string",
@@ -2758,35 +2761,35 @@
                     "supplier_name": {
                         "type": "string",
                         "title": "Supplier Name",
-                        "description": "The name of the supplier.\n\n- **Microdata:** `http:\/\/schema.org\/Organization` \u2192 `legalName`\n- `\ud83d\udccb In List`",
+                        "description": "The name of the supplier.\n\n- **Microdata:** `http://schema.org/Organization` \u2192 `legalName`\n- `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Organization",
+                        "x-schema-org-itemtype": "http://schema.org/Organization",
                         "x-schema-org-itemprop": "legalName"
                     },
                     "supplierCode": {
                         "type": "string",
                         "title": "Supplier Code",
-                        "description": "The code of the supplier.\n\n- **Microdata:** `http:\/\/schema.org\/Organization` \u2192 `identifier`",
+                        "description": "The code of the supplier.\n\n- **Microdata:** `http://schema.org/Organization` \u2192 `identifier`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Organization",
+                        "x-schema-org-itemtype": "http://schema.org/Organization",
                         "x-schema-org-itemprop": "identifier"
                     },
                     "expectedDeliveryDate": {
                         "type": "string",
                         "format": "datetime",
                         "title": "Expected At",
-                        "description": "Expected Delivery Date.\n\n- **Microdata:** `https:\/\/schema.org\/ParcelDelivery` \u2192 `expectedArrivalFrom`",
+                        "description": "Expected Delivery Date.\n\n- **Microdata:** `https://schema.org/ParcelDelivery` \u2192 `expectedArrivalFrom`",
                         "x-splash-type": "datetime",
-                        "x-schema-org-itemtype": "https:\/\/schema.org\/ParcelDelivery",
+                        "x-schema-org-itemtype": "https://schema.org/ParcelDelivery",
                         "x-schema-org-itemprop": "expectedArrivalFrom",
-                        "example": "2026-09-24 13:02:11"
+                        "example": "2026-10-22 13:29:02"
                     },
                     "state": {
                         "type": "string",
                         "title": "Raw Status",
-                        "description": "Supply Capsule Raw Status.\n\n- **Prefer Read** \u2014 field should only be read \u0026 exported to other servers\n- `\ud83d\udccb In List`",
+                        "description": "Supply Capsule Raw Status.\n\n- **Prefer Read** \u2014 field should only be read & exported to other servers\n- `\ud83d\udccb In List`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "enum": [
@@ -2804,11 +2807,11 @@
                     "splashState": {
                         "type": "string",
                         "title": "Status",
-                        "description": "Supply Capsule Splash Status.\n\n- **Microdata:** `http:\/\/schema.org\/Order` \u2192 `orderStatus`",
+                        "description": "Supply Capsule Splash Status.\n\n- **Microdata:** `http://schema.org/Order` \u2192 `orderStatus`",
                         "x-splash-type": "varchar",
                         "format": "varchar",
                         "readOnly": true,
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/Order",
+                        "x-schema-org-itemtype": "http://schema.org/Order",
                         "x-schema-org-itemprop": "orderStatus",
                         "enum": [
                             "OrderCanceled",
@@ -2822,19 +2825,19 @@
                     "validated": {
                         "type": "boolean",
                         "title": "Is Valid",
-                        "description": "Set this flag to Validate Supply Capsule\n\n- **Prefer Write** \u2014 field should only be written \u0026 imported from other servers\n- **Microdata:** `http:\/\/schema.org\/OrderStatus` \u2192 `OrderProcessing`\n- `\ud83e\uddea No Tests`",
+                        "description": "Set this flag to Validate Supply Capsule\n\n- **Prefer Write** \u2014 field should only be written & imported from other servers\n- **Microdata:** `http://schema.org/OrderStatus` \u2192 `OrderProcessing`\n- `\ud83e\uddea No Tests`",
                         "x-splash-type": "bool",
                         "format": "bool",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/OrderStatus",
+                        "x-schema-org-itemtype": "http://schema.org/OrderStatus",
                         "x-schema-org-itemprop": "OrderProcessing"
                     },
                     "canceled": {
                         "type": "boolean",
                         "title": "Is Canceled",
-                        "description": "Set this flag to Cancel Supply Capsule\n\n- **Prefer Write** \u2014 field should only be written \u0026 imported from other servers\n- **Microdata:** `http:\/\/schema.org\/OrderStatus` \u2192 `OrderCancelled`\n- `\ud83e\uddea No Tests`",
+                        "description": "Set this flag to Cancel Supply Capsule\n\n- **Prefer Write** \u2014 field should only be written & imported from other servers\n- **Microdata:** `http://schema.org/OrderStatus` \u2192 `OrderCancelled`\n- `\ud83e\uddea No Tests`",
                         "x-splash-type": "bool",
                         "format": "bool",
-                        "x-schema-org-itemtype": "http:\/\/schema.org\/OrderStatus",
+                        "x-schema-org-itemtype": "http://schema.org/OrderStatus",
                         "x-schema-org-itemprop": "OrderCancelled"
                     },
                     "supplyCapsuleItems": {
@@ -2855,10 +2858,10 @@
                                 "quantity": {
                                     "type": "integer",
                                     "title": "Quantity",
-                                    "description": "Quantity\n\n- **Prefer Write** \u2014 field should only be written \u0026 imported from other servers\n- **Microdata:** `http:\/\/schema.org\/QuantitativeValue` \u2192 `value`",
+                                    "description": "Quantity\n\n- **Prefer Write** \u2014 field should only be written & imported from other servers\n- **Microdata:** `http://schema.org/QuantitativeValue` \u2192 `value`",
                                     "x-splash-type": "int@list",
                                     "format": "int@list",
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/QuantitativeValue",
+                                    "x-schema-org-itemtype": "http://schema.org/QuantitativeValue",
                                     "x-schema-org-itemprop": "value"
                                 },
                                 "receivedQuantity": {
@@ -2873,51 +2876,51 @@
                                     "type": "string",
                                     "format": "datetime@list",
                                     "title": "Created At",
-                                    "description": "The creation timestamp of the entity.\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateCreated`",
+                                    "description": "The creation timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateCreated`",
                                     "x-splash-type": "datetime@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                                    "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                                     "x-schema-org-itemprop": "dateCreated",
-                                    "example": "2026-09-24 13:02:11"
+                                    "example": "2026-10-22 13:29:02"
                                 },
                                 "updatedAt": {
                                     "type": "string",
                                     "format": "datetime@list",
                                     "title": "Updated At",
-                                    "description": "The update timestamp of the entity.\n\n- **Microdata:** `http:\/\/schema.org\/DataFeedItem` \u2192 `dateUpdated`",
+                                    "description": "The update timestamp of the entity.\n\n- **Microdata:** `http://schema.org/DataFeedItem` \u2192 `dateUpdated`",
                                     "x-splash-type": "datetime@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/DataFeedItem",
+                                    "x-schema-org-itemtype": "http://schema.org/DataFeedItem",
                                     "x-schema-org-itemprop": "dateUpdated",
-                                    "example": "2026-09-24 13:02:11"
+                                    "example": "2026-10-22 13:29:02"
                                 },
                                 "source_ref": {
                                     "type": "string",
                                     "title": "Source ref.",
-                                    "description": "The Entity Source Reference.\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `mpn`",
+                                    "description": "The Entity Source Reference.\n\n- **Microdata:** `http://schema.org/Product` \u2192 `mpn`",
                                     "x-splash-type": "varchar@list",
                                     "format": "varchar@list",
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                                    "x-schema-org-itemtype": "http://schema.org/Product",
                                     "x-schema-org-itemprop": "mpn"
                                 },
                                 "productId": {
                                     "type": "string",
                                     "format": "objectid::Product@list",
                                     "title": "Product ID",
-                                    "description": "Product Identifier\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `productID`",
+                                    "description": "Product Identifier\n\n- **Microdata:** `http://schema.org/Product` \u2192 `productID`",
                                     "x-splash-type": "objectid::Product@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                                    "x-schema-org-itemtype": "http://schema.org/Product",
                                     "x-schema-org-itemprop": "productID",
-                                    "example": "178::Product"
+                                    "example": "827::Product"
                                 },
                                 "productRef": {
                                     "type": "string",
                                     "title": "ProductRef",
-                                    "description": "ProductRef\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `sku`",
+                                    "description": "ProductRef\n\n- **Microdata:** `http://schema.org/Product` \u2192 `sku`",
                                     "x-splash-type": "varchar@list",
                                     "format": "varchar@list",
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                                    "x-schema-org-itemtype": "http://schema.org/Product",
                                     "x-schema-org-itemprop": "sku"
                                 },
                                 "productUserRef": {
@@ -2931,10 +2934,10 @@
                                 "productEan": {
                                     "type": "string",
                                     "title": "ProductEan",
-                                    "description": "ProductEan\n\n- **Microdata:** `http:\/\/schema.org\/Product` \u2192 `gtin13`",
+                                    "description": "ProductEan\n\n- **Microdata:** `http://schema.org/Product` \u2192 `gtin13`",
                                     "x-splash-type": "varchar@list",
                                     "format": "varchar@list",
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/Product",
+                                    "x-schema-org-itemtype": "http://schema.org/Product",
                                     "x-schema-org-itemprop": "gtin13"
                                 }
                             },
@@ -2955,51 +2958,51 @@
                                     "type": "string",
                                     "format": "objectid::Product@list",
                                     "title": "Product ID",
-                                    "description": "Product Identifier\n\n- **Microdata:** `http:\/\/schema.org\/OrderItem` \u2192 `productID`",
+                                    "description": "Product Identifier\n\n- **Microdata:** `http://schema.org/OrderItem` \u2192 `productID`",
                                     "x-splash-type": "objectid::Product@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/OrderItem",
+                                    "x-schema-org-itemtype": "http://schema.org/OrderItem",
                                     "x-schema-org-itemprop": "productID",
-                                    "example": "426::Product"
+                                    "example": "469::Product"
                                 },
                                 "productRef": {
                                     "type": "string",
                                     "title": "ProductRef",
-                                    "description": "ProductRef\n\n- **Microdata:** `http:\/\/schema.org\/OrderItem` \u2192 `mpn`",
+                                    "description": "ProductRef\n\n- **Microdata:** `http://schema.org/OrderItem` \u2192 `mpn`",
                                     "x-splash-type": "varchar@list",
                                     "format": "varchar@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/OrderItem",
+                                    "x-schema-org-itemtype": "http://schema.org/OrderItem",
                                     "x-schema-org-itemprop": "mpn"
                                 },
                                 "productUserRef": {
                                     "type": "string",
                                     "title": "ProductUserRef",
-                                    "description": "ProductUserRef\n\n- **Microdata:** `http:\/\/schema.org\/OrderItem` \u2192 `sku`",
+                                    "description": "ProductUserRef\n\n- **Microdata:** `http://schema.org/OrderItem` \u2192 `sku`",
                                     "x-splash-type": "varchar@list",
                                     "format": "varchar@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/OrderItem",
+                                    "x-schema-org-itemtype": "http://schema.org/OrderItem",
                                     "x-schema-org-itemprop": "sku"
                                 },
                                 "quantity": {
                                     "type": "integer",
                                     "title": "Quantity",
-                                    "description": "Quantity\n\n- **Microdata:** `http:\/\/schema.org\/OrderItem` \u2192 `orderQuantity`",
+                                    "description": "Quantity\n\n- **Microdata:** `http://schema.org/OrderItem` \u2192 `orderQuantity`",
                                     "x-splash-type": "int@list",
                                     "format": "int@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/OrderItem",
+                                    "x-schema-org-itemtype": "http://schema.org/OrderItem",
                                     "x-schema-org-itemprop": "orderQuantity"
                                 },
                                 "receivedQuantity": {
                                     "type": "integer",
                                     "title": "ReceivedQuantity",
-                                    "description": "ReceivedQuantity\n\n- **Microdata:** `http:\/\/schema.org\/OrderItem` \u2192 `orderItemStatus`",
+                                    "description": "ReceivedQuantity\n\n- **Microdata:** `http://schema.org/OrderItem` \u2192 `orderItemStatus`",
                                     "x-splash-type": "int@list",
                                     "format": "int@list",
                                     "readOnly": true,
-                                    "x-schema-org-itemtype": "http:\/\/schema.org\/OrderItem",
+                                    "x-schema-org-itemtype": "http://schema.org/OrderItem",
                                     "x-schema-org-itemprop": "orderItemStatus"
                                 }
                             }

@@ -48,7 +48,11 @@ class ShippingBoExtension extends Extension implements PrependExtensionInterface
     public function prepend(ContainerBuilder $container): void
     {
         $clients = array();
-        foreach (array(ShippingBoClient::CODE => ShippingBoClient::class, SandboxClient::CODE => SandboxClient::class) as $code => $class) {
+        $providers = array(
+            ShippingBoClient::CODE => ShippingBoClient::class,
+            SandboxClient::CODE => SandboxClient::class,
+        );
+        foreach ($providers as $code => $class) {
             $clients[$code] = array(
                 "type" => "generic",
                 "provider_class" => $class,
