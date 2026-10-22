@@ -5,6 +5,12 @@ var:
         label:  Webservice-Url
         desc:   "Die zu verwendende Url der ShippingBo-API."
 
+    authMode:
+        label:      "Authentifizierungsmodus"
+        desc:       "Wie sich Splash mit Ihrem ShippingBo-Konto verbindet."
+        api-user:   "API-Benutzer (im ShippingBo-Backoffice konfigurierter Benutzer)"
+        oauth2:     "Oauth2 (Verbindung mit Ihrem ShippingBo-Konto)"
+
     apiuser:
         label:  API-Benutzer | Konto-ID
         desc:   "Ihre ShippingBo-Konto-ID oder die E-Mail des Benutzers."
@@ -12,6 +18,10 @@ var:
     apikey:
         label:  API-Schlüssel | Token
         desc:   "API-Schlüssel gewähren vollen Zugriff auf Ihr Konto, bewahren Sie sie sicher auf."
+
+    appId:
+        label:  "Anwendungs-ID"
+        desc:   "App ID Ihrer privaten ShippingBo-Anwendung, im ShippingBo-Dashboard angegeben."
 
     timezone:
         label:  Zeitzone der Daten
@@ -81,6 +91,9 @@ admin:
     connect:    Verbindung zur ShippingBo-API
     sandbox:
         enabled:    Der Sandbox-Modus ist aktiviert
+
+    oauth2:
+        title:      "ShippingBo-Konto (Oauth2)"
 
     warehouse:
         title:      "Lagerplätze"
