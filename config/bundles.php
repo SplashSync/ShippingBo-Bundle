@@ -22,6 +22,7 @@ return array(
     //
     // The Toolkit requires both packages, but does not register their Bundles:
     // activation is left to the project.
+    Knp\Bundle\TimeBundle\KnpTimeBundle::class => array("all" => true),
     KnpU\OAuth2ClientBundle\KnpUOAuth2ClientBundle::class => array("all" => true),
     Splash\Security\Oauth2\SplashOauth2Bundle::class => array("all" => true),
 );
