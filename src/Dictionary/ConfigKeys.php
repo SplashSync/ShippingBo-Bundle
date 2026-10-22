@@ -43,6 +43,11 @@ class ConfigKeys
     const API_KEY = "ApiKey";
 
     /**
+     * ShippingBo Private Oauth2 Application ID, sent as X-API-APP-ID
+     */
+    const APP_ID = "ApiAppId";
+
+    /**
      * Sandbox Mode Flag
      */
     const IS_SANDBOX = "isSandbox";
@@ -84,11 +89,6 @@ class ConfigKeys
     //==============================================================================
     // Data Fetched from Api on Connect
     //==============================================================================
-
-    /**
-     * Connected ShippingBo User Information
-     */
-    const USER_INFORMATIONS = "UserInformations";
 
     /**
      * ShippingBo Shipping Methods List
