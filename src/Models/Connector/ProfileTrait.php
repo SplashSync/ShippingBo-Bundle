@@ -22,9 +22,13 @@ use Splash\Connectors\ShippingBo\Form\EditFormType;
 
 /**
  * ShippingBo Connector Profile, Templates, Forms & Actions
+ *
+ * Templates & secured actions declared here override the Oauth2 ones.
  */
 trait ProfileTrait
 {
+    use Oauth2Trait;
+
     //====================================================================//
     // Profile Interfaces
     //====================================================================//
@@ -91,14 +95,6 @@ trait ProfileTrait
     /**
      * {@inheritdoc}
      */
-    public function getMasterAction(): ?string
-    {
-        return null;
-    }
-
-    /**
-     * {@inheritdoc}
-     */
     public function getPublicActions() : array
     {
         return array(
@@ -108,12 +104,15 @@ trait ProfileTrait
 
     /**
      * {@inheritdoc}
+     *
+     * Oauth2 actions (connect, refresh, revoke) are always available, the
+     * Master action is the Oauth2 callback: see Oauth2ConnectorTrait.
      */
     public function getSecuredActions() : array
     {
-        return array(
+        return array_merge($this->getOauth2SecuredActions(), array(
             "update-wh-slots" => Actions\FetchWarehouseSlots::class,
             "update-webhooks" => Actions\Webhooks\Configure::class,
-        );
+        ));
     }
 }

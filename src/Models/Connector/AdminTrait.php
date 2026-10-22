@@ -58,12 +58,17 @@ trait AdminTrait
             return false;
         }
 
+        //====================================================================//
+        // Perform Connect Test
         try {
-            //====================================================================//
-            // Get User Information
-            if (!$this->fetchUserInformation()) {
+            if (!Action\Connect::execute($this->getConnexion(), ApiEndpoints::PING)) {
                 return false;
             }
+        } catch (Exception $exception) {
+            return Splash::log()->err($exception->getMessage());
+        }
+
+        try {
             //====================================================================//
             // Get Available Shipping Methods
             if (!$this->fetchShippingMethods()) {
@@ -127,6 +132,13 @@ trait AdminTrait
      */
     public function selfTest() : bool
     {
+        //====================================================================//
+        // Oauth2 Mode Selected, no Api User & Key
+        //====================================================================//
+        if ($this->isOauth2Mode()) {
+            return $this->verifyOauth2Mode();
+        }
+
         $config = $this->getConfiguration();
 
         //====================================================================//

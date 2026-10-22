@@ -25,24 +25,6 @@ use Splash\Connectors\ShippingBo\Form\EditFormType;
 trait ApiCatalogTrait
 {
     /**
-     * Get ShippingBo User Information
-     */
-    private function fetchUserInformation(): bool
-    {
-        //====================================================================//
-        // Get User Infos from Api
-        $response = $this->getConnexion()->get(ApiEndpoints::USER_ME);
-        if (!isset($response["user"]) || !is_array($response["user"])) {
-            return false;
-        }
-        //====================================================================//
-        // Store in Connector Settings
-        $this->setParameter(ConfigKeys::USER_INFORMATIONS, $response["user"]);
-
-        return true;
-    }
-
-    /**
      * Get List of Configured Shipping Methods
      */
     private function fetchShippingMethods(): bool

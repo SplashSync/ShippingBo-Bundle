@@ -16,6 +16,7 @@
 namespace Splash\Connectors\ShippingBo\Models\Connector;
 
 use Httpful\Mime;
+use Httpful\Request;
 use RuntimeException;
 use Splash\Connectors\ShippingBo\Connexion\RateLimiter;
 use Splash\Connectors\ShippingBo\Dictionary\ApiEndpoints;
@@ -50,11 +51,15 @@ trait ConnexionTrait
             throw new RuntimeException("Self-test fails... Unable to create API Connexion!");
         }
         //====================================================================//
-        // Connexion already created for the same Api User
-        $headers = $this->getApiHeaders();
-        if (isset($this->connexion) && $this->isSameApiUser($headers)) {
+        // Connexion already created with the same Credentials
+        $headers = $this->isOauth2Mode() ? $this->getOauth2Headers() : $this->getApiHeaders();
+        if (isset($this->connexion) && $this->isSameHeaders($headers)) {
             return $this->connexion;
         }
+        //====================================================================//
+        // Httpful keeps the last Connexion as a static Template: reset it,
+        // or the new Connexion inherits previous Authentication Headers
+        Request::resetIni();
         //====================================================================//
         // Setup Api Connexion
         $this->connexion = new JsonConnexion($this->getApiHost(), $headers);
@@ -138,16 +143,26 @@ trait ConnexionTrait
             'X-API-USER' => is_string($apiUser) ? $apiUser : "",
             'X-API-TOKEN' => is_string($apiKey) ? $apiKey : "",
             'X-API-VERSION' => ApiEndpoints::VERSION,
+            'User-Agent' => ApiEndpoints::USER_AGENT,
         );
     }
 
     /**
-     * Check if current Connexion was built for the same Api User
+     * Check if current Connexion was built with the same Authentication Headers
+     *
+     * A refreshed Oauth2 token, or another Api User, needs a new Connexion.
      *
      * @param array<string, int|string> $headers
      */
-    private function isSameApiUser(array $headers): bool
+    private function isSameHeaders(array $headers): bool
     {
-        return ($this->connexion->getTemplate()->headers['X-API-USER'] ?? null) == $headers['X-API-USER'];
+        $current = $this->connexion->getTemplate()->headers;
+        foreach ($headers as $name => $value) {
+            if (($current[$name] ?? null) != $value) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
