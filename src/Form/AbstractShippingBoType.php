@@ -16,11 +16,12 @@
 namespace Splash\Connectors\ShippingBo\Form;
 
 use Splash\Bundle\Form\Type\KeyValueType;
+use Splash\Connectors\ShippingBo\Dictionary\AuthModes;
 use Splash\Connectors\ShippingBo\Dictionary\ConfigKeys;
 use Splash\Connectors\ShippingBo\Dictionary\ProductAdditionalFields;
 use Splash\Connectors\ShippingBo\Dictionary\SupplierFilterModes;
 use Splash\Connectors\ShippingBo\Services\Product\WarehouseSlotsManager;
-use Symfony\Component\Form\AbstractType;
+use Splash\Security\Oauth2\Form\Oauth2ConfigurationForm;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
@@ -33,9 +34,13 @@ use Throwable;
 /**
  * Base Form Type for ShippingBo Connectors Servers
  *
+ * Authentication fields depend on the selected mode: Api User & Key, or the
+ * Oauth2 Application fields. Like the Oauth2 ones, they switch on the next
+ * render, once the mode is saved.
+ *
  * @SuppressWarnings(CouplingBetweenObjects)
  */
-abstract class AbstractShippingBoType extends AbstractType
+abstract class AbstractShippingBoType extends Oauth2ConfigurationForm
 {
     /**
      * Get Default Static Shipping Methods Choices
@@ -48,6 +53,46 @@ abstract class AbstractShippingBoType extends AbstractType
             "var.carriers.default" => "default",
             "var.carriers.rejected" => "REJECTED",
         );
+    }
+
+    /**
+     * Add Authentication Fields to FormBuilder: Mode Selector, then Mode Fields
+     *
+     * @param FormBuilderInterface $builder
+     * @param array                $options
+     *
+     * @return $this
+     */
+    public function addAuthenticationFields(FormBuilderInterface $builder, array $options): self
+    {
+        $builder
+            //==============================================================================
+            // ShippingBo Authentication Mode
+            ->add(AuthModes::KEY, ChoiceType::class, array(
+                'label' => AuthModes::toTransKey("label"),
+                'help' => AuthModes::toTransKey("desc"),
+                'required' => true,
+                'empty_data' => AuthModes::DEFAULT,
+                'choices' => AuthModes::getChoices(),
+                'translation_domain' => "ShippingBoBundle",
+            ))
+        ;
+        //==============================================================================
+        // Oauth2 Mode => Application Mode & Private Application Fields
+        /** @var null|array $data */
+        $data = $builder->getData();
+        if (AuthModes::isOauth2($data[AuthModes::KEY] ?? null)) {
+            parent::buildForm($builder, $options);
+
+            return $this;
+        }
+
+        //==============================================================================
+        // Api User Mode => Api User & Key
+        return $this
+            ->addApiUserField($builder)
+            ->addApiKeyField($builder)
+        ;
     }
 
     /**
@@ -141,6 +186,22 @@ abstract class AbstractShippingBoType extends AbstractType
         ;
 
         return $this;
+    }
+
+    /**
+     * {@inheritdoc}
+     *
+     * ShippingBo also identifies a private Application by its App ID.
+     */
+    protected function addPrivateAppFields(FormBuilderInterface $builder): void
+    {
+        parent::addPrivateAppFields($builder);
+        $builder->add(ConfigKeys::APP_ID, TextType::class, array(
+            'label' => "var.appId.label",
+            'help' => "var.appId.desc",
+            'required' => true,
+            'translation_domain' => "ShippingBoBundle",
+        ));
     }
 
     /**

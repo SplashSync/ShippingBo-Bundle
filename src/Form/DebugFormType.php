@@ -27,14 +27,11 @@ class DebugFormType extends AbstractShippingBoType
      *
      * @param FormBuilderInterface $builder
      * @param array                $options
-     *
-     * @SuppressWarnings(UnusedFormalParameter)
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        $this->addAuthenticationFields($builder, $options);
         $this->addWsHostField($builder);
-        $this->addApiUserField($builder);
-        $this->addApiKeyField($builder);
         $this->addTimezoneField($builder);
         $this->addMinObjectCreateDateField($builder);
         $this->addDefaultShippingMethodField($builder);

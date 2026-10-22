@@ -27,13 +27,10 @@ class EditFormType extends AbstractShippingBoType
      *
      * @param FormBuilderInterface $builder
      * @param array                $options
-     *
-     * @SuppressWarnings(UnusedFormalParameter)
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $this->addApiUserField($builder);
-        $this->addApiKeyField($builder);
+        $this->addAuthenticationFields($builder, $options);
         $this->addTimezoneField($builder);
         $this->addMinObjectCreateDateField($builder);
         $this->addDefaultShippingMethodField($builder);
