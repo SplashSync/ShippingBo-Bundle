@@ -186,11 +186,11 @@ class ShippingBoConnector extends AbstractConnector implements TrackingInterface
         //====================================================================//
         // Server Logo & Ico
         $informations->icoraw = Splash::file()->readFileContents(
-            dirname(__FILE__, 2)."/Resources/public/img/ShippingBo-Icon.jpg"
+            dirname(__FILE__, 2)."/Resources/public/img/ShippingBo-Icon.png"
         );
         $informations->logourl = null;
         $informations->logoraw = Splash::file()->readFileContents(
-            dirname(__FILE__, 2)."/Resources/public/img/ShippingBo-Logo.jpg"
+            dirname(__FILE__, 2)."/Resources/public/img/ShippingBo-Logo-Square.png"
         );
         //====================================================================//
         // Server Information
