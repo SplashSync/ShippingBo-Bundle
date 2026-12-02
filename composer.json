@@ -9,12 +9,12 @@
 
     "authors": [
         {
-            "name":"Splash Sync",
-            "email":"contact@splashsync.com"
+            "name":     "Splash Sync",
+            "email":    "contact@splashsync.com"
         },
         {
-            "name": "BadPixxel",
-            "email": "eshop.bpaquier@gmail.com"
+            "name":     "BadPixxel",
+            "email":    "eshop.bpaquier@gmail.com"
         }
     ],
 
@@ -47,8 +47,11 @@
 
     "config": {
         "allow-plugins": {
-            "phpro/grumphp":    true,
-            "symfony/runtime":  true
+            "phpro/grumphp":        true,
+            "phpro/grumphp-shim":   true,
+            "symfony/runtime":      true,
+            "symfony/thanks":       false,
+            "php-http/discovery":   false
         }
     },
 
@@ -80,7 +83,7 @@
         "splash-bridge": {
             "name":             "shippingbo",
             "version":          "2.0",
-            "php-version":      "8.3.30",
+            "php-version":      "8.3.32",
             "output":           "bridges/shippingbo-2.0.phar",
             "connector":        "Splash\\Connectors\\ShippingBo\\Services\\ShippingBoConnector",
             "sources": {
