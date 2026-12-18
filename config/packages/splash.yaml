@@ -24,10 +24,10 @@ splash:
         
         ########################################################################
         # ShippingBo SandBox
-        ShippingBo-SandBox:
+        sandbox:
             id:                 ThisIsSandBoxWsId
             key:                ThisIsNotASecretKeyForSandBox
-            name:               ShippingBo Sandbox
+            name:               "[SBO] Sandbox"
             connector:          shippingbo
             ########################################################################
             # FAKE CREDENTIALS : ASK YOURS TO YOUR MAIN SHIPPING BO CONTACT
@@ -44,10 +44,10 @@ splash:
 
         ########################################################################
         # ShippingBo SandBox, Oauth2 Mode
-        ShippingBo-SandBox-Oauth2:
+        sandbox-oauth2:
             id:                 ThisIsSandBoxOauth2WsId
             key:                ThisIsNotASecretKeyForSandBoxOauth2
-            name:               ShippingBo Sandbox Oauth2
+            name:               "[SBO] Sandbox OAuth2"
             connector:          shippingbo
             config:
                 AuthMode:           oauth2
@@ -57,10 +57,10 @@ splash:
 
         ########################################################################
         # ShippingBo Staging
-        ShippingBo-Staging:
+        staging:
             id:                 ThisIsStagingWsId
             key:                ThisIsNotASecretKeyForStaging
-            name:               ShippingBo Staging
+            name:               "[SBO] Staging"
             connector:          shippingbo
             ########################################################################
             # FAKE CREDENTIALS : ASK YOURS TO YOUR MAIN SHIPPING BO CONTACT
@@ -76,10 +76,10 @@ splash:
         # ShippingBo Staging, Bridge Connector & Oauth2 Mode
         # Shared Application credentials & APP_SECRET are read by the worker
         # from the Toolkit process environment (env_file)
-#        ShippingBo-Staging-Bridge:
+#        staging-bridge:
 #            id:                 ThisIsStagingBridgeWsId
 #            key:                ThisIsNotASecretKeyForStagingBridge
-#            name:               ShippingBo Staging Bridge
+#            name:               "[SBO] Staging Bridge"
 #            connector:          3.0@shippingbo
 #            config:
 #                AuthMode:       oauth2
