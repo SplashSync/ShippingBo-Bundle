@@ -39,7 +39,7 @@ class S02OrderFiltersTest extends ConnectorTestCase
     /**
      * Connector Test Sequence
      */
-    const SEQUENCE = 'ShippingBo Sandbox';
+    const SEQUENCE = '[SBO] Sandbox';
 
     /**
      * Response of Rejected Orders Creation

@@ -15,7 +15,8 @@
 
 namespace Splash\Connectors\ShippingBo\Actions\Webhooks;
 
-use Splash\Bundle\Models\AbstractConnector;
+use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
+use Splash\Connectors\ShippingBo\Services\WebhooksManager;
 use Splash\Core\Dictionary\SplOperations;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -50,18 +51,18 @@ class Receive extends AbstractController
     /**
      * Execute WebHook Public Action
      *
-     * @param Request           $request
-     * @param AbstractConnector $connector
+     * @param Request             $request
+     * @param ShippingBoConnector $connector
      *
      * @throws BadRequestHttpException
      *
      * @return JsonResponse
      */
-    public function __invoke(Request $request, AbstractConnector $connector): JsonResponse
+    public function __invoke(Request $request, ShippingBoConnector $connector): JsonResponse
     {
         //==============================================================================
-        // Safety Check
-        $error = $this->verify($request);
+        // Safety Check: Methods & Signature
+        $error = $connector->getLocator()->getWebhooksManager()->verify($request);
         if ($error) {
             return $error;
         }
@@ -78,30 +79,7 @@ class Receive extends AbstractController
             return $error;
         }
 
-        return $this->getResponse(Response::HTTP_OK, 'Changes notified');
-    }
-
-    /**
-     * Verify Request is Valid
-     *
-     * @param Request $request
-     *
-     * @return null|JsonResponse
-     */
-    private function verify(Request $request) : ?JsonResponse
-    {
-        //====================================================================//
-        // Verify Request is GET => PING
-        if ($request->isMethod('GET')) {
-            return $this->getResponse(Response::HTTP_OK, 'Pong');
-        }
-        //====================================================================//
-        // Verify Request is POST
-        if (!$request->isMethod('POST')) {
-            return $this->getResponse(Response::HTTP_BAD_REQUEST, 'Only POST method is supported');
-        }
-
-        return null;
+        return WebhooksManager::getResponse(Response::HTTP_OK, 'Changes notified');
     }
 
     /**
@@ -124,18 +102,18 @@ class Receive extends AbstractController
         //====================================================================//
         // Contents Include Object Class
         if (empty($rawData) || !isset($rawData["object_class"]) || !is_scalar($rawData["object_class"])) {
-            return $this->getResponse(Response::HTTP_BAD_REQUEST, 'Malformed or missing data...');
+            return WebhooksManager::getResponse(Response::HTTP_BAD_REQUEST, 'Malformed or missing data...');
         }
         $objectClass = (string) $rawData["object_class"];
         $this->objectType = self::KNOWN_CLASSES[$objectClass] ?? $objectClass;
         //====================================================================//
         // Contents Include Objects Infos
         if (!is_array($rawData["object"] ?? null) || !is_scalar($rawData["object"]['id'] ?? null)) {
-            return $this->getResponse(Response::HTTP_BAD_REQUEST, 'Malformed or missing data...');
+            return WebhooksManager::getResponse(Response::HTTP_BAD_REQUEST, 'Malformed or missing data...');
         }
         $this->objectId = (string) $rawData["object"]['id'];
         if (empty($this->objectId)) {
-            return $this->getResponse(Response::HTTP_BAD_REQUEST, 'Malformed or missing data...');
+            return WebhooksManager::getResponse(Response::HTTP_BAD_REQUEST, 'Malformed or missing data...');
         }
         //====================================================================//
         // Detect Objects Event Type
@@ -150,26 +128,26 @@ class Receive extends AbstractController
     /**
      * Execute Changes Commits
      *
-     * @param AbstractConnector $connector
+     * @param ShippingBoConnector $connector
      *
      * @return null|JsonResponse
      */
-    private function executeCommits(AbstractConnector $connector) : ?JsonResponse
+    private function executeCommits(ShippingBoConnector $connector) : ?JsonResponse
     {
         //====================================================================//
         // Validate Object Data Type
         if (!in_array($this->objectType, array("Order", "Product", "SupplierOrder"), true)) {
-            return $this->getResponse(Response::HTTP_BAD_REQUEST, 'Wrong object type');
+            return WebhooksManager::getResponse(Response::HTTP_BAD_REQUEST, 'Wrong object type');
         }
         //====================================================================//
         // Validate Object ID
         if (empty($this->objectId)) {
-            return $this->getResponse(Response::HTTP_BAD_REQUEST, 'Wrong object id');
+            return WebhooksManager::getResponse(Response::HTTP_BAD_REQUEST, 'Wrong object id');
         }
         //====================================================================//
         // Detect Object Delete
         if (empty($this->objectAction)) {
-            return $this->getResponse(Response::HTTP_BAD_REQUEST, 'Wrong object action');
+            return WebhooksManager::getResponse(Response::HTTP_BAD_REQUEST, 'Wrong object action');
         }
         //==============================================================================
         // Commit Change for Object
@@ -187,23 +165,5 @@ class Receive extends AbstractController
         );
 
         return null;
-    }
-
-    /**
-     * @param int    $code
-     * @param string $message
-     *
-     * @return JsonResponse
-     */
-    private function getResponse(int $code, string $message): JsonResponse
-    {
-        return new JsonResponse(
-            array(
-                'code' => $code,
-                'type' => JsonResponse::$statusTexts[$code],
-                'message' => $message,
-            ),
-            $code
-        );
     }
 }

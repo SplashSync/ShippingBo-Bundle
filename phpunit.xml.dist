@@ -41,7 +41,7 @@
         <server name="SPLASH_CI" value="true" />
 
         <!-- Only Test Specified Sequence -->
-        <const  name="SPLASH_SEQUENCE"  value="ShippingBo Sandbox" />
+        <const  name="SPLASH_SEQUENCE"  value="[SBO] Sandbox" />
         <!-- Only Test Specified Objects -->
         <!-- <const  name="SPLASH_TYPES"     value="Order,Product" />-->
         <!-- <const  name="SPLASH_TYPES"     value="Order" />-->

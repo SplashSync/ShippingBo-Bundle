@@ -17,12 +17,11 @@ namespace Splash\Connectors\ShippingBo\Test\Controller;
 
 use Exception;
 use PHPUnit\Framework\Assert;
-use Sonata\UserBundle\Model\UserManagerInterface;
 use Splash\Bundle\Phpunit\ConnectorTestCase;
 use Splash\Connectors\ShippingBo\Connector\ShippingBoConnector;
 use Splash\Connectors\ShippingBo\Oauth2\SandboxClient;
+use Splash\Connectors\ShippingBo\Test\Models\SecuredActionsTrait;
 use Splash\Security\Oauth2\Dictionary\Oauth2Parameters;
-use Splash\Toolkit\Entity\User;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\BrowserKit\HttpBrowser;
 use Symfony\Component\HttpClient\HttpClient;
@@ -35,6 +34,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class S03Oauth2FlowTest extends ConnectorTestCase
 {
+    use SecuredActionsTrait;
+
     /**
      * Connector Server ID, without Api User
      */
@@ -49,26 +50,6 @@ class S03Oauth2FlowTest extends ConnectorTestCase
      * Connector Name
      */
     const CONNECTOR_NAME = 'shippingbo';
-
-    /**
-     * Host the Toolkit is reached on, i.e. the one the Sandbox Redirect Uri is registered for
-     */
-    const HOST = "http://toolkit.shipping-bo.local";
-
-    /**
-     * Toolkit User playing the Secured Actions
-     */
-    const USERNAME = "Toolkit";
-
-    /**
-     * Sonata User Manager Service, not aliased on its interface
-     */
-    const USER_MANAGER = "sonata.user.manager.user";
-
-    /**
-     * Security Context of the Toolkit Firewall, where the logged-in user lives
-     */
-    const FIREWALL_CONTEXT = "user";
 
     /**
      * Sandbox User & Password, registered by the Sandbox image at startup
@@ -220,40 +201,6 @@ class S03Oauth2FlowTest extends ConnectorTestCase
     }
 
     /**
-     * Get a Kernel Browser logged in as the Toolkit User: Secured Actions need one
-     */
-    private function getAuthenticatedClient(): KernelBrowser
-    {
-        $client = self::getTestClient();
-        $client->loginUser($this->getUser(), self::FIREWALL_CONTEXT);
-
-        return $client;
-    }
-
-    /**
-     * Get, or create, the Toolkit User
-     */
-    private function getUser(): User
-    {
-        $manager = self::getContainer()->get(self::USER_MANAGER);
-        Assert::assertInstanceOf(UserManagerInterface::class, $manager);
-        $user = $manager->findUserByUsername(self::USERNAME);
-        if (!$user) {
-            $user = $manager->create();
-            Assert::assertInstanceOf(User::class, $user);
-            $user->setUsername(self::USERNAME);
-            $user->setEmail("toolkit@splashsync.com");
-            $user->setPlainPassword("toolkit");
-            $user->setEnabled(true);
-            $user->setSuperAdmin(true);
-            $manager->save($user);
-        }
-        Assert::assertInstanceOf(User::class, $user);
-
-        return $user;
-    }
-
-    /**
      * Master Action Url of the Connector, i.e. its Redirect Uri
      */
     private static function getMasterUrl(): string
@@ -266,7 +213,7 @@ class S03Oauth2FlowTest extends ConnectorTestCase
      */
     private static function getSecuredUrl(string $action): string
     {
-        return sprintf("%s/ws/%s/%s/secured/%s", self::HOST, self::CONNECTOR_NAME, self::CONNECTOR, $action);
+        return self::getSecuredActionUrl(self::CONNECTOR_NAME, self::CONNECTOR, $action);
     }
 
     /**

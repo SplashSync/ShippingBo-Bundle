@@ -8,7 +8,7 @@
     {{ Macros.result(connector.connect,  "admin.connect") }}
     
     {% if connector.connect %}
-        {% set wsUrl = url("splash_connector_action", {"connectorName": "shippingbo", "webserviceId": connector.webserviceId}) %}
+        {% set wsUrl = connector.locator.webhooksManager.webHooksUrl %}
     <li>
         <h4 class="font-lg text-info">
             <span class="badge badge-info label label-info bg-info text-white">

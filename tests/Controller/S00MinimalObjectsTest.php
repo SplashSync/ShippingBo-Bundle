@@ -37,7 +37,7 @@ class S00MinimalObjectsTest extends ConnectorTestCase
     /**
      * Connector Test Sequence
      */
-    const SEQUENCE = 'ShippingBo Sandbox';
+    const SEQUENCE = '[SBO] Sandbox';
 
     /**
      * Minimum Number of Addresses on Sandbox
