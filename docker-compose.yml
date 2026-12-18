@@ -44,7 +44,7 @@ include:
     - ./docker/php.yml
     ################################################################################
     # Public Https Tunnel, for ShippingBo WebHooks & Oauth2 callbacks
-    - ./docker/ngrok.yml
+    - ./docker/cloudflared.yml
 
 networks:
     ################################################################################

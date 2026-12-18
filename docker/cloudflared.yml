@@ -16,28 +16,32 @@
 ################################################################################
 
 ################################################################################
-# ngrok tunnel — opt-in via Compose profile "tunnel"
+# Cloudflare Tunnel — opt-in via Compose profile "tunnel"
 #
 # ShippingBo requires a public https url to register WebHooks, and to redirect
 # the Oauth2 authorization back to us.
 #
-# Usage:
-#   docker compose --profile tunnel up -d ngrok    # start tunnel
-#   docker compose stop ngrok                      # stop tunnel
-#   docker compose logs -f ngrok                   # follow logs
+# Tunnel 6a401684-cb1a-4805-9b95-ec594da80339 is managed from the Cloudflare
+# Zero Trust dashboard: its public hostname routes to http://toolkit:80,
+# nothing to configure here.
 #
-# Requires NGROK_AUTHTOKEN in .env (+ optional NGROK_URL for a
-# reserved subdomain — drop the --url flag when not pinned).
+# Usage:
+#   make tunnel         # start tunnel & print public url
+#   make tunnel-stop    # stop tunnel
+#   make tunnel-logs    # follow logs
+#
+# Requires CLOUDFLARE_TUNNEL_TOKEN in the project .env file (git ignored).
 ################################################################################
 
 services:
 
-    ngrok:
-        image:              ngrok/ngrok:latest
-        container_name:     ngrok.shipping-bo.local
+    cloudflared:
+        image:              cloudflare/cloudflared:latest
+        container_name:     cloudflared.shipping-bo.local
         profiles:           [ "tunnel" ]
-        command:            http toolkit:80 --url=${NGROK_URL}
-        env_file:           ${PWD}/.env
+        command:            tunnel --no-autoupdate run
+        environment:
+            TUNNEL_TOKEN:   ${CLOUDFLARE_TUNNEL_TOKEN:-}
         depends_on:
             - toolkit
         networks:

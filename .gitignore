@@ -1,6 +1,7 @@
+/.gh-pages/
+/.vibe/
 /.env
 /vendor/
-/.gh-pages/
 /public/
 /.php-cs-fixer.cache
 /.idea/

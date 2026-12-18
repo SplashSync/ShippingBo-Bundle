@@ -65,13 +65,25 @@ connect:	## Run Connect Test against the ShippingBo Sandbox
 	docker compose exec toolkit bin/console splash:server:connect --ws=ThisIsSandBoxWsId
 
 .PHONY: tunnel
-tunnel:		## Start ngrok tunnel to the toolkit container (profile "tunnel")
-	docker compose --profile tunnel up -d ngrok
+tunnel:		## Start Cloudflare tunnel to the toolkit container (profile "tunnel")
+	docker compose --profile tunnel up -d cloudflared
+	@sleep 5
+	@$(MAKE) -s tunnel-url
 
 .PHONY: tunnel-stop
-tunnel-stop:	## Stop the ngrok tunnel
-	docker compose stop ngrok
-	docker compose rm -f ngrok
+tunnel-stop:	## Stop the Cloudflare tunnel
+	docker compose stop cloudflared
+	docker compose rm -f cloudflared
+
+.PHONY: tunnel-logs
+tunnel-logs:	## Follow Cloudflare tunnel logs
+	docker compose logs -f cloudflared
+
+.PHONY: tunnel-url
+tunnel-url:	## Print the public tunnel url
+	@URL=$$(docker compose logs cloudflared 2>/dev/null \
+		| grep -oE 'hostname[^a-zA-Z0-9]+[a-zA-Z0-9.-]+' | tail -1 | grep -oE '[a-zA-Z0-9.-]+$$'); \
+		if [ -n "$$URL" ]; then echo "https://$$URL"; else echo "Tunnel not running. Try: make tunnel"; fi
 
 .PHONY: all
 all: # Execute a Command in All Code Containers
